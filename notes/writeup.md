@@ -1,0 +1,16 @@
+# Material for the one-page write-up
+
+For people only. No code reads this file, and nothing in it may reach the creator.
+
+## Where the player is unlike a real person
+- It does not reread articles. A keyword search brings back a few passages per clue, and the model sees only those.
+- It is bad at choosing its surest clue. In the test puzzle the sports fan opened with a clue it could not answer in 3 of 3 games, although it could answer five others. With a miss limit, order matters.
+- It often guesses words that do not fit the squares: 20 of 72 turns. Its one correction was right once and empty 18 times.
+- It mixes up first names and surnames shown in the same headline.
+- It gets one scored attempt per word. That is our rule, not the assignment's.
+
+## Evidence that the personas read differently (24 hand-written clues, asked alone)
+- Answer only in article text: 8/12 solved in the persona's own topic, 0/24 in other topics.
+- Answer in a headline: 9/12 in the own topic, 15/24 in other topics.
+- With no reading at all: 5/72.
+- The clues were committed before the player was finished, and neither has changed since.
