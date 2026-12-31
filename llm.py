@@ -22,8 +22,12 @@ class Paused(RuntimeError):
     """A free limit is used up. Nothing is lost: run the same command later and it resumes."""
 
 
-class BadReply(ValueError):
+class BadReply(RuntimeError):
     """The provider itself rejected the model's reply because it was not the JSON we asked for."""
+
+
+class CheckFailed(RuntimeError):
+    """The reply is valid JSON but breaks a rule the caller checks."""
 
 
 class BudgetReached(RuntimeError):
@@ -77,7 +81,7 @@ class LLM:
             self.log = [json.loads(x) for x in USAGE_LOG.read_text(encoding="utf-8").splitlines()]
 
     def ask_json(self, role, messages, schema, repeat=0, check=None):
-        """Return JSON matching schema. check(data) may raise ValueError for extra rules.
+        """Return JSON matching schema. check(data) may raise CheckFailed for extra rules.
 
         repeat gives a separate cache slot to an otherwise identical request.
         """
@@ -99,8 +103,8 @@ class LLM:
                 data = json.loads(reply["choices"][0]["message"]["content"] or "")
                 jsonschema.validate(data, schema)
                 if check:
-                    check(data)
-            except (ValueError, jsonschema.ValidationError) as err:
+                    check(data)  # raises CheckFailed
+            except (BadReply, json.JSONDecodeError, CheckFailed, jsonschema.ValidationError) as err:
                 problem = str(err).splitlines()[0]
                 continue
             result = {"data": data, "model": reply["model"], "usage": reply["usage"]}
