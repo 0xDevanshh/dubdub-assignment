@@ -1,0 +1,40 @@
+# The one place for settings. API keys live in .env, never here.
+
+[news]
+base_url = "https://content.guardianapis.com"
+page_size = 100
+seconds_between_requests = 1.1   # stay under 1 request per second
+max_retries = 4
+min_words = 150                  # shorter pieces are dropped
+
+[llm]
+base_url = "https://api.groq.com/openai/v1"
+json_retries = 2
+http_retries = 6
+max_wait_seconds = 900           # a longer rate-limit wait fails loudly instead
+cost_cap_usd = 3.0
+
+[llm.roles.creator]
+model = "openai/gpt-oss-120b"
+temperature = 0.7
+reasoning_effort = "medium"
+max_completion_tokens = 8000
+
+# Development choice for now. Fixed before the 5 rounds and never changed after that.
+[llm.roles.player]
+model = "openai/gpt-oss-20b"
+temperature = 0.3
+reasoning_effort = "low"
+max_completion_tokens = 2000
+
+# USD per 1M tokens, from https://console.groq.com/docs/models and the two model
+# pages (cached input), read 2026-12-31.
+[llm.prices."openai/gpt-oss-120b"]
+input = 0.33
+cached_input = 0.17
+output = 0.71
+
+[llm.prices."openai/gpt-oss-20b"]
+input = 0.17
+cached_input = 0.09
+output = 0.36
