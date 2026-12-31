@@ -92,6 +92,7 @@ def to_article(item):
         "word_count": len(body.split()),
         "section": item["sectionId"],
         "topic": topic_of(item["sectionId"]),
+        "tones": sorted(t["id"].removeprefix("tone/") for t in item["tags"] if t["id"].startswith("tone/")),
         "url": item["webUrl"],
         "published_at": item["webPublicationDate"],
         "published_date": utc_date(item["webPublicationDate"]),
