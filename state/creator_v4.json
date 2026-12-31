@@ -1,0 +1,66 @@
+{
+ "version": 4,
+ "lessons": [
+  {
+   "id": "L1",
+   "text": "When an answer is only in the article body, write the clue in a direct style rather than an oblique one.",
+   "effect": "easier",
+   "affects": "body entries",
+   "evidence": [
+    "round 1: 1A",
+    "round 1: 4D"
+   ]
+  }
+ ],
+ "next_lesson": 2,
+ "table": {
+  "own|headline|direct": {
+   "tried": 20,
+   "solved": 18
+  },
+  "own|headline|medium": {
+   "tried": 4,
+   "solved": 1
+  },
+  "own|headline|oblique": {
+   "tried": 1,
+   "solved": 1
+  },
+  "own|body|direct": {
+   "tried": 2,
+   "solved": 2
+  },
+  "own|body|medium": {
+   "tried": 1,
+   "solved": 1
+  },
+  "own|body|oblique": {
+   "tried": 4,
+   "solved": 3
+  },
+  "other|headline|direct": {
+   "tried": 40,
+   "solved": 28
+  },
+  "other|headline|medium": {
+   "tried": 8,
+   "solved": 2
+  },
+  "other|headline|oblique": {
+   "tried": 2,
+   "solved": 2
+  },
+  "other|body|direct": {
+   "tried": 4,
+   "solved": 2
+  },
+  "other|body|medium": {
+   "tried": 2,
+   "solved": 0
+  },
+  "other|body|oblique": {
+   "tried": 8,
+   "solved": 1
+  }
+ }
+}

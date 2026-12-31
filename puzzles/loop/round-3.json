@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "round-3",
+ "news_date": "2026-12-16",
+ "grid": [
+  "###T##D#S",
+  "PENIS#EAT",
+  "###M##L#A",
+  "##BBC#P#N",
+  "###E##H##",
+  "CHARITIES",
+  "######C##",
+  "SULLIVAN#",
+  "#########"
+ ],
+ "words": [
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 4,
+   "answer": "TIMBER",
+   "clue": "Palace defender whose strike booked a place in the last four",
+   "topic": "sports",
+   "source": {
+    "title": "Crystal Palace’s Quinten Timber fells Sunderland to book Carabao Cup semi-final",
+    "url": "https://www.theguardian.com/football/2026/dec/16/crystal-palace-sunderland-carabao-cup-quarter-final-match-report",
+    "published_date": "2026-12-16"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 7,
+   "answer": "DELPHICA",
+   "clue": "Secretive right-wing society that described itself as a living counter-revolution",
+   "topic": "current_affairs",
+   "source": {
+    "title": "‘The counter-revolution in person’: the secretive rightwing US organization forging ties with Trump allies",
+    "url": "https://www.theguardian.com/us-news/2026/dec/16/delphica-society-right-wing-club-trump-republican-ties",
+    "published_date": "2026-12-16"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 1,
+   "col": 9,
+   "answer": "STAN",
+   "clue": "Actor playing the Ukrainian president in the upcoming film",
+   "topic": "entertainment",
+   "source": {
+    "title": "Sebastian Stan to star in Volodymyr Zelenskyy biopic",
+    "url": "https://www.theguardian.com/film/2026/dec/16/sebastian-stan-volodymyr-zelenskyy-biopic",
+    "published_date": "2026-12-16"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 2,
+   "col": 1,
+   "answer": "PENIS",
+   "clue": "Word in a worm’s nickname that also names a body part",
+   "topic": "current_affairs",
+   "source": {
+    "title": "What the 500m-year-old ‘penis worm’ reveals about the tree of life",
+    "url": "https://www.theguardian.com/science/2026/dec/16/what-the-500m-year-old-penis-worm-reveals-about-tree-of-life-research",
+    "published_date": "2026-12-16"
+   }
+  },
+  {
+   "id": "5A",
+   "direction": "across",
+   "row": 2,
+   "col": 7,
+   "answer": "EAT",
+   "clue": "Verb that opens a headline about a cumbia-keyboard showdown",
+   "topic": "entertainment",
+   "source": {
+    "title": "Eat my F sharp, punk! Welcome to the Cumbia Keyboardist World Cup, the craziest contest in global music",
+    "url": "https://www.theguardian.com/music/2026/dec/16/argentina-keyboardist-world-cup-cumbia-mundial-de-los-tecladistas",
+    "published_date": "2026-12-16"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 4,
+   "col": 3,
+   "answer": "BBC",
+   "clue": "Broadcaster that partnered on the investigation into the co-owner’s conduct",
+   "topic": "sports",
+   "source": {
+    "title": "West Ham co-owner David Sullivan faces new sexual misconduct claims",
+    "url": "https://www.theguardian.com/uk-news/2026/dec/16/west-ham-co-owner-david-sullivan-sexual-misconduct-claims",
+    "published_date": "2026-12-16"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 6,
+   "col": 1,
+   "answer": "CHARITIES",
+   "clue": "Associated organisations that clubs hope to profit from, according to the report",
+   "topic": "sports",
+   "source": {
+    "title": "Some football clubs have looked to profit from associated charities, report claims",
+    "url": "https://www.theguardian.com/football/2026/dec/16/some-football-clubs-have-looked-to-profit-from-associated-charities-report-claims",
+    "published_date": "2026-12-16"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 8,
+   "col": 1,
+   "answer": "SULLIVAN",
+   "clue": "West Ham co-owner accused in the latest allegations",
+   "topic": "sports",
+   "source": {
+    "title": "West Ham co-owner David Sullivan faces new sexual misconduct claims",
+    "url": "https://www.theguardian.com/uk-news/2026/dec/16/west-ham-co-owner-david-sullivan-sexual-misconduct-claims",
+    "published_date": "2026-12-16"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "1D",
+     "guess": "TIMBER"
+    },
+    {
+     "word": "7A",
+     "guess": "CHARITIES"
+    },
+    {
+     "word": "2D",
+     "guess": "AOCIA"
+    },
+    {
+     "word": "3D",
+     "guess": ""
+    },
+    {
+     "word": "4A",
+     "guess": "PENIS"
+    },
+    {
+     "word": "5A",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": ""
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": true,
+   "words_solved": 3
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "1D",
+     "guess": "TIMBER"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "STAN"
+    },
+    {
+     "word": "4A",
+     "guess": "PENIS"
+    },
+    {
+     "word": "5A",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": "ITV"
+    },
+    {
+     "word": "7A",
+     "guess": "CHARITIES"
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "4A",
+     "guess": "PENIS"
+    },
+    {
+     "word": "1D",
+     "guess": "TIMBER"
+    },
+    {
+     "word": "2D",
+     "guess": "DELPHICA"
+    },
+    {
+     "word": "3D",
+     "guess": ""
+    },
+    {
+     "word": "5A",
+     "guess": ""
+    },
+    {
+     "word": "8A",
+     "guess": "SULLIVAN"
+    },
+    {
+     "word": "6A",
+     "guess": ""
+    },
+    {
+     "word": "7A",
+     "guess": "CHARITIES"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 5
+  }
+ ]
+}

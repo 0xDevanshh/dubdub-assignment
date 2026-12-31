@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "round-1",
+ "news_date": "2026-12-14",
+ "grid": [
+  "SERKIS###",
+  "####N##W#",
+  "##L#FIFA#",
+  "N#I#A##T#",
+  "ALBANESE#",
+  "C#E#T##R#",
+  "CARDIFF##",
+  "##T#N####",
+  "##Y#O####"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 1,
+   "answer": "SERKIS",
+   "clue": "Actor-director who returns as Gollum in the upcoming hunt trailer",
+   "topic": "entertainment",
+   "source": {
+    "title": "The Lord of the Rings: The Hunt for Gollum first trailer takes us back to Middle-earth",
+    "url": "https://www.theguardian.com/film/2026/dec/14/lord-of-the-rings-the-hunt-for-gollum-first-movie-trailer",
+    "published_date": "2026-12-14"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 5,
+   "answer": "INFANTINO",
+   "clue": "President whose World Cup sell-off scheme sparked the council-document saga",
+   "topic": "sports",
+   "source": {
+    "title": "Only two Fifa council members took chance to read World Cup sell-off documents",
+    "url": "https://www.theguardian.com/football/2026/dec/14/only-two-fifa-council-members-took-chance-to-read-world-cup-sell-off-documents",
+    "published_date": "2026-12-14"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 2,
+   "col": 8,
+   "answer": "WATER",
+   "clue": "What the South African minister said she lacked in her village",
+   "topic": "current_affairs",
+   "source": {
+    "title": "‘I know what it means to wake up without water’: the growing crisis of scarcity",
+    "url": "https://www.theguardian.com/environment/2026/dec/14/un-water-conference-scarcity-access",
+    "published_date": "2026-12-14"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 3,
+   "col": 3,
+   "answer": "LIBERTY",
+   "clue": "Iconic New York monument featured in the opening of the feel-good movie’s credits",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘The exact energy I put on to reset’: why Working Girl is my feelgood movie",
+    "url": "https://www.theguardian.com/film/2026/dec/14/working-girl-my-feelgood-movie",
+    "published_date": "2026-12-14"
+   }
+  },
+  {
+   "id": "5A",
+   "direction": "across",
+   "row": 3,
+   "col": 5,
+   "answer": "FIFA",
+   "clue": "Governing body that released controversial World Cup sell-off papers",
+   "topic": "sports",
+   "source": {
+    "title": "Only two Fifa council members took chance to read World Cup sell-off documents",
+    "url": "https://www.theguardian.com/football/2026/dec/14/only-two-fifa-council-members-took-chance-to-read-world-cup-sell-off-documents",
+    "published_date": "2026-12-14"
+   }
+  },
+  {
+   "id": "6D",
+   "direction": "down",
+   "row": 4,
+   "col": 1,
+   "answer": "NACC",
+   "clue": "Agency watchdog’s report on the corrupt conduct case",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Nacc finds ‘serious corrupt conduct’ by agency head who gave $77,000 contract to friend he had ‘romantic’ feelings for",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/14/nacc-corruption-aged-care-head-gave-77000-dollar-contract-to-friend-ntwnfb",
+    "published_date": "2026-12-14"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 5,
+   "col": 1,
+   "answer": "ALBANESE",
+   "clue": "Australian prime minister urging the Russian president to stop the conflict",
+   "topic": "current_affairs",
+   "source": {
+    "title": "‘It needs to end now’: Albanese joins chorus of G20 leaders demanding Putin stop Ukraine war",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/15/it-needs-to-end-now-albanese-joins-chorus-of-g20-leaders-demanding-putin-stop-ukraine-war",
+    "published_date": "2026-12-14"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 7,
+   "col": 1,
+   "answer": "CARDIFF",
+   "clue": "Welsh capital where the Joshua-Fury bout drew a hostile crowd",
+   "topic": "sports",
+   "source": {
+    "title": "Itauma understands boos at Joshua’s win over Fury: ‘People want to see someone hurt’",
+    "url": "https://www.theguardian.com/sport/2026/dec/14/moses-itauma-understands-boos-anthony-joshua-tyson-fury-boxing",
+    "published_date": "2026-12-14"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "8A",
+     "guess": "CARDIFF"
+    },
+    {
+     "word": "7A",
+     "guess": "ALBANESE"
+    },
+    {
+     "word": "6D",
+     "guess": ""
+    },
+    {
+     "word": "5A",
+     "guess": "FIFA"
+    },
+    {
+     "word": "4D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "WATER"
+    },
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": "INFANTINO"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 5
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "4D",
+     "guess": "LIBERTY"
+    },
+    {
+     "word": "7A",
+     "guess": "ALBANESE"
+    },
+    {
+     "word": "8A",
+     "guess": "CARDIFF"
+    },
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "5A",
+     "guess": "FIFA"
+    },
+    {
+     "word": "6D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "WATER"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 5
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "3D",
+     "guess": "WATER"
+    },
+    {
+     "word": "7A",
+     "guess": "ALBANESE"
+    },
+    {
+     "word": "1A",
+     "guess": "ANDREW"
+    },
+    {
+     "word": "8A",
+     "guess": "CARDIFF"
+    },
+    {
+     "word": "5A",
+     "guess": "FIFA"
+    },
+    {
+     "word": "6D",
+     "guess": "NACC"
+    },
+    {
+     "word": "4D",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 5
+  }
+ ]
+}

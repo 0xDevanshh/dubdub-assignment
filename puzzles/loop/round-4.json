@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "round-4",
+ "news_date": "2026-12-17",
+ "grid": [
+  "BRISBANE#",
+  "#F#######",
+  "MUSEVENI#",
+  "###V#####",
+  "###E###I#",
+  "#BURNHAM#",
+  "#B#T###A#",
+  "#C#O###X#",
+  "###NUSA##"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 1,
+   "answer": "BRISBANE",
+   "clue": "City where the locked house sits, north of the Queensland capital",
+   "topic": "current_affairs",
+   "source": {
+    "title": "A disabled 13-year-old has been locked in a Brisbane house for 18 months. Queensland authorities have fought to keep him there",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/18/disabled-13-year-old-locked-in-brisbane-house-18-months-queensland-ntwnfb",
+    "published_date": "2026-12-17"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 2,
+   "answer": "RFU",
+   "clue": "Governing body that secured extra concert licences for Twickenham",
+   "topic": "sports",
+   "source": {
+    "title": "Beyoncé and beyond: RFU granted planning permission for more Twickenham concerts",
+    "url": "https://www.theguardian.com/sport/2026/dec/16/richmond-council-grants-rfu-planning-permission-more-twickenham-concerts-rugby-union",
+    "published_date": "2026-12-17"
+   }
+  },
+  {
+   "id": "3A",
+   "direction": "across",
+   "row": 3,
+   "col": 1,
+   "answer": "MUSEVENI",
+   "clue": "Ugandan president whose son urged scrapping the anti-homosexuality act",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Museveni’s son calls for repeal of Uganda’s draconian anti-gay laws",
+    "url": "https://www.theguardian.com/global-development/2026/dec/17/musevenis-son-calls-for-repeal-of-ugandas-draconian-anti-gay-laws",
+    "published_date": "2026-12-17"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 3,
+   "col": 4,
+   "answer": "EVERTON",
+   "clue": "Dominant Premier League side that beat Fleetwood to reach the Carabao Cup semi-finals",
+   "topic": "sports",
+   "source": {
+    "title": "Barry at the double as dominant Everton end Fleetwood’s Carabao Cup adventure",
+    "url": "https://www.theguardian.com/football/2026/dec/17/fleetwood-everton-carabao-cup-quarter-final-match-report",
+    "published_date": "2026-12-17"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 5,
+   "col": 8,
+   "answer": "IMAX",
+   "clue": "Format that broke box-office records for splashy spectacle",
+   "topic": "entertainment",
+   "source": {
+    "title": "Best films of 2026 in the UK: No 2 – The Invite",
+    "url": "https://www.theguardian.com/film/2026/dec/17/best-films-of-2026-in-the-uk-no-2-the-invite",
+    "published_date": "2026-12-17"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 6,
+   "col": 2,
+   "answer": "BURNHAM",
+   "clue": "Manchester mayor whose plan targets the upper chamber",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Burnham proposal to abolish Lords in 10-year plan sets scene for showdown with palace",
+    "url": "https://www.theguardian.com/politics/2026/dec/17/andy-burnham-plan-for-house-of-lords-prompts-concern-from-buckingham-palace",
+    "published_date": "2026-12-17"
+   }
+  },
+  {
+   "id": "6D",
+   "direction": "down",
+   "row": 6,
+   "col": 2,
+   "answer": "BBC",
+   "clue": "Public broadcaster facing a half-billion-pound savings push",
+   "topic": "current_affairs",
+   "source": {
+    "title": "BBC’s £500m cost-cutting drive will need to go further, say insiders",
+    "url": "https://www.theguardian.com/media/2026/dec/17/bbc-500m-cost-cutting-drive-licence-fee-freeze",
+    "published_date": "2026-12-17"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 9,
+   "col": 4,
+   "answer": "NUSA",
+   "clue": "Norwegian winger whose January transfer to Arsenal was thwarted by Leipzig",
+   "topic": "sports",
+   "source": {
+    "title": "RB Leipzig ready to block January move by Arsenal for Antonio Nusa",
+    "url": "https://www.theguardian.com/football/2026/dec/17/rb-leipzig-ready-block-january-move-arsenal-antonio-nusa",
+    "published_date": "2026-12-17"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "7A",
+     "guess": "NUSA"
+    },
+    {
+     "word": "4D",
+     "guess": "EVERTON"
+    },
+    {
+     "word": "1A",
+     "guess": "BRISBANE"
+    },
+    {
+     "word": "2D",
+     "guess": "RFU"
+    },
+    {
+     "word": "3A",
+     "guess": "MUSEVENI"
+    },
+    {
+     "word": "6D",
+     "guess": "BBC"
+    },
+    {
+     "word": "5D",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 6
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "7A",
+     "guess": "NUSA"
+    },
+    {
+     "word": "4D",
+     "guess": "EVERTON"
+    },
+    {
+     "word": "6D",
+     "guess": "BBC"
+    },
+    {
+     "word": "5D",
+     "guess": "IMAX"
+    },
+    {
+     "word": "2D",
+     "guess": "RFU"
+    },
+    {
+     "word": "6A",
+     "guess": "BARNESM"
+    },
+    {
+     "word": "3A",
+     "guess": ""
+    },
+    {
+     "word": "1A",
+     "guess": "BRISBANE"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 6
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "7A",
+     "guess": "NUSA"
+    },
+    {
+     "word": "1A",
+     "guess": "BRISBANE"
+    },
+    {
+     "word": "2D",
+     "guess": "RFU"
+    },
+    {
+     "word": "3A",
+     "guess": "MUSEVENI"
+    },
+    {
+     "word": "6A",
+     "guess": "BURNHAM"
+    },
+    {
+     "word": "4D",
+     "guess": "EVERTON"
+    },
+    {
+     "word": "6D",
+     "guess": "BBC"
+    },
+    {
+     "word": "5D",
+     "guess": "IMAX"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 8
+  }
+ ]
+}

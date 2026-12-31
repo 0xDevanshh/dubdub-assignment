@@ -1,0 +1,1929 @@
+{
+ "kind": "loop",
+ "run": "20261231T115431",
+ "days": [
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18"
+ ],
+ "commit": "e29352ec7e33071cd68d9d609d06629f92b44b94",
+ "code": "d703f06e690d8a2390f390473474191895d31db939e05bead17aab6f9dcaed80",
+ "player_hash": "b884149c2239433c816af70b94a940902b6c2b0d201a2993db5c32d95f04de2e",
+ "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+ "finished": null,
+ "sessions": [
+  {
+   "started": "2026-12-31T11:54:31Z",
+   "ended": "2026-12-31T12:19:15Z",
+   "how": "stopped by a person"
+  },
+  {
+   "started": "2026-12-31T14:19:50Z",
+   "ended": "2026-12-31T14:37:31Z",
+   "how": "paused: free limit on openai/gpt-oss-120b: the next call has to wait 1077 minutes. Run the same command later; finished calls come from the cache."
+  }
+ ],
+ "items": {
+  "round-1": {
+   "news_date": "2026-12-14",
+   "round": 1,
+   "failed_tries": [],
+   "puzzle": "round-1.json",
+   "words": {
+    "1A": {
+     "answer": "SERKIS",
+     "clue": "Actor-director who returns as Gollum in the upcoming hunt trailer",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "2D": {
+     "answer": "INFANTINO",
+     "clue": "President whose World Cup sell-off scheme sparked the council-document saga",
+     "topic": "sports",
+     "tag": "body",
+     "style": "direct"
+    },
+    "3D": {
+     "answer": "WATER",
+     "clue": "What the South African minister said she lacked in her village",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "4D": {
+     "answer": "LIBERTY",
+     "clue": "Iconic New York monument featured in the opening of the feel-good movie’s credits",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "5A": {
+     "answer": "FIFA",
+     "clue": "Governing body that released controversial World Cup sell-off papers",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "6D": {
+     "answer": "NACC",
+     "clue": "Agency watchdog’s report on the corrupt conduct case",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "7A": {
+     "answer": "ALBANESE",
+     "clue": "Australian prime minister urging the Russian president to stop the conflict",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "8A": {
+     "answer": "CARDIFF",
+     "clue": "Welsh capital where the Joshua-Fury bout drew a hostile crowd",
+     "topic": "sports",
+     "tag": "body",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2026-12-31T11:58:00Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     },
+     "entertainment_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     },
+     "current_affairs_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2026-12-31T11:59:11Z",
+     "persona": "sports_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "CARDIFF",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "ALBANESE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "ITIA"
+      },
+      {
+       "word": "5A",
+       "guess": "FIFA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "TIMESQUARE"
+      },
+      {
+       "word": "3D",
+       "guess": "WATER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "ANJELICAVILA"
+      },
+      {
+       "word": "2D",
+       "guess": "INFANTINO",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2026-12-31T12:00:39Z",
+     "persona": "entertainment_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "LIBERTY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "ALBANESE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "CARDIFF",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "ANDYSERKIS"
+      },
+      {
+       "word": "5A",
+       "guess": "FIFA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "ASIC"
+      },
+      {
+       "word": "3D",
+       "guess": "WATER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SEPPBLATTER"
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2026-12-31T12:02:11Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3D",
+       "guess": "WATER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "ALBANESE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "ANDREW",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "CARDIFF",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "FIFA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "NACC",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "TIMES"
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SEINFELD"
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 208.9,
+    "play": 251.6,
+    "learn": 1.2
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 16638,
+    "qwen/qwen3.8-27b": 7450
+   },
+   "creation": {
+    "run_id": "loop-20261231T115431-round-1-try1",
+    "state_version": 0,
+    "crossings": 10,
+    "layouts_scored": 1236,
+    "made": 45,
+    "left": 28,
+    "drops": {
+     "quality check": 8,
+     "duplicate answer": 1,
+     "answer is not a word in the article": 3,
+     "answer is not one word of 3-9 letters": 3,
+     "supporting sentence is not in the article": 2
+    }
+   },
+   "state_version": 0,
+   "checker": "PASS",
+   "learned": {
+    "state_before": 0,
+    "state_after": 1,
+    "state_hash": "bda9bf89867f2f156889fc7e0f2476dda72c317d5330124e12514de4a3364a81",
+    "table": [
+     {
+      "cell": "own|headline|direct",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 3,
+       "solved": 3
+      },
+      "rate_before": 0.5,
+      "rate_after": 0.815
+     },
+     {
+      "cell": "own|headline|medium",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 1,
+       "solved": 1
+      },
+      "rate_before": 0.5,
+      "rate_after": 0.762
+     },
+     {
+      "cell": "own|body|direct",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 2,
+       "solved": 2
+      },
+      "rate_before": 0.5,
+      "rate_after": 0.708
+     },
+     {
+      "cell": "own|body|oblique",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 2,
+       "solved": 1
+      },
+      "rate_before": 0.5,
+      "rate_after": 0.583
+     },
+     {
+      "cell": "other|headline|direct",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 6,
+       "solved": 4
+      },
+      "rate_before": 0.5,
+      "rate_after": 0.65
+     },
+     {
+      "cell": "other|headline|medium",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 2,
+       "solved": 2
+      },
+      "rate_before": 0.5,
+      "rate_after": 0.725
+     },
+     {
+      "cell": "other|body|direct",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 4,
+       "solved": 2
+      },
+      "rate_before": 0.5,
+      "rate_after": 0.42
+     },
+     {
+      "cell": "other|body|oblique",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 4,
+       "solved": 0
+      },
+      "rate_before": 0.5,
+      "rate_after": 0.22
+     }
+    ],
+    "reflection": {
+     "status": "ok",
+     "accepted": [
+      {
+       "action": "add",
+       "lesson_id": "L1",
+       "text": "When an answer is only in the article body, write the clue in a direct style rather than an oblique one.",
+       "effect": "easier",
+       "affects": "body entries",
+       "evidence": [
+        "1A",
+        "4D"
+       ],
+       "reason": "Both solvers missed body‑oblique clues (SERKIS and LIBERTY) but succeeded on body‑direct clues, showing oblique body clues are too difficult."
+      }
+     ],
+     "rejected": []
+    },
+    "lessons": [
+     {
+      "id": "L1",
+      "text": "When an answer is only in the article body, write the clue in a direct style rather than an oblique one.",
+      "effect": "easier",
+      "affects": "body entries",
+      "evidence": [
+       "round 1: 1A",
+       "round 1: 4D"
+      ]
+     }
+    ]
+   }
+  },
+  "round-2": {
+   "news_date": "2026-12-15",
+   "round": 2,
+   "failed_tries": [],
+   "puzzle": "round-2.json",
+   "words": {
+    "1A": {
+     "answer": "SHOCK",
+     "clue": "The biggest surprise of the 2027 PDC world championships, according to the article",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "2D": {
+     "answer": "HUNT",
+     "clue": "Qualifier who pulled off the biggest upset of the 2027 PDC world championships",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "3D": {
+     "answer": "CHERKI",
+     "clue": "Young City forward who single-handedly dismantled Bradford in the Carabao Cup",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4D": {
+     "answer": "OLYMPICS",
+     "clue": "Global sporting event Clare Balding has previously presented",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "5A": {
+     "answer": "PALIN",
+     "clue": "Python who lamented a loss of humour on Radio 4",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "medium"
+    },
+    "6A": {
+     "answer": "TRUMP",
+     "clue": "Former US president who said AI limits would hurt ‘brilliant geniuses’",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "7A": {
+     "answer": "HOLIDAY",
+     "clue": "Rom-com that sparked a real-life Christmas-time home exchange",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "8A": {
+     "answer": "DOGS",
+     "clue": "Sniffers that police bring to music events, according to the report",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2026-12-31T12:05:44Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.43,
+      "chance_of_5_or_6": 0.574
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.51,
+      "chance_of_5_or_6": 0.557
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.4,
+      "chance_of_5_or_6": 0.572
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2026-12-31T12:07:14Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HUNT"
+      },
+      {
+       "word": "2D",
+       "guess": "HUNT",
+       "correct": true,
+       "rejected": "JOEHUNT"
+      },
+      {
+       "word": "3D",
+       "guess": "CHERKI",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "DOGS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "WORLD"
+      },
+      {
+       "word": "5A",
+       "guess": "CREEK",
+       "correct": false,
+       "rejected": "CLEESE"
+      },
+      {
+       "word": "6A",
+       "guess": "TRUMP",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2026-12-31T12:08:55Z",
+     "persona": "entertainment_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HUNT"
+      },
+      {
+       "word": "2D",
+       "guess": "HUNT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "CHERKI",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "OLYMPICS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "PALIN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEHOLIDAY"
+      },
+      {
+       "word": "6A",
+       "guess": "TRUMP",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "DOGS",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2026-12-31T12:10:42Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "TRUMP",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "HUNT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "RASHID",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HUNT"
+      },
+      {
+       "word": "8A",
+       "guess": "DOGS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "CLEESE"
+      },
+      {
+       "word": "4D",
+       "guess": "OLYMPICS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SWAPITOUT"
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 211.1,
+    "play": 298.7,
+    "learn": 2.0
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 17773,
+    "qwen/qwen3.8-27b": 7189
+   },
+   "creation": {
+    "run_id": "loop-20261231T115431-round-2-try1",
+    "state_version": 1,
+    "crossings": 7,
+    "layouts_scored": 6317,
+    "made": 39,
+    "left": 30,
+    "drops": {
+     "quality check": 5,
+     "supporting sentence is not in the article": 3,
+     "answer is not a word in the article": 1
+    }
+   },
+   "state_version": 1,
+   "checker": "PASS",
+   "learned": {
+    "state_before": 1,
+    "state_after": 2,
+    "state_hash": "ec70aff1d998ca3933661999419b6cc6cc168696555d5e24ecfc23a58b2313b9",
+    "table": [
+     {
+      "cell": "own|headline|direct",
+      "before": {
+       "tried": 3,
+       "solved": 3
+      },
+      "after": {
+       "tried": 8,
+       "solved": 8
+      },
+      "rate_before": 0.815,
+      "rate_after": 0.863
+     },
+     {
+      "cell": "own|headline|medium",
+      "before": {
+       "tried": 1,
+       "solved": 1
+      },
+      "after": {
+       "tried": 3,
+       "solved": 1
+      },
+      "rate_before": 0.762,
+      "rate_after": 0.564
+     },
+     {
+      "cell": "own|body|medium",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 1,
+       "solved": 1
+      },
+      "rate_before": 0.611,
+      "rate_after": 0.694
+     },
+     {
+      "cell": "other|headline|direct",
+      "before": {
+       "tried": 6,
+       "solved": 4
+      },
+      "after": {
+       "tried": 16,
+       "solved": 12
+      },
+      "rate_before": 0.65,
+      "rate_after": 0.705
+     },
+     {
+      "cell": "other|headline|medium",
+      "before": {
+       "tried": 2,
+       "solved": 2
+      },
+      "after": {
+       "tried": 6,
+       "solved": 2
+      },
+      "rate_before": 0.725,
+      "rate_after": 0.458
+     },
+     {
+      "cell": "other|body|medium",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 2,
+       "solved": 0
+      },
+      "rate_before": 0.367,
+      "rate_after": 0.25
+     }
+    ],
+    "reflection": {
+     "status": "ok",
+     "accepted": [],
+     "rejected": [
+      {
+       "action": "revise",
+       "lesson_id": "L1",
+       "text": "When an answer appears only in the article body, write the clue in a direct style (avoid medium or oblique).",
+       "effect": "easier",
+       "affects": "body clues",
+       "evidence": [
+        "5A",
+        "6A"
+       ],
+       "reason": "Body‑only answers with non‑direct styles caused misses; making them direct improves solve rates.",
+       "why_rejected": "the evidence does not support 'easier': its words were solved 4 and missed 2 times, but must be missed more often than solved"
+      },
+      {
+       "action": "add",
+       "lesson_id": "",
+       "text": "For answers that appear only in headlines, use a direct clue style rather than medium or oblique.",
+       "effect": "easier",
+       "affects": "headline clues",
+       "evidence": [
+        "1A",
+        "2D",
+        "3D",
+        "4D",
+        "8A"
+       ],
+       "reason": "Medium headline clues had low success (2/6); direct style should raise solve counts.",
+       "why_rejected": "the evidence does not support 'easier': its words were solved 10 and missed 5 times, but must be missed more often than solved"
+      }
+     ]
+    },
+    "lessons": [
+     {
+      "id": "L1",
+      "text": "When an answer is only in the article body, write the clue in a direct style rather than an oblique one.",
+      "effect": "easier",
+      "affects": "body entries",
+      "evidence": [
+       "round 1: 1A",
+       "round 1: 4D"
+      ]
+     }
+    ]
+   }
+  },
+  "round-3": {
+   "news_date": "2026-12-16",
+   "round": 3,
+   "failed_tries": [],
+   "puzzle": "round-3.json",
+   "words": {
+    "1D": {
+     "answer": "TIMBER",
+     "clue": "Palace defender whose strike booked a place in the last four",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "2D": {
+     "answer": "DELPHICA",
+     "clue": "Secretive right-wing society that described itself as a living counter-revolution",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "3D": {
+     "answer": "STAN",
+     "clue": "Actor playing the Ukrainian president in the upcoming film",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4A": {
+     "answer": "PENIS",
+     "clue": "Word in a worm’s nickname that also names a body part",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "5A": {
+     "answer": "EAT",
+     "clue": "Verb that opens a headline about a cumbia-keyboard showdown",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "6A": {
+     "answer": "BBC",
+     "clue": "Broadcaster that partnered on the investigation into the co-owner’s conduct",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "7A": {
+     "answer": "CHARITIES",
+     "clue": "Associated organisations that clubs hope to profit from, according to the report",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "8A": {
+     "answer": "SULLIVAN",
+     "clue": "West Ham co-owner accused in the latest allegations",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2026-12-31T12:13:20Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.52,
+      "chance_of_5_or_6": 0.628
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.15,
+      "chance_of_5_or_6": 0.573
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.45,
+      "chance_of_5_or_6": 0.565
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2026-12-31T12:16:01Z",
+     "persona": "sports_fan",
+     "words_solved": 3,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "TIMBER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "CHARITIES",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "AOCIA",
+       "correct": false,
+       "rejected": "THUGS"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "ZELDA"
+      },
+      {
+       "word": "4A",
+       "guess": "PENIS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "START"
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TIMES"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "DAVIDSULLIVAN"
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2026-12-31T12:17:30Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "TIMBER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THIRDREICH"
+      },
+      {
+       "word": "3D",
+       "guess": "STAN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PENIS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "STARTS"
+      },
+      {
+       "word": "6A",
+       "guess": "ITV",
+       "correct": false,
+       "rejected": "SKYNEWS"
+      },
+      {
+       "word": "7A",
+       "guess": "CHARITIES",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2026-12-31T14:19:56Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "4A",
+       "guess": "PENIS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "TIMBER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "DELPHICA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "ZELDA"
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "OPENED"
+      },
+      {
+       "word": "8A",
+       "guess": "SULLIVAN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SKY"
+      },
+      {
+       "word": "7A",
+       "guess": "CHARITIES",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 155.4,
+    "play": 361.1,
+    "learn": 1.6
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 16611,
+    "qwen/qwen3.8-27b": 6785
+   },
+   "creation": {
+    "run_id": "loop-20261231T115431-round-3-try1",
+    "state_version": 2,
+    "crossings": 7,
+    "layouts_scored": 6022,
+    "made": 42,
+    "left": 27,
+    "drops": {
+     "quality check": 7,
+     "answer is not one word of 3-9 letters": 5,
+     "duplicate answer": 2,
+     "supporting sentence is not in the article": 1
+    }
+   },
+   "state_version": 2,
+   "checker": "PASS",
+   "learned": {
+    "state_before": 2,
+    "state_after": 3,
+    "state_hash": "931db38266fa7574e393b4de57c4dfd5fe4bd1cb21774c9a499bf216d7f9967c",
+    "table": [
+     {
+      "cell": "own|headline|direct",
+      "before": {
+       "tried": 8,
+       "solved": 8
+      },
+      "after": {
+       "tried": 14,
+       "solved": 12
+      },
+      "rate_before": 0.863,
+      "rate_after": 0.79
+     },
+     {
+      "cell": "own|headline|medium",
+      "before": {
+       "tried": 3,
+       "solved": 1
+      },
+      "after": {
+       "tried": 4,
+       "solved": 1
+      },
+      "rate_before": 0.564,
+      "rate_after": 0.48
+     },
+     {
+      "cell": "own|body|oblique",
+      "before": {
+       "tried": 2,
+       "solved": 1
+      },
+      "after": {
+       "tried": 3,
+       "solved": 2
+      },
+      "rate_before": 0.607,
+      "rate_after": 0.667
+     },
+     {
+      "cell": "other|headline|direct",
+      "before": {
+       "tried": 16,
+       "solved": 12
+      },
+      "after": {
+       "tried": 28,
+       "solved": 19
+      },
+      "rate_before": 0.705,
+      "rate_after": 0.656
+     },
+     {
+      "cell": "other|headline|medium",
+      "before": {
+       "tried": 6,
+       "solved": 2
+      },
+      "after": {
+       "tried": 8,
+       "solved": 2
+      },
+      "rate_before": 0.458,
+      "rate_after": 0.38
+     },
+     {
+      "cell": "other|body|oblique",
+      "before": {
+       "tried": 4,
+       "solved": 0
+      },
+      "after": {
+       "tried": 6,
+       "solved": 0
+      },
+      "rate_before": 0.2,
+      "rate_after": 0.155
+     }
+    ],
+    "reflection": {
+     "status": "ok",
+     "accepted": [],
+     "rejected": [
+      {
+       "action": "add",
+       "lesson_id": "",
+       "text": "For clues drawn from article bodies, use only direct clue style; avoid medium and oblique styles.",
+       "effect": "easier",
+       "affects": "body clues",
+       "evidence": [
+        "2D",
+        "5A",
+        "6A"
+       ],
+       "reason": "Body entries with direct style were solved perfectly (2/2), while medium and oblique body clues had low success (1/1 and 2/3), showing direct style aids solvers.",
+       "why_rejected": "it mentions a name from that day's news: clue"
+      },
+      {
+       "action": "revise",
+       "lesson_id": "L1",
+       "text": "When an answer appears only in the article body, write the clue in a direct style rather than an oblique one.",
+       "effect": "easier",
+       "affects": "body clues",
+       "evidence": [
+        "2D",
+        "5A",
+        "6A"
+       ],
+       "reason": "The original lesson already improves body clues, but data shows medium body clues also succeed; clarifying that only direct style should be used eliminates the few failing medium/oblique attempts.",
+       "why_rejected": "it mentions a name from that day's news: clue"
+      }
+     ]
+    },
+    "lessons": [
+     {
+      "id": "L1",
+      "text": "When an answer is only in the article body, write the clue in a direct style rather than an oblique one.",
+      "effect": "easier",
+      "affects": "body entries",
+      "evidence": [
+       "round 1: 1A",
+       "round 1: 4D"
+      ]
+     }
+    ]
+   }
+  },
+  "round-4": {
+   "news_date": "2026-12-17",
+   "round": 4,
+   "failed_tries": [],
+   "puzzle": "round-4.json",
+   "words": {
+    "1A": {
+     "answer": "BRISBANE",
+     "clue": "City where the locked house sits, north of the Queensland capital",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "2D": {
+     "answer": "RFU",
+     "clue": "Governing body that secured extra concert licences for Twickenham",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "3A": {
+     "answer": "MUSEVENI",
+     "clue": "Ugandan president whose son urged scrapping the anti-homosexuality act",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4D": {
+     "answer": "EVERTON",
+     "clue": "Dominant Premier League side that beat Fleetwood to reach the Carabao Cup semi-finals",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "5D": {
+     "answer": "IMAX",
+     "clue": "Format that broke box-office records for splashy spectacle",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "6A": {
+     "answer": "BURNHAM",
+     "clue": "Manchester mayor whose plan targets the upper chamber",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "6D": {
+     "answer": "BBC",
+     "clue": "Public broadcaster facing a half-billion-pound savings push",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "7A": {
+     "answer": "NUSA",
+     "clue": "Norwegian winger whose January transfer to Arsenal was thwarted by Leipzig",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2026-12-31T14:23:42Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.05,
+      "chance_of_5_or_6": 0.567
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.16,
+      "chance_of_5_or_6": 0.535
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.13,
+      "chance_of_5_or_6": 0.577
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2026-12-31T14:26:54Z",
+     "persona": "sports_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "NUSA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "EVERTON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "BRISBANE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "RFU",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "MUSEVENI",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "BBC",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SPECTACLE"
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2026-12-31T14:28:13Z",
+     "persona": "entertainment_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "NUSA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "EVERTON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "BBC",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "IMAX",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "RFU",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "BARNESM",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "",
+       "correct": false,
+       "rejected": "YOWEERE"
+      },
+      {
+       "word": "1A",
+       "guess": "BRISBANE",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2026-12-31T14:29:41Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 8,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "NUSA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "BRISBANE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "RFU",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "MUSEVENI",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "BURNHAM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "EVERTON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "BBC",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "IMAX",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 224.6,
+    "play": 359.4,
+    "learn": 0.9
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 16685,
+    "qwen/qwen3.8-27b": 7084
+   },
+   "creation": {
+    "run_id": "loop-20261231T115431-round-4-try1",
+    "state_version": 3,
+    "crossings": 7,
+    "layouts_scored": 8462,
+    "made": 45,
+    "left": 28,
+    "drops": {
+     "quality check": 4,
+     "answer is not one word of 3-9 letters": 4,
+     "clue contains the answer": 6,
+     "supporting sentence is not in the article": 3
+    }
+   },
+   "state_version": 3,
+   "checker": "PASS",
+   "learned": {
+    "state_before": 3,
+    "state_after": 4,
+    "state_hash": "a0411bb10858fec3fa5e90d3bdfd882fb8fb3bb04d13496c901df96bec51b14e",
+    "table": [
+     {
+      "cell": "own|headline|direct",
+      "before": {
+       "tried": 14,
+       "solved": 12
+      },
+      "after": {
+       "tried": 20,
+       "solved": 18
+      },
+      "rate_before": 0.79,
+      "rate_after": 0.85
+     },
+     {
+      "cell": "own|headline|oblique",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 1,
+       "solved": 1
+      },
+      "rate_before": 0.633,
+      "rate_after": 0.73
+     },
+     {
+      "cell": "own|body|oblique",
+      "before": {
+       "tried": 3,
+       "solved": 2
+      },
+      "after": {
+       "tried": 4,
+       "solved": 3
+      },
+      "rate_before": 0.667,
+      "rate_after": 0.711
+     },
+     {
+      "cell": "other|headline|direct",
+      "before": {
+       "tried": 28,
+       "solved": 19
+      },
+      "after": {
+       "tried": 40,
+       "solved": 28
+      },
+      "rate_before": 0.656,
+      "rate_after": 0.686
+     },
+     {
+      "cell": "other|headline|oblique",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 2,
+       "solved": 2
+      },
+      "rate_before": 0.553,
+      "rate_after": 0.692
+     },
+     {
+      "cell": "other|body|oblique",
+      "before": {
+       "tried": 6,
+       "solved": 0
+      },
+      "after": {
+       "tried": 8,
+       "solved": 1
+      },
+      "rate_before": 0.155,
+      "rate_after": 0.214
+     }
+    ],
+    "reflection": {
+     "status": "ok",
+     "accepted": [],
+     "rejected": [
+      {
+       "action": "revise",
+       "lesson_id": "L1",
+       "text": "When an answer appears only in the article body, always write the clue in a direct style.",
+       "effect": "easier",
+       "affects": "body clues",
+       "evidence": [
+        "5D",
+        "6D",
+        "7A"
+       ],
+       "reason": "Body‑only answers had very low solve rates with oblique clues (1/8 overall), while direct body clues were solved consistently; making all body clues direct should raise success.",
+       "why_rejected": "the evidence does not support 'easier': its words were solved 8 and missed 1 times, but must be missed more often than solved"
+      }
+     ]
+    },
+    "lessons": [
+     {
+      "id": "L1",
+      "text": "When an answer is only in the article body, write the clue in a direct style rather than an oblique one.",
+      "effect": "easier",
+      "affects": "body entries",
+      "evidence": [
+       "round 1: 1A",
+       "round 1: 4D"
+      ]
+     }
+    ]
+   }
+  },
+  "round-5": {
+   "news_date": "2026-12-18",
+   "round": 5,
+   "failed_tries": [],
+   "puzzle": "round-5.json",
+   "words": {
+    "1A": {
+     "answer": "CUSHING",
+     "clue": "Former Manchester City coach now steering Arsenal Women",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "2D": {
+     "answer": "SHEIN",
+     "clue": "Chinese online retailer named in the investigation of unpaid UK warehouse staff",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "medium"
+    },
+    "3D": {
+     "answer": "HASTINGS",
+     "clue": "Centenary host city of the world’s oldest chess festival",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4A": {
+     "answer": "ARTETA",
+     "clue": "Arsenal boss who defended his former Tottenham colleague’s United chances",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "5D": {
+     "answer": "FITZROY",
+     "clue": "Island where a juvenile saltwater crocodile bit a swimmer",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "6A": {
+     "answer": "FIFA",
+     "clue": "Governing body that handed Netflix its US World Cup packages",
+     "topic": "sports",
+     "tag": "body",
+     "style": "direct"
+    },
+    "7A": {
+     "answer": "CYBER",
+     "clue": "Descriptor for the weekly wave of attacks on UK personal data",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "8A": {
+     "answer": "STRICTLY",
+     "clue": "BBC dance show nearing its final episode with a controversial trio",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2026-12-31T14:33:09Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.5,
+      "chance_of_5_or_6": 0.594
+     },
+     "entertainment_fan": {
+      "expected_solved": 4.94,
+      "chance_of_5_or_6": 0.54
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.58,
+      "chance_of_5_or_6": 0.574
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2026-12-31T14:34:34Z",
+     "persona": "sports_fan",
+     "words_solved": 7,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "FIFA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "HASTINGS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "ARTETA",
+       "correct": true,
+       "rejected": "ARTEETA"
+      },
+      {
+       "word": "5D",
+       "guess": "FITZROY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "CYBER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "CUSHING",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "SHEIN",
+       "correct": true,
+       "rejected": "SHEINUS"
+      },
+      {
+       "word": "8A",
+       "guess": "SKYDANCY",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2026-12-31T14:36:00Z",
+     "persona": "entertainment_fan",
+     "words_solved": 7,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "CUSHING",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "SHEIN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "HASTINGS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "ARTETA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "FITZROY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "NETFLIX"
+      },
+      {
+       "word": "7A",
+       "guess": "CYBER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "STRICTLY",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2026-12-31T14:37:31Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "5D",
+       "guess": "FITZROY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "CUSHING",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "SHEIN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "FAOCC",
+       "correct": false,
+       "rejected": "NFLPA"
+      },
+      {
+       "word": "3D",
+       "guess": "HASTINGS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "ARTETA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "CYBER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHOWBIZ"
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 206.4,
+    "play": 262.4,
+    "learn": 0.0
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 14950,
+    "qwen/qwen3.8-27b": 7030
+   },
+   "creation": {
+    "run_id": "loop-20261231T115431-round-5-try1",
+    "state_version": 4,
+    "crossings": 7,
+    "layouts_scored": 626,
+    "made": 37,
+    "left": 27,
+    "drops": {
+     "answer is not one word of 3-9 letters": 4,
+     "quality check": 6
+    }
+   },
+   "state_version": 4,
+   "checker": "PASS"
+  }
+ }
+}

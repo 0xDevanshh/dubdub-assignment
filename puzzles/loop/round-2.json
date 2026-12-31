@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "round-2",
+ "news_date": "2026-12-15",
+ "grid": [
+  "####SHOCK",
+  "###O#U#H#",
+  "#PALIN#E#",
+  "###Y#T#R#",
+  "TRUMP##K#",
+  "###P###I#",
+  "HOLIDAY##",
+  "###C#####",
+  "DOGS#####"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 5,
+   "answer": "SHOCK",
+   "clue": "The biggest surprise of the 2027 PDC world championships, according to the article",
+   "topic": "sports",
+   "source": {
+    "title": "Hunt stuns Clayton and Searle edges out Sykes on day of PDC World Darts drama",
+    "url": "https://www.theguardian.com/sport/2026/dec/15/pdc-world-darts-ryan-searle-tom-sykes-jonny-clayton-archie-self",
+    "published_date": "2026-12-15"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 6,
+   "answer": "HUNT",
+   "clue": "Qualifier who pulled off the biggest upset of the 2027 PDC world championships",
+   "topic": "sports",
+   "source": {
+    "title": "Hunt stuns Clayton and Searle edges out Sykes on day of PDC World Darts drama",
+    "url": "https://www.theguardian.com/sport/2026/dec/15/pdc-world-darts-ryan-searle-tom-sykes-jonny-clayton-archie-self",
+    "published_date": "2026-12-15"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 1,
+   "col": 8,
+   "answer": "CHERKI",
+   "clue": "Young City forward who single-handedly dismantled Bradford in the Carabao Cup",
+   "topic": "sports",
+   "source": {
+    "title": "Cherki runs show as Manchester City rout 10-man Bradford to reach semis",
+    "url": "https://www.theguardian.com/football/2026/dec/15/manchester-city-bradford-carabao-cup-quarter-final-match-report",
+    "published_date": "2026-12-15"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 2,
+   "col": 4,
+   "answer": "OLYMPICS",
+   "clue": "Global sporting event Clare Balding has previously presented",
+   "topic": "entertainment",
+   "source": {
+    "title": "Radio 4 names Clare Balding as new host of Desert Island Discs",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/15/radio-4-names-clare-balding-new-host-desert-island-discs",
+    "published_date": "2026-12-15"
+   }
+  },
+  {
+   "id": "5A",
+   "direction": "across",
+   "row": 3,
+   "col": 2,
+   "answer": "PALIN",
+   "clue": "Python who lamented a loss of humour on Radio 4",
+   "topic": "entertainment",
+   "source": {
+    "title": "A ‘miserable’ shoot and ‘pathetic’ ending – yet John Cleese raises a goblet to Monty Python and the Holy Grail",
+    "url": "https://www.theguardian.com/stage/2026/dec/15/john-cleese-monty-python-and-the-holy-grail",
+    "published_date": "2026-12-15"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 5,
+   "col": 1,
+   "answer": "TRUMP",
+   "clue": "Former US president who said AI limits would hurt ‘brilliant geniuses’",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
+    "url": "https://www.theguardian.com/technology/2026/dec/15/donald-trump-andy-burnham-ai-global-safety-agreement",
+    "published_date": "2026-12-15"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 7,
+   "col": 1,
+   "answer": "HOLIDAY",
+   "clue": "Rom-com that sparked a real-life Christmas-time home exchange",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘I was like, “Oh my god, is this my Jude Law?”’: the women inspired to house swap by The Holiday",
+    "url": "https://www.theguardian.com/film/2026/dec/15/real-women-house-swap-the-holiday-nancy-myers-jude-law-kate-winslet-cameron-diaz",
+    "published_date": "2026-12-15"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 9,
+   "col": 1,
+   "answer": "DOGS",
+   "clue": "Sniffers that police bring to music events, according to the report",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Experts say sniffer dogs encourage harmful drug taking at festivals. NSW police is keeping them anyway",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/15/sydney-epik-festival-deaths-nsw-police-drug-sniffer-dogs-pill-testing-ntwnfb",
+    "published_date": "2026-12-15"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": "HUNT"
+    },
+    {
+     "word": "3D",
+     "guess": "CHERKI"
+    },
+    {
+     "word": "8A",
+     "guess": "DOGS"
+    },
+    {
+     "word": "4D",
+     "guess": ""
+    },
+    {
+     "word": "5A",
+     "guess": "CREEK"
+    },
+    {
+     "word": "6A",
+     "guess": "TRUMP"
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": "HUNT"
+    },
+    {
+     "word": "3D",
+     "guess": "CHERKI"
+    },
+    {
+     "word": "4D",
+     "guess": "OLYMPICS"
+    },
+    {
+     "word": "5A",
+     "guess": "PALIN"
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": "TRUMP"
+    },
+    {
+     "word": "8A",
+     "guess": "DOGS"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 6
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "6A",
+     "guess": "TRUMP"
+    },
+    {
+     "word": "2D",
+     "guess": "HUNT"
+    },
+    {
+     "word": "3D",
+     "guess": "RASHID"
+    },
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "8A",
+     "guess": "DOGS"
+    },
+    {
+     "word": "5A",
+     "guess": ""
+    },
+    {
+     "word": "4D",
+     "guess": "OLYMPICS"
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  }
+ ]
+}

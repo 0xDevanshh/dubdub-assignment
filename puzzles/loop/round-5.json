@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "round-5",
+ "news_date": "2026-12-18",
+ "grid": [
+  "##CUSHING",
+  "#H##H####",
+  "#ARTETA#F",
+  "#S##I###I",
+  "#T##N###T",
+  "FIFA####Z",
+  "#N##CYBER",
+  "#G######O",
+  "#STRICTLY"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 3,
+   "answer": "CUSHING",
+   "clue": "Former Manchester City coach now steering Arsenal Women",
+   "topic": "sports",
+   "source": {
+    "title": "Nick Cushing targets trophies after being appointed Arsenal Women head coach",
+    "url": "https://www.theguardian.com/football/2026/dec/18/nick-cushing-arsenal-women-wsl-womens-super-league",
+    "published_date": "2026-12-18"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 5,
+   "answer": "SHEIN",
+   "clue": "Chinese online retailer named in the investigation of unpaid UK warehouse staff",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Revealed: UK workers in Chinese-owned warehouses deprived of pay and asked to work for free",
+    "url": "https://www.theguardian.com/business/2026/dec/18/uk-workers-chinese-owned-warehouses-deprived-pay-work",
+    "published_date": "2026-12-18"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 2,
+   "col": 2,
+   "answer": "HASTINGS",
+   "clue": "Centenary host city of the world’s oldest chess festival",
+   "topic": "sports",
+   "source": {
+    "title": "Hastings international chess tournament assembles strong field as it celebrates 100th edition",
+    "url": "https://www.theguardian.com/sport/2026/dec/18/hastings-international-chess-tournament-strong-field-100th-edition",
+    "published_date": "2026-12-18"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 3,
+   "col": 2,
+   "answer": "ARTETA",
+   "clue": "Arsenal boss who defended his former Tottenham colleague’s United chances",
+   "topic": "sports",
+   "source": {
+    "title": "‘Dangerous’ Manchester United too good to go down, insists Mikel Arteta",
+    "url": "https://www.theguardian.com/football/2026/dec/18/manchester-united-too-good-to-go-down-insists-mikel-arteta-arsenal",
+    "published_date": "2026-12-18"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 3,
+   "col": 9,
+   "answer": "FITZROY",
+   "clue": "Island where a juvenile saltwater crocodile bit a swimmer",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Rare crocodile attack at Queensland’s popular Fitzroy Island leaves woman in hospital",
+    "url": "https://www.theguardian.com/environment/2026/dec/18/woman-bitten-by-crocodile-attack-fitzroy-island-qld",
+    "published_date": "2026-12-18"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 6,
+   "col": 1,
+   "answer": "FIFA",
+   "clue": "Governing body that handed Netflix its US World Cup packages",
+   "topic": "sports",
+   "source": {
+    "title": "Netflix has no plans to sub-license games to free US broadcasters amid backlash to World Cup paywall",
+    "url": "https://www.theguardian.com/football/2026/dec/18/netflix-fifa-world-cup-paywall-sublicense-tv-rights",
+    "published_date": "2026-12-18"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 7,
+   "col": 5,
+   "answer": "CYBER",
+   "clue": "Descriptor for the weekly wave of attacks on UK personal data",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Britain hit by more than 100 cyber-attacks a week, watchdog says",
+    "url": "https://www.theguardian.com/technology/2026/dec/18/britain-100-cyber-attacks-a-week",
+    "published_date": "2026-12-18"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 9,
+   "col": 2,
+   "answer": "STRICTLY",
+   "clue": "BBC dance show nearing its final episode with a controversial trio",
+   "topic": "entertainment",
+   "source": {
+    "title": "Strictly’s ‘throuple’ may have found their groove as series reaches climax",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/18/strictly-come-dancing-series-climax-new-presenters-ratings",
+    "published_date": "2026-12-18"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "6A",
+     "guess": "FIFA"
+    },
+    {
+     "word": "3D",
+     "guess": "HASTINGS"
+    },
+    {
+     "word": "4A",
+     "guess": "ARTETA"
+    },
+    {
+     "word": "5D",
+     "guess": "FITZROY"
+    },
+    {
+     "word": "7A",
+     "guess": "CYBER"
+    },
+    {
+     "word": "1A",
+     "guess": "CUSHING"
+    },
+    {
+     "word": "2D",
+     "guess": "SHEIN"
+    },
+    {
+     "word": "8A",
+     "guess": "SKYDANCY"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 7
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "1A",
+     "guess": "CUSHING"
+    },
+    {
+     "word": "2D",
+     "guess": "SHEIN"
+    },
+    {
+     "word": "3D",
+     "guess": "HASTINGS"
+    },
+    {
+     "word": "4A",
+     "guess": "ARTETA"
+    },
+    {
+     "word": "5D",
+     "guess": "FITZROY"
+    },
+    {
+     "word": "6A",
+     "guess": ""
+    },
+    {
+     "word": "7A",
+     "guess": "CYBER"
+    },
+    {
+     "word": "8A",
+     "guess": "STRICTLY"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 7
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "5D",
+     "guess": "FITZROY"
+    },
+    {
+     "word": "1A",
+     "guess": "CUSHING"
+    },
+    {
+     "word": "2D",
+     "guess": "SHEIN"
+    },
+    {
+     "word": "6A",
+     "guess": "FAOCC"
+    },
+    {
+     "word": "3D",
+     "guess": "HASTINGS"
+    },
+    {
+     "word": "4A",
+     "guess": "ARTETA"
+    },
+    {
+     "word": "7A",
+     "guess": "CYBER"
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 6
+  }
+ ]
+}
