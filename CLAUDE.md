@@ -33,11 +33,16 @@ Never edit check_puzzle.py.
 ## Architecture
 
 ### LLM access (llm.py)
-- Groq through its OpenAI-compatible API. Base URL and model names live in one config file.
-- Start with creator openai/gpt-oss-120b and player openai/gpt-oss-20b. Compare 20b and 120b as the player on development days only, then fix the choice.
+- This project must cost nothing. Never use a paid model, plan or service.
+- Player: a local model through Ollama's OpenAI-compatible API. Same model file, settings and prompt for every run. Log the model digest with the player hash.
+- Creator and reflection: Groq openai/gpt-oss-120b, free plan.
+- Quality check: Groq qwen/qwen3.8-27b, free plan. It is a preview model, so the name lives in config.
+- Providers, model names, limits and budgets live in config.toml.
+- Free limits per model: 10 requests/min, 100 requests/day, 8K tokens/min, 200K tokens/day. llm.py tracks usage, waits when needed, and stops cleanly so a run can resume from cache. It also stops if Groq reports limits above the free plan's.
+- Budget per puzzle: at most 20K tokens on gpt-oss-120b (creator and reflection together) and 15K on qwen. Every request, including its maximum output, stays under 8K tokens.
 - Validate JSON output in code, with limited retries. On a 429, wait for the time in the response headers.
 - Cache responses on disk by full request plus a repeat number, so a crashed run resumes. Repeated plays use different repeat numbers.
-- Log tokens and estimated cost per run. Stop if a run passes the cap in config (default $3).
+- Log tokens per run.
 
 ### News (news.py)
 - Guardian Open Platform API: headline and body text by date, cached to disk. Respect rate limits.
@@ -47,6 +52,7 @@ Never edit check_puzzle.py.
 - Drop live blogs, quizzes, crosswords, galleries and very short pieces.
 
 ### Creator (creator.py, grid.py)
+0. Reading (code): a fixed number of articles per topic, headline and opening paragraphs only, chosen by a fixed rule, so each request fits the 8K limit. The player still searches ALL its permitted reading.
 1. Candidates (LLM): about 40 answer/clue candidates across topics, each with answer, clue, article id, supporting fact and clue style (direct / medium / oblique).
 2. Filter (code): answers A-Z only, 3-9 letters, unique, present in the source article. A clue must not contain ANY answer as a substring once spaces and punctuation are removed (ACTOR fails inside "factory"). Tag each candidate headline if its answer appears in any headline that day, otherwise body.
 3. Quality check (separate LLM call, pass/fail, never sees solve rates): clue is supported by the article, points to one answer, makes sense on its own, and does not make fun of a tragedy.
