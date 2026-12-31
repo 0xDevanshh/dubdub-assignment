@@ -88,8 +88,9 @@ class World:
             data = {"items": [{"id": int(i), "reason": "fake", "pass": True} for i in re.findall(r"^id (\d+)", text, re.M)]}
         else:
             n = sum(r == "reflection" for r, _ in self.calls)
-            first = re.search(r"^(\d+[AD]) ", text, re.M).group(1)
-            data = {"changes": [{"evidence": [first], **c} for c in self.changes.get(n, [])]}
+            ids = re.findall(r"^(\d+[AD]) ", text, re.M)
+            missed = max(ids, key=lambda i: len(re.findall(rf"^\d+\. {i}: (?!correct)", text, re.M)))
+            data = {"changes": [{"evidence": [missed], **c} for c in self.changes.get(n, [])]}
         usage = {"prompt_tokens": 1000, "completion_tokens": 500}
         owner._record(role, body["model"], usage)
         return {"model": body["model"], "usage": usage, "choices": [{"message": {"content": json.dumps(data)}}]}, {}
@@ -219,6 +220,8 @@ def test_evaluate_and_final_use_the_frozen_learned_state(world):
         assert log["items"][f"table_only-{day}"]["creation"]["candidates_from"] == v0_run
     numbers = report.evaluation_numbers(log["items"])
     assert all(x["all"]["games"] == 18 and x["plays"] == 6 for x in numbers.values())
+    assert all([d["games"] for d in x["days"].values()] == [9, 9] and list(x["days"]) == EVAL for x in numbers.values())
+    assert f"| full | {EVAL[1]} |" in (world.root / "logs" / "evaluation.md").read_text()
     assert world.go("final", FINAL) == 0
     for n, day in enumerate(FINAL, 1):
         puzzle = json.loads((world.root / "final" / f"final-{n}.json").read_text())
@@ -280,6 +283,9 @@ def test_words_never_attempted_are_not_evidence():
     assert sum(c["tried"] for c in table.values()) == 0           # the old table is untouched
 
 
+RESULTS = {i: (0, 3) for i in WORDS}  # every word missed by all three
+
+
 def change(**more):
     return {**GOOD_LESSON, "evidence": ["1A"], **more}
 
@@ -301,20 +307,60 @@ LESSON = {"id": "L1", "text": "old", "effect": "easier", "affects": "x", "eviden
 def test_bad_lessons_are_rejected_with_a_reason(bad, why):
     names = learn.names_of_the_day(fake_pool(LOOP[0])["articles"])
     state = {**rates.new_state(), "lessons": [LESSON]}
-    lessons, accepted, rejected, _ = learn.apply_changes(state, [bad], WORDS, ["TROPHY", "ALBUM"], names, 2)
+    lessons, accepted, rejected, _ = learn.apply_changes(state, [bad], RESULTS, ["TROPHY", "ALBUM"], names, 2)
     assert lessons == [LESSON] and not accepted and why in rejected[0]["why_rejected"]
+
+
+def practice_change(round_number, action):
+    """A lesson the reflection model really proposed in the practice loop, with the counts of that round."""
+    folder = Path(__file__).resolve().parent.parent / "logs" / "practice"
+    item = json.loads((folder / "improvement_log.json").read_text())["items"][f"round-{round_number}"]
+    found = next(c for c in item["learned"]["reflection"]["accepted"] if c["action"] == action)
+    return found, learn.word_results(item["words"], list(item["games"].values()))
+
+
+def test_practice_lesson_l1_is_accepted_and_l2_is_rejected():
+    l1, results = practice_change(1, "add")
+    assert l1["effect"] == "easier" and learn.rejection(l1, [], results, [], set()) is None
+    l2, results = practice_change(2, "add")
+    assert l2["effect"] == "harder"
+    assert "solved 3 and missed 3 times" in learn.rejection(l2, [], results, [], set())
+
+
+@pytest.mark.parametrize("effect, solved, missed, accepted", [
+    ("easier", 1, 2, True), ("easier", 2, 1, False), ("easier", 0, 0, False), ("easier", 1, 1, False),
+    ("harder", 2, 1, True), ("harder", 1, 2, False), ("harder", 1, 1, False)])
+@pytest.mark.parametrize("action", ["add", "revise"])
+def test_a_lesson_needs_results_that_support_it(action, effect, solved, missed, accepted):
+    proposal = change(action=action, effect=effect, lesson_id="L1" if action == "revise" else "")
+    why = learn.rejection(proposal, [LESSON], {"1A": (solved, missed)}, [], set())
+    assert (why is None) == accepted
+    assert accepted or f"solved {solved} and missed {missed}" in why
+
+
+def test_only_real_attempts_count_as_evidence():
+    games = [game("sports_fan", ("1A", False), gave_up=True), game("entertainment_fan", ("1A", True), ("2D", False))]
+    assert learn.word_results(WORDS, games) == {"1A": (1, 1), "2D": (0, 1), "3D": (0, 0)}
+
+
+def test_lessons_may_say_solvers_but_not_touch_personas_giving_up_or_the_checker():
+    text = "For words that solvers will see only in headlines, use direct clues rather than oblique ones"
+    assert learn.rejection(change(text=text), [], RESULTS, [], set()) is None
+    for bad in ("Write clues that suit each persona better than now", "Write clues that stop solvers from giving up early",
+                "Write clues that the checker will always let through"):
+        assert "may not change" in learn.rejection(change(text=bad), [], RESULTS, [], set())
 
 
 def test_lesson_limits_and_the_three_actions():
     state = {**rates.new_state(), "lessons": [LESSON], "next_lesson": 2}
     lessons, accepted, rejected, number = learn.apply_changes(
-        state, [change(action="revise", lesson_id="L1"), change(), change()], WORDS, [], set(), 2)
+        state, [change(action="revise", lesson_id="L1"), change(), change()], RESULTS, [], set(), 2)
     assert [x["id"] for x in lessons] == ["L1", "L2"] and number == 3
     assert lessons[0]["evidence"] == ["round 1: 1A", "round 2: 1A"] and accepted[0]["old_text"] == "old"
     assert "only 2 changes" in rejected[0]["why_rejected"]
-    assert learn.apply_changes(state, [change(action="retire", lesson_id="L1")], WORDS, [], set(), 2)[0] == []
+    assert learn.apply_changes(state, [change(action="retire", lesson_id="L1")], RESULTS, [], set(), 2)[0] == []
     full = {**state, "lessons": [{**LESSON, "id": f"L{n}"} for n in range(6)]}
-    assert "already 6" in learn.apply_changes(full, [change()], WORDS, [], set(), 2)[2][0]["why_rejected"]
+    assert "already 6" in learn.apply_changes(full, [change()], RESULTS, [], set(), 2)[2][0]["why_rejected"]
     assert state["lessons"] == [LESSON]
 
 

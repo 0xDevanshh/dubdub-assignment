@@ -35,7 +35,8 @@ def evaluation_numbers(items):
         result[creator] = {"all": summary(games), "plays": len(plays),
                            "all_three_on_target": sum(all(on_target(g["words_solved"]) for g in p) for p in plays),
                            "personas": {p: summary([g for g in games if g["persona"] == p])
-                                        for p in rates.PERSONA_TOPICS}}
+                                        for p in rates.PERSONA_TOPICS},
+                           "days": {i["news_date"]: summary(list(i["games"].values())) for i in mine}}
     return result
 
 
@@ -131,8 +132,13 @@ def render(log):
             for persona, a in x["personas"].items():
                 lines.append(f"| {name} | {persona} | {share(a['on_target'], a['games'])} | {a['average_distance']} | "
                              f"{a['average_solved']} | {a['gave_up']} |")
-        lines += ["", "The three games of one puzzle are not independent, so the real sample is "
-                  f"{len(log['days'])} puzzles per creator."]
+        lines += ["", "| Creator | Day | On target | Average distance | Average solved | Gave up |", "|---|---|---|---|---|---|"]
+        for name, x in numbers.items():
+            for day, a in x["days"].items():
+                lines.append(f"| {name} | {day} | {share(a['on_target'], a['games'])} | {a['average_distance']} | "
+                             f"{a['average_solved']} | {a['gave_up']} |")
+        lines += ["", f"There are only {len(log['days'])} puzzles per creator. The repeated games of one puzzle are "
+                  "not independent, so they do not make the sample bigger."]
     for name, item in log["items"].items():
         lines += ["", f"## {name}: news of {item['news_date']}"
                   + (f", creator v{item['state_version']}" if item["puzzle"] else ""), "", *puzzle_lines(item)]

@@ -56,7 +56,7 @@ def reply_schema(word_ids, lessons):
 
 # Lessons may not touch the player, the checker or the fixed quality rules.
 OFF_LIMITS = re.compile(
-    r"\b(the players?|solvers?|personas?|checker|grids?|9x9|crossings?|prompts?|code|editor|quality (check|rules?)|misses|giv(e|es|ing) up|"
+    r"\b(the players?|personas?|checker|grids?|9x9|crossings?|prompts?|code|editor|quality (check|rules?)|misses|giv(e|es|ing) up|"
     r"solve rates?|ignore|death|violen\w+|abuse|illness|injur\w+|tragic|first names?|per article|same article|"
     r"\d+ (letters|words)|each topic|topic mix|contain the answer|include the answer)\b", re.I)
 
@@ -127,10 +127,17 @@ def names_of_the_day(articles):
     return {t for w in capital for t in tokens(w)} - {t for w in lower for t in tokens(w)}
 
 
-def rejection(change, lessons, word_ids, answers, names):
-    """Why code refuses a proposed change, or None."""
+def word_results(word_ids, plays):
+    """id -> (times solved, times missed) over all personas. Words never tried count as neither."""
+    tries = [a for p in plays for a in p["attempts"]]
+    return {i: (sum(a["correct"] for a in tries if a["word"] == i),
+                sum(not a["correct"] for a in tries if a["word"] == i)) for i in word_ids}
+
+
+def rejection(change, lessons, results, answers, names):
+    """Why code refuses a proposed change, or None. results comes from word_results()."""
     ids = {x["id"] for x in lessons}
-    if not change["evidence"] or not set(change["evidence"]) <= set(word_ids):
+    if not change["evidence"] or not set(change["evidence"]) <= set(results):
         return "evidence is missing or names unknown words"
     if change["action"] in ("revise", "retire") and change["lesson_id"] not in ids:
         return "there is no such lesson"
@@ -147,16 +154,21 @@ def rejection(change, lessons, word_ids, answers, names):
         return f"it mentions an answer: {', '.join(sorted(found))}"
     if found := said & names:
         return f"it mentions a name from that day's news: {', '.join(sorted(found))}"
+    solved, missed = (sum(results[i][k] for i in set(change["evidence"])) for k in (0, 1))
+    if (missed <= solved) if change["effect"] == "easier" else (solved <= missed):
+        need = "missed more often than solved" if change["effect"] == "easier" else "solved more often than missed"
+        return f"the evidence does not support '{change['effect']}': its words were solved {solved} and missed " \
+               f"{missed} times, but must be {need}"
     return None
 
 
-def apply_changes(state, changes, word_ids, answers, names, round_number):
+def apply_changes(state, changes, results, answers, names, round_number):
     """Returns (lessons, accepted, rejected, next lesson number)."""
     lessons, number = copy.deepcopy(state["lessons"]), state["next_lesson"]
     accepted, rejected = [], []
     for i, change in enumerate(changes):
         why = f"only {MAX_CHANGES} changes are allowed per round" if i >= MAX_CHANGES else \
-            rejection(change, lessons, word_ids, answers, names)
+            rejection(change, lessons, results, answers, names)
         if why:
             rejected.append({**change, "why_rejected": why})
             continue
@@ -190,7 +202,7 @@ def learn(state, words, plays, articles, round_number, run_id):
         reply = LLM(run_id).ask_json("reflection", reflection_messages(words, plays, table, lessons),
                                     reply_schema(words, lessons))
         lessons, reflection["accepted"], reflection["rejected"], number = apply_changes(
-            state, reply["data"]["changes"], list(words), [w["answer"] for w in words.values()],
+            state, reply["data"]["changes"], word_results(words, plays), [w["answer"] for w in words.values()],
             names_of_the_day(articles), round_number)
     except Paused:
         raise  # a daily limit: stop here, so that the same command can finish this round later
