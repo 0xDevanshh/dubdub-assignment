@@ -25,9 +25,6 @@ tokens_per_minute = 8000
 tokens_per_day = 200000
 tokens_per_request = 8000
 
-[llm.providers.ollama]
-base_url = "http://localhost:11434/v1"
-
 # Most tokens one puzzle may use on each model, input plus output.
 [llm.puzzle_token_budget]
 "openai/gpt-oss-120b" = 20000
@@ -55,11 +52,14 @@ temperature = 0
 reasoning_effort = "none"
 max_completion_tokens = 2500
 
-# Proposed, not yet downloaded or approved. Fixed before the 5 rounds, never changed after.
-[llm.roles.player]
-provider = "ollama"
+# The local player. Fixed before the 5 rounds and never changed after that.
+[player]
+base_url = "http://localhost:11434"
 model = "qwen3.5:9b-q4_K_M"
-temperature = 0
-seed = 1
-reasoning_effort = "none"
-max_completion_tokens = 500
+think = false
+temperature = 0.2
+num_ctx = 8192                   # context size in tokens; prompts that would not fit are refused
+num_predict = 60                 # longest reply in tokens
+passage_words = 80               # articles are searched in pieces of this size
+headlines_per_clue = 3
+passages_per_clue = 2

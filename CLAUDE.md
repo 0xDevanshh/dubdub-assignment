@@ -34,7 +34,7 @@ Never edit check_puzzle.py.
 
 ### LLM access (llm.py)
 - This project must cost nothing. Never use a paid model, plan or service.
-- Player: a local model through Ollama's OpenAI-compatible API. Same model file, settings and prompt for every run. Log the model digest with the player hash.
+- Player: local qwen3.5:9b-q4_K_M through Ollama's native chat API, so the context size is set explicitly. Same model file, settings and prompt for every run. Log the model digest with the player hash.
 - Creator and reflection: Groq openai/gpt-oss-120b, free plan.
 - Quality check: Groq qwen/qwen3.8-27b, free plan. It is a preview model, so the name lives in config.
 - Providers, model names, limits and budgets live in config.toml.
