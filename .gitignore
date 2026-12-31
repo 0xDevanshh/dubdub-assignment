@@ -19,3 +19,6 @@ cache/
 
 # Game transcripts (contain article text)
 transcripts/
+
+# Creator reports (contain article sentences)
+reports/

@@ -7,6 +7,15 @@ seconds_between_requests = 1.1   # stay under 1 request per second
 max_retries = 4
 min_words = 150                  # shorter pieces are dropped
 
+[creator]
+articles_per_topic = 18
+extra_call_articles = 11         # the one extra call is smaller, to stay inside the puzzle's budget
+excerpt_words = 80               # opening words shown for each article
+candidates_per_call = 15
+min_candidates = 24              # fewer survivors than this triggers the extra call
+quality_batch = 15
+layout_attempts = 20000
+
 [llm]
 json_retries = 2
 http_retries = 6
@@ -36,7 +45,7 @@ provider = "groq"
 model = "openai/gpt-oss-120b"
 temperature = 0.7
 reasoning_effort = "low"
-max_completion_tokens = 4000
+max_completion_tokens = 2800
 
 [llm.roles.reflection]
 provider = "groq"
@@ -50,7 +59,7 @@ provider = "groq"
 model = "qwen/qwen3.8-27b"       # preview model: may change or disappear
 temperature = 0
 reasoning_effort = "none"
-max_completion_tokens = 2500
+max_completion_tokens = 1500
 
 # The local player. Fixed before the 5 rounds and never changed after that.
 [player]

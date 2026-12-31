@@ -1,0 +1,357 @@
+"""The creator: turns one day's news into a crossword.
+
+python creator.py --days 2026-12-08 --label a [--dry-run]
+
+read articles -> candidates (LLM) -> filters (code) -> quality check (second LLM) -> best layout (code)
+"""
+import argparse
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+import grid
+import news
+import rates
+from check_puzzle import check
+from llm import LLM
+from player import plain, tokens  # text helpers only: accents, quotes, splitting into words
+from settings import ROOT, load_config
+
+MAIN_TOPICS = ("sports", "entertainment", "current_affairs")
+PUZZLES, REPORTS = ROOT / "puzzles", ROOT / "reports"
+
+CREATOR_PROMPT = """You write clues for a small daily news crossword. A person who follows the news should \
+smile when they work one out.
+
+You get numbered articles from one day: the headline, then the opening text. Write {count} candidates \
+from as many different articles as you can, at most 2 from one article.
+
+ANSWERS
+- One single word of 3 to 9 letters, A to Z only, that appears as a word in the article shown.
+- Something a person who follows the news could know: a surname, place, team, title, or a key noun of \
+the story. Never an obscure name mentioned in passing.
+- About half should be words from a headline, and about half words found only in the article text.
+- Never use the same answer twice.
+
+CLUES
+- At most 14 words. Everything it says about the news must be stated in the sentence you copy.
+- It must lead to one answer only, and make sense to someone who does not have the article in front of them. \
+Name the person, event or place that makes it specific.
+- Never say "today", "this article" or "the headline".
+- Never use the answer, part of it, or another form of it (no "retires" in a clue for RETIRED).
+- Match the answer's grammar: a clue for a plural is plural, a clue for a surname describes the person.
+- Be specific, lively and natural. Avoid flat definitions.
+- Skip stories about death, violence, abuse, illness or serious injury. They are not material for a game.
+
+CLUE STYLES: use each for about a third of the candidates
+- direct: states the news fact plainly.
+- medium: rewords the fact, or describes the answer through a second detail, so the solver must connect \
+two things.
+- oblique: a playful or sideways angle, such as wordplay or a hint at the word's other meaning. It must \
+still be fair and accurate.
+
+FOR EACH CANDIDATE GIVE
+- article: the article's number
+- sentence: one sentence from that article (or its headline), copied exactly, that supports the clue
+- answer, clue, style
+
+LESSONS FROM EARLIER PUZZLES
+{lessons}
+
+Reply as JSON."""
+
+QUALITY_PROMPT = """You are the strict editor of a daily news crossword. For each item you get a clue, its \
+answer, and the sentence from a news article that the clue is based on. Solvers see only the clue and the \
+number of letters.
+
+Fail an item if any of these is true:
+1. The sentence does not support what the clue says.
+2. Another answer of the same length would fit the clue about as well.
+3. The clue makes no sense without seeing the article, or relies on words like "today" or "this article".
+4. The clue is dull, clumsy or ungrammatical, or gives the answer away.
+5. The clue makes a game out of death, violence, abuse, illness or serious injury.
+
+Otherwise pass it. For every item, give a reason of at most 12 words, then the verdict.
+Reply as JSON."""
+
+
+def strict_list(name, fields):
+    item = {"type": "object", "additionalProperties": False, "required": list(fields), "properties": fields}
+    return {"type": "object", "additionalProperties": False, "required": [name],
+            "properties": {name: {"type": "array", "items": item}}}
+
+
+TEXT = {"type": "string"}
+CANDIDATES_SCHEMA = strict_list("candidates", {
+    "article": {"type": "integer"}, "sentence": TEXT, "answer": TEXT, "clue": TEXT,
+    "style": {"type": "string", "enum": list(rates.STYLES)}})
+QUALITY_SCHEMA = strict_list("items", {"id": {"type": "integer"}, "reason": TEXT, "pass": {"type": "boolean"}})
+
+
+# ---------- choosing what to read ----------
+
+LAST_RESORT = {"reviews", "livereview", "comment", "letters", "editorials", "newsletter-tone", "callout",
+               "best-ofs", "competitions"}
+NEVER = {"obituaries", "recipes"}
+
+
+def tier(article):
+    """0 = news reports, 1 = features and other reporting, 2 = reviews, opinion, lists, None = never."""
+    tones = set(article["tones"])
+    if tones & NEVER:
+        return None
+    if tones & LAST_RESORT:
+        return 2
+    return 0 if tones & {"news", "matchreports"} else 1
+
+
+def reading_order(articles, topic):
+    """Best tier first. Inside a tier, take one article from each Guardian section in turn,
+    longest first, so that no single section fills the list."""
+    order = []
+    for level in (0, 1, 2):
+        sections = {}
+        for a in sorted(articles, key=lambda a: (-a["word_count"], a["id"])):
+            if a["topic"] == topic and tier(a) == level:
+                sections.setdefault(a["section"], []).append(a)
+        while sections:
+            for name in sorted(sections):
+                order.append(sections[name].pop(0))
+            sections = {name: rest for name, rest in sections.items() if rest}
+    return order
+
+
+def excerpt(body, words):
+    """Whole opening sentences up to about this many words."""
+    kept = []
+    for sentence in re.split(r"(?<=[.!?”\"])\s+", body):
+        if kept and len(kept) + len(sentence.split()) > words + 10:
+            break
+        kept += sentence.split()
+        if len(kept) >= words:
+            break
+    return " ".join(kept[:words + 10])
+
+
+# ---------- code filters ----------
+
+def letters(text):
+    return re.sub(r"[^A-Z]", "", plain(text).upper())
+
+
+def squashed(text):
+    return re.sub(r"[^a-z0-9]", "", plain(text).lower())
+
+
+def another_form(answer, clue):
+    """A clue word that looks like a relative of the answer: retires / RETIRED, Italian / ITALY."""
+    a = answer.lower()
+    for word in tokens(clue):
+        shared = 0
+        while shared < min(len(a), len(word)) and a[shared] == word[shared]:
+            shared += 1
+        if shared >= 4 and shared >= min(len(a), len(word)) - 2 and max(len(a), len(word)) - shared <= 4:
+            return word
+    return None
+
+
+def filter_reason(c, article, seen):
+    """Why code rejects a candidate, or None. c has answer, clue and sentence."""
+    answer = c["answer"]
+    if article is None:
+        return "unknown article number"
+    if not re.fullmatch(r"[A-Z]{3,9}", answer):
+        return "answer is not one word of 3-9 letters"
+    if answer in seen:
+        return "duplicate answer"
+    text = article["headline"] + " " + article["body"]
+    if answer.lower() not in tokens(text):
+        return "answer is not a word in the article"
+    if len(c["sentence"].split()) < 4 or squashed(c["sentence"]) not in squashed(text):
+        return "supporting sentence is not in the article"
+    if answer.lower() in squashed(c["clue"]):
+        return "clue contains the answer"
+    if another_form(answer, c["clue"]):
+        return "clue contains another form of the answer"
+    return None
+
+
+def clean_answer(answer):
+    """NESTLÉ -> NESTLE. Anything that is not a single word is left alone, so the filter rejects it."""
+    answer = plain(answer).strip().upper()
+    return answer.removesuffix("'S") if re.fullmatch(r"[A-Z]+('S)?", answer) else answer
+
+
+# ---------- one puzzle ----------
+
+class Creator:
+    def __init__(self, day, state, label):
+        self.day, self.state = day, state
+        self.cfg = load_config()["creator"]
+        self.run_id = f"creator-{label}-{day}-v{state['version']}"
+        self.llm = LLM(self.run_id)
+        self.pool = news.get_pool(day)
+        self.order = {t: reading_order(self.pool["articles"], t) for t in MAIN_TOPICS}
+        self.headline_words = {w for a in self.pool["articles"] for w in tokens(a["headline"])}
+        self.candidates, self.extra_call = [], None
+
+    def messages(self, articles):
+        lessons = "\n".join(f"- {x['text']}" for x in self.state["lessons"]) or "(none yet)"
+        blocks = [f"[{i}] {a['headline']}\n{excerpt(a['body'], self.cfg['excerpt_words'])}"
+                  for i, a in enumerate(articles, 1)]
+        return [{"role": "system", "content": CREATOR_PROMPT.format(count=self.cfg["candidates_per_call"],
+                                                                    lessons=lessons)},
+                {"role": "user", "content": "\n\n".join(blocks)}]
+
+    def ask_for_candidates(self, topic, articles):
+        reply = self.llm.ask_json("creator", self.messages(articles), CANDIDATES_SCHEMA)
+        seen = {c["answer"] for c in self.candidates if not c["dropped"]}
+        new = []
+        for raw in reply["data"]["candidates"]:
+            article = articles[raw["article"] - 1] if 1 <= raw["article"] <= len(articles) else None
+            c = {"id": len(self.candidates) + 1, **raw, "answer": clean_answer(raw["answer"]),
+                 "topic": topic, "article": article and article["id"]}
+            c["dropped"] = filter_reason(c, article, seen)
+            c["tag"] = "headline" if c["answer"].lower() in self.headline_words else "body"
+            if article:
+                c["source"] = {"title": article["headline"], "url": article["url"],
+                               "published_date": article["published_date"]}
+            if not c["dropped"]:
+                seen.add(c["answer"])
+            self.candidates.append(c)
+            new.append(c)
+        return [c for c in new if not c["dropped"]]
+
+    def quality_messages(self, batch):
+        items = [f"id {c['id']}\nclue: {c['clue']} ({len(c['answer'])} letters)\nanswer: {c['answer']}\n"
+                 f"sentence: {c['sentence']}" for c in batch]
+        return [{"role": "system", "content": QUALITY_PROMPT}, {"role": "user", "content": "\n\n".join(items)}]
+
+    def quality_check(self, candidates):
+        size = self.cfg["quality_batch"]
+        for start in range(0, len(candidates), size):
+            batch = candidates[start:start + size]
+
+            def every_item_judged(data):
+                if sorted(x["id"] for x in data["items"]) != sorted(c["id"] for c in batch):
+                    raise ValueError("the quality check did not judge every item exactly once")
+            reply = self.llm.ask_json("quality", self.quality_messages(batch), QUALITY_SCHEMA,
+                                      check=every_item_judged)
+            verdicts = {x["id"]: x for x in reply["data"]["items"]}
+            for c in batch:
+                c["quality_reason"] = verdicts[c["id"]]["reason"]
+                if not verdicts[c["id"]]["pass"]:
+                    c["dropped"] = "quality check"
+
+    def survivors(self):
+        return [c for c in self.candidates if not c["dropped"]]
+
+    def gather(self):
+        n, extra = self.cfg["articles_per_topic"], self.cfg["extra_call_articles"]
+        fresh = [c for t in MAIN_TOPICS for c in self.ask_for_candidates(t, self.order[t][:n])]
+        self.quality_check(fresh)
+        if len(self.survivors()) < self.cfg["min_candidates"]:
+            left = Counter(c["topic"] for c in self.survivors())
+            weakest = min(MAIN_TOPICS, key=lambda t: left[t])
+            unread = self.order[weakest][n:n + extra]
+            # A small topic may have too few unread articles, so top up with the best ones already read.
+            articles = unread + self.order[weakest][:extra - len(unread)]
+            self.extra_call = weakest
+            self.quality_check(self.ask_for_candidates(weakest, articles))
+        if len(self.survivors()) < self.cfg["min_candidates"]:
+            raise RuntimeError(f"{self.day}: only {len(self.survivors())} candidates survived after the extra "
+                               f"call; {self.cfg['min_candidates']} are needed")
+
+    def create(self):
+        try:
+            self.gather()
+            result = choose_layout(self.survivors(), self.state["table"], self.day, self.cfg["layout_attempts"])
+        except Exception as err:
+            self.save_report(None, None, str(err))
+            raise
+        by_answer = {c["answer"]: c for c in self.survivors()}
+        chosen = [by_answer[w["answer"]] for w in result.layout.words]
+        puzzle = {"puzzle_id": self.run_id, "news_date": self.day, "grid": list(result.layout.grid),
+                  "words": [{**w, "clue": c["clue"], "topic": c["topic"], "source": c["source"]}
+                            for w, c in zip(result.layout.words, chosen)], "plays": []}
+        errors = check(with_dummy_plays(puzzle))
+        self.save_report(puzzle, result, "; ".join(errors) or None)
+        if errors:
+            raise RuntimeError(f"{self.day}: the checker rejected the puzzle: {errors}")
+        PUZZLES.mkdir(exist_ok=True)
+        path = PUZZLES / f"{self.run_id}.json"
+        path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        return puzzle
+
+    def save_report(self, puzzle, result, error):
+        """Everything behind the puzzle. Holds article sentences, so reports/ is not committed."""
+        chosen = {w["answer"]: w["id"] for w in puzzle["words"]} if puzzle else {}
+        words = [c for c in self.survivors() if c["answer"] in chosen]
+        report = {
+            "run_id": self.run_id, "news_date": self.day, "state_version": self.state["version"],
+            "pool_hash": self.pool["hash"], "error": error, "extra_call": self.extra_call,
+            "drops": Counter(c["dropped"] for c in self.candidates if c["dropped"]),
+            "tokens": {m: self.llm.tokens_used(m) for m in self.llm.cfg["puzzle_token_budget"]},
+            "layouts": result and {"attempts": result.attempts, "valid": result.valid,
+                                   "distinct": result.distinct, "timed_out": result.timed_out,
+                                   "crossings": result.layout.crossings, "score": result.score},
+            "chance_of_target": words and rates.persona_chances(self.state["table"], words),
+            "candidates": [{**c, "in_puzzle": chosen.get(c["answer"]) if not c["dropped"] else None}
+                           for c in self.candidates]}
+        REPORTS.mkdir(exist_ok=True)
+        (REPORTS / f"{self.run_id}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False),
+                                                     encoding="utf-8")
+
+
+# ---------- choosing the layout ----------
+
+def allowed(words):
+    """Fixed quality rules, the same for every creator version."""
+    topics = Counter(w["topic"] for w in words)
+    if any(topics[t] < 1 for t in MAIN_TOPICS) or max(topics.values()) > 4:
+        return False
+    if max(Counter(w["article"] for w in words).values()) > 2:
+        return False
+    clues = [squashed(w["clue"]) for w in words]
+    return not any(w["answer"].lower() in clue for w in words for clue in clues)
+
+
+def choose_layout(candidates, table, day, attempts):
+    """Best layout by the learned score. Ties go to the more even topic mix, then to more crossings."""
+    by_answer = {c["answer"]: c for c in candidates}
+
+    def score(layout):
+        words = [by_answer[w["answer"]] for w in layout.words]
+        if not allowed(words):
+            return None
+        topics = Counter(w["topic"] for w in words)
+        return (round(rates.target_score(table, words), 9), -sum(n * n for n in topics.values()), layout.crossings)
+    return grid.find_best(list(by_answer), score=score, seed=int(day.replace("-", "")), attempts=attempts,
+                          time_limit=120)
+
+
+def with_dummy_plays(puzzle):
+    """A copy with empty DUMMY plays, only so the checker can run before anyone has played."""
+    return {**puzzle, "plays": [{"persona": p, "attempts": [], "gave_up": False, "words_solved": 0}
+                                for p in rates.PERSONA_TOPICS]}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--days", required=True)
+    parser.add_argument("--label", required=True, help="names this run, for example dev-a")
+    parser.add_argument("--dry-run", action="store_true", help="show prompt sizes without calling any model")
+    args = parser.parse_args()
+    for d in args.days.split(","):
+        creator = Creator(d, rates.new_state(), args.label)
+        if args.dry_run:
+            for t in MAIN_TOPICS:
+                chosen = creator.order[t][:creator.cfg["articles_per_topic"]]
+                size = len(json.dumps(creator.messages(chosen), ensure_ascii=False)) + len(json.dumps(CANDIDATES_SCHEMA))
+                print(f"{d} {t}: {len(chosen)} articles, tiers {dict(Counter(tier(a) for a in chosen))}, "
+                      f"worst case {size // 3 + creator.llm.cfg['roles']['creator']['max_completion_tokens']} tokens")
+                print("   sections: " + ", ".join(f"{s} {n}" for s, n in Counter(a["section"] for a in chosen).items()))
+            continue
+        puzzle = creator.create()
+        print(f"{d}: saved puzzles/{creator.run_id}.json")
