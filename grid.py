@@ -142,6 +142,7 @@ def find_best(words, score=count_crossings, seed=0, attempts=1000, time_limit=30
     """Best-scoring layout from a fixed number of random attempts.
 
     score(layout) returns a number, or anything else that can be compared; higher is better.
+    It may return None to refuse a layout.
     The search stops on the attempt count, not the clock, so the same words, seed and
     attempts always give the same answer on any computer. If no attempt has worked by then,
     it keeps trying until time_limit seconds, then raises NoLayoutFound.
@@ -163,7 +164,7 @@ def find_best(words, score=count_crossings, seed=0, attempts=1000, time_limit=30
             continue
         seen.add(layout.grid)
         value = score(layout)
-        if best is None or value > best_score:
+        if value is not None and (best is None or value > best_score):
             best, best_score = layout, value
     if best is None:
         raise NoLayoutFound(f"no valid {WORDS}-word layout from {len(words)} candidates "
