@@ -41,12 +41,18 @@ For each change give: action, lesson_id (for revise and retire, otherwise ""), t
 affects, evidence, reason. Reply as JSON."""
 
 TEXT = {"type": "string"}
-FIELDS = {"action": {"type": "string", "enum": ["add", "revise", "retire"]}, "lesson_id": TEXT, "text": TEXT,
-          "effect": {"type": "string", "enum": ["easier", "harder"]}, "affects": TEXT,
-          "evidence": {"type": "array", "items": TEXT}, "reason": TEXT}
-SCHEMA = {"type": "object", "additionalProperties": False, "required": ["changes"], "properties": {"changes": {
-    "type": "array", "items": {"type": "object", "additionalProperties": False, "required": list(FIELDS),
-                               "properties": FIELDS}}}}
+
+
+def reply_schema(word_ids, lessons):
+    """Only real word ids can be evidence, and only existing lessons can be revised or retired."""
+    fields = {"action": {"type": "string", "enum": ["add", "revise", "retire"] if lessons else ["add"]},
+              "lesson_id": {"type": "string", "enum": ["", *(x["id"] for x in lessons)]}, "text": TEXT,
+              "effect": {"type": "string", "enum": ["easier", "harder"]}, "affects": TEXT,
+              "evidence": {"type": "array", "items": {"type": "string", "enum": list(word_ids)}}, "reason": TEXT}
+    return {"type": "object", "additionalProperties": False, "required": ["changes"], "properties": {"changes": {
+        "type": "array", "items": {"type": "object", "additionalProperties": False, "required": list(fields),
+                                   "properties": fields}}}}
+
 
 # Lessons may not touch the player, the checker or the fixed quality rules.
 OFF_LIMITS = re.compile(
@@ -181,7 +187,8 @@ def learn(state, words, plays, articles, round_number, run_id):
     reflection = {"status": "ok", "accepted": [], "rejected": []}
     lessons, number = state["lessons"], state["next_lesson"]
     try:
-        reply = LLM(run_id).ask_json("reflection", reflection_messages(words, plays, table, lessons), SCHEMA)
+        reply = LLM(run_id).ask_json("reflection", reflection_messages(words, plays, table, lessons),
+                                    reply_schema(words, lessons))
         lessons, reflection["accepted"], reflection["rejected"], number = apply_changes(
             state, reply["data"]["changes"], list(words), [w["answer"] for w in words.values()],
             names_of_the_day(articles), round_number)

@@ -8,6 +8,7 @@ import re
 import sys
 from pathlib import Path
 
+import jsonschema
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -315,6 +316,15 @@ def test_lesson_limits_and_the_three_actions():
     full = {**state, "lessons": [{**LESSON, "id": f"L{n}"} for n in range(6)]}
     assert "already 6" in learn.apply_changes(full, [change()], WORDS, [], set(), 2)[2][0]["why_rejected"]
     assert state["lessons"] == [LESSON]
+
+
+def test_the_reply_format_only_allows_real_ids():
+    ok, none, some = change(), learn.reply_schema(WORDS, []), learn.reply_schema(WORDS, [LESSON])
+    jsonschema.validate({"changes": [ok]}, none)
+    jsonschema.validate({"changes": [change(action="revise", lesson_id="L1")]}, some)
+    for bad in (change(evidence=["sports_fan missed 1A"]), change(action="revise", lesson_id="L1")):
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate({"changes": [bad]}, none)
 
 
 def test_reflection_sees_the_play_but_no_prompts_or_reading(world):

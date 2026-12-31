@@ -76,6 +76,10 @@ def puzzle_lines(item):
         lines += ["", "Attempts in order:", ""]
         lines += [f"- {g['persona']}{f' (game {int(k[-1]) + 1})' if len(repeats) > 1 else ''}: {describe_attempts(g)}"
                   for k, g in item["games"].items()]
+    if item["tokens"].get("qwen/qwen3.8-27b") == 0 and item["creation"].get("run_id"):
+        lines += ["", "The candidates came from the cache: an earlier run had asked for exactly the same thing."]
+    if source := item["creation"].get("candidates_from"):
+        lines += ["", f"The candidates are those of {source}."]
     lines += ["", "Tokens: " + (", ".join(f"{m} {n}" for m, n in item["tokens"].items()) or "none")
               + ". Working time: " + ", ".join(f"{k} {v:.0f}s" for k, v in item["seconds"].items())
               + f". Checker: {item.get('checker', 'not run yet')}."]
