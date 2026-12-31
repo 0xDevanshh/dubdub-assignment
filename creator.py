@@ -224,11 +224,15 @@ def tidy_clue(clue):
 
 # ---------- one puzzle ----------
 
+class CreationFailed(RuntimeError):
+    """The candidates were not good enough for a puzzle. New candidates might be."""
+
+
 class Creator:
-    def __init__(self, day, state, label):
-        self.day, self.state = day, state
+    def __init__(self, day, state, run_id, repeat=0, reports=REPORTS):
+        """repeat asks the models for fresh candidates instead of the cached ones."""
+        self.day, self.state, self.run_id, self.repeat, self.reports = day, state, run_id, repeat, reports
         self.cfg = load_config()["creator"]
-        self.run_id = f"creator-{label}-{day}-v{state['version']}"
         self.llm = LLM(self.run_id)
         self.pool = news.get_pool(day)
         self.articles = {a["id"]: a for a in self.pool["articles"]}
@@ -250,7 +254,7 @@ class Creator:
                 {"role": "user", "content": "\n\n".join(blocks)}]
 
     def ask_for_candidates(self, topic, articles):
-        reply = self.llm.ask_json("creator", self.messages(articles), CANDIDATES_SCHEMA)
+        reply = self.llm.ask_json("creator", self.messages(articles), CANDIDATES_SCHEMA, repeat=self.repeat)
         seen = {c["answer"] for c in self.candidates if not c["dropped"]}
         new = []
         for raw in reply["data"]["candidates"]:
@@ -281,7 +285,8 @@ class Creator:
 
     def judge(self, batch):
         """Verdicts by id for the items the model did judge. Unknown and repeated ids are ignored."""
-        reply = self.llm.ask_json("quality", self.quality_messages(batch), QUALITY_SCHEMA)
+        reply = self.llm.ask_json("quality", self.quality_messages(batch), QUALITY_SCHEMA,
+                                  repeat=self.repeat)
         verdicts, asked = {}, {c["id"] for c in batch}
         for x in reply["data"]["items"]:
             if x["id"] in asked:
@@ -325,29 +330,26 @@ class Creator:
             self.extra_call = weakest
             self.quality_check(self.ask_for_candidates(weakest, articles))
         if len(self.survivors()) < self.cfg["min_candidates"]:
-            raise RuntimeError(f"{self.day}: only {len(self.survivors())} candidates survived after the extra "
+            raise CreationFailed(f"{self.day}: only {len(self.survivors())} candidates survived after the extra "
                                f"call; {self.cfg['min_candidates']} are needed")
 
-    def create(self):
+    def create(self, puzzle_id=None):
+        """Returns (puzzle without plays, details). Details hold what the player must never see."""
         try:
             self.gather()
             result = choose_layout(self.survivors(), self.state["table"], self.day, self.cfg["layout_attempts"])
         except Exception as err:
             self.save_report(None, None, str(err))
             raise
-        by_answer = {c["answer"]: c for c in self.survivors()}
-        chosen = [by_answer[w["answer"]] for w in result.layout.words]
-        puzzle = {"puzzle_id": self.run_id, "news_date": self.day, "grid": list(result.layout.grid),
-                  "words": [{**w, "clue": c["clue"], "topic": c["topic"], "source": c["source"]}
-                            for w, c in zip(result.layout.words, chosen)], "plays": []}
+        puzzle, words = build_puzzle(puzzle_id or self.run_id, self.day, result.layout, self.survivors())
         errors = check(with_dummy_plays(puzzle))
         self.save_report(puzzle, result, "; ".join(errors) or None)
         if errors:
             raise RuntimeError(f"{self.day}: the checker rejected the puzzle: {errors}")
-        PUZZLES.mkdir(exist_ok=True)
-        path = PUZZLES / f"{self.run_id}.json"
-        path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        return puzzle
+        return puzzle, {"run_id": self.run_id, "state_version": self.state["version"], "words": words,
+                        "crossings": result.layout.crossings, "layouts_scored": result.distinct,
+                        "made": len(self.candidates), "left": len(self.survivors()),
+                        "drops": dict(Counter(c["dropped"] for c in self.candidates if c["dropped"]))}
 
     def save_report(self, puzzle, result, error):
         """Everything behind the puzzle. Holds article sentences, so reports/ is not committed."""
@@ -365,8 +367,8 @@ class Creator:
             "chance_of_target": words and rates.persona_chances(self.state["table"], words),
             "candidates": [{**c, "in_puzzle": chosen.get(c["answer"]) if not c["dropped"] else None}
                            for c in self.candidates]}
-        REPORTS.mkdir(exist_ok=True)
-        (REPORTS / f"{self.run_id}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False),
+        self.reports.mkdir(parents=True, exist_ok=True)
+        (self.reports / f"{self.run_id}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False),
                                                      encoding="utf-8")
 
 
@@ -397,6 +399,16 @@ def choose_layout(candidates, table, day, attempts):
                           time_limit=120)
 
 
+def build_puzzle(puzzle_id, day, layout, candidates):
+    """The puzzle in the assignment's format, plus each word's tag and style kept separately."""
+    by_answer = {c["answer"]: c for c in candidates}
+    chosen = [(w, by_answer[w["answer"]]) for w in layout.words]
+    puzzle = {"puzzle_id": puzzle_id, "news_date": day, "grid": list(layout.grid),
+              "words": [{**w, "clue": c["clue"], "topic": c["topic"], "source": c["source"]} for w, c in chosen],
+              "plays": []}
+    return puzzle, {w["id"]: {k: c[k] for k in ("answer", "clue", "topic", "tag", "style")} for w, c in chosen}
+
+
 def with_dummy_plays(puzzle):
     """A copy with empty DUMMY plays, only so the checker can run before anyone has played."""
     return {**puzzle, "plays": [{"persona": p, "attempts": [], "gave_up": False, "words_solved": 0}
@@ -410,7 +422,7 @@ if __name__ == "__main__":
     parser.add_argument("--dry-run", action="store_true", help="show prompt sizes without calling any model")
     args = parser.parse_args()
     for d in args.days.split(","):
-        creator = Creator(d, rates.new_state(), args.label)
+        creator = Creator(d, rates.new_state(), f"creator-{args.label}-{d}-v0")
         if args.dry_run:
             print(f"\n{d}: {len(creator.removed)} headlines removed as tragic")
             for x in creator.removed:
@@ -422,5 +434,8 @@ if __name__ == "__main__":
                       f"worst case {size // 4 + creator.llm.cfg['roles']['creator']['max_completion_tokens']} tokens")
                 print("   sections: " + ", ".join(f"{s} {n}" for s, n in Counter(a["section"] for a in chosen).items()))
             continue
-        puzzle = creator.create()
+        puzzle, _ = creator.create()
+        PUZZLES.mkdir(exist_ok=True)
+        (PUZZLES / f"{creator.run_id}.json").write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n",
+                                                        encoding="utf-8")
         print(f"{d}: saved puzzles/{creator.run_id}.json")

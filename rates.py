@@ -21,7 +21,7 @@ def cell(match, tag, style):
 
 def new_state():
     """v0: nothing learned. Every cell is Beta(1,1), which is zero plays plus the flat prior."""
-    return {"version": 0, "lessons": [],
+    return {"version": 0, "lessons": [], "next_lesson": 1,
             "table": {cell(m, t, s): {"tried": 0, "solved": 0} for m in MATCHES for t in TAGS for s in STYLES}}
 
 
@@ -46,6 +46,15 @@ def persona_chances(table, words):
     """For each persona, the chance of solving 5 or 6. words need topic, tag and style."""
     return {persona: chance_of_target([solve_rate(table, "own" if w["topic"] == topic else "other",
                                                   w["tag"], w["style"]) for w in words])
+            for persona, topic in PERSONA_TOPICS.items()}
+
+
+def predictions(table, words):
+    """What the creator expects, per persona, before anyone plays."""
+    chances = persona_chances(table, words)
+    return {persona: {"expected_solved": round(sum(solve_rate(table, "own" if w["topic"] == topic else "other",
+                                                              w["tag"], w["style"]) for w in words), 2),
+                      "chance_of_5_or_6": round(chances[persona], 3)}
             for persona, topic in PERSONA_TOPICS.items()}
 
 

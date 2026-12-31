@@ -156,10 +156,10 @@ class FakeQuality(creator.Creator):
     def __init__(self, replies):
         self.cfg = {"quality_batch": 10, "excerpt_words": 80}
         self.articles, self.notes, self.asked = {"a1": ARTICLE}, [], []
-        self.replies = iter(replies)
+        self.replies, self.repeat = iter(replies), 0
         self.llm = self
 
-    def ask_json(self, role, messages, schema):
+    def ask_json(self, role, messages, schema, repeat=0):
         text = messages[1]["content"]
         assert text.count("ARTICLE:") == 1 and ARTICLE["headline"] in text and "Rower Maja" in text
         self.asked.append([int(x.split()[1]) for x in text.splitlines() if x.startswith("id ")])
