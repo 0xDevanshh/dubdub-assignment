@@ -22,6 +22,10 @@ class Paused(RuntimeError):
     """A free limit is used up. Nothing is lost: run the same command later and it resumes."""
 
 
+class BadReply(ValueError):
+    """The provider itself rejected the model's reply because it was not the JSON we asked for."""
+
+
 class BudgetReached(RuntimeError):
     """One puzzle used all the tokens it is allowed on a model."""
 
@@ -29,6 +33,12 @@ class BudgetReached(RuntimeError):
 def request_key(base_url, body, repeat):
     text = json.dumps([base_url, body, repeat], sort_keys=True)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def worst_case(body):
+    """(input, output) tokens a request could use. Measured requests hold at least 4.28 characters
+    per input token, so counting 4 overestimates."""
+    return len(json.dumps(body, ensure_ascii=False)) // 4, body["max_completion_tokens"]
 
 
 def seconds(text):
@@ -84,8 +94,8 @@ class LLM:
         problem = None
         for attempt in range(self.cfg["json_retries"] + 1):
             # A changed seed on a retry, because at temperature 0 the same request gives the same bad reply.
-            reply, headers = self._post(role, provider, {**body, "seed": attempt} if attempt else body)
             try:
+                reply, headers = self._post(role, provider, {**body, "seed": attempt} if attempt else body)
                 data = json.loads(reply["choices"][0]["message"]["content"] or "")
                 jsonschema.validate(data, schema)
                 if check:
@@ -126,7 +136,11 @@ class LLM:
                 self._sleep(seconds(r.headers.get("retry-after")
                                     or r.headers.get("x-ratelimit-reset-tokens") or "10") + 0.5, "HTTP 429")
                 continue
-            self._record(role, body["model"], {})  # a failed request still counts as a request
+            # A failed reply does not say how many tokens it used, so count the most it could have.
+            tokens_in, tokens_out = worst_case(body)
+            self._record(role, body["model"], {"prompt_tokens": tokens_in, "completion_tokens": tokens_out}, failed=True)
+            if r.status_code == 400 and ("json_validate_failed" in r.text or "Generated JSON" in r.text):
+                raise BadReply(problem)  # bad JSON: ask_json retries it like any other bad JSON
             if r.status_code < 500:
                 break  # a bad request will not fix itself
             self._sleep(2 ** attempt, f"HTTP {r.status_code}")
@@ -142,9 +156,9 @@ class LLM:
     # ---------- limits ----------
 
     def _stay_inside_limits(self, provider, body):
-        """Check the worst case (about 3 characters per token, plus the maximum output)."""
+        """Refuse, wait or stop before a request whose worst case does not fit."""
         model = body["model"]
-        worst = len(json.dumps(body, ensure_ascii=False)) // 3 + body["max_completion_tokens"]
+        worst = sum(worst_case(body))
         budget = self.cfg["puzzle_token_budget"].get(model)
         used = self.tokens_used(model)
         if budget and used + worst > budget:
@@ -173,9 +187,10 @@ class LLM:
         return sum(x["tokens_in"] + x["tokens_out"] for x in self.log
                    if x["run_id"] == self.run_id and x["model"] == model)
 
-    def _record(self, role, model, usage):
+    def _record(self, role, model, usage, failed=False):
         row = {"at": time.time(), "run_id": self.run_id, "role": role, "model": model,
-               "tokens_in": usage.get("prompt_tokens", 0), "tokens_out": usage.get("completion_tokens", 0)}
+               "tokens_in": usage.get("prompt_tokens", 0), "tokens_out": usage.get("completion_tokens", 0),
+               "failed": failed}
         self.log.append(row)
         USAGE_LOG.parent.mkdir(parents=True, exist_ok=True)
         with USAGE_LOG.open("a", encoding="utf-8") as f:

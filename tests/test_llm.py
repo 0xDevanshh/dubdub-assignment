@@ -60,6 +60,35 @@ def test_invalid_json_is_retried_then_fails(setup):
         client.ask_json("player", MESSAGES, SCHEMA, repeat=9)
 
 
+class Rejected(Reply):
+    """Groq's answer when the model's JSON misses a required field."""
+    def __init__(self):
+        super().__init__(400)
+        self.text = '{"error": {"message": "Generated JSON does not match the expected schema."}}'
+
+
+def test_groq_schema_error_is_retried_like_bad_json_and_counted_at_worst_case(setup):
+    client, calls, _ = setup([Rejected(), Reply()])
+    assert client.ask_json("player", MESSAGES, SCHEMA)["data"] == {"n": 1}
+    assert len(calls) == 2 and "seed" not in calls[0] and calls[1]["seed"] == 1
+    assert client.tokens_used("m") == sum(llm.worst_case(calls[0])) + 1100
+    assert [row["failed"] for row in client.log] == [True, False]
+
+
+def test_groq_schema_error_stops_after_two_retries(setup):
+    client, calls, _ = setup([Rejected()] * 5)
+    with pytest.raises(RuntimeError, match="no valid JSON after 3 tries"):
+        client.ask_json("player", MESSAGES, SCHEMA)
+    assert len(calls) == 3
+
+
+def test_other_bad_requests_are_not_retried(setup):
+    client, calls, _ = setup([Reply(400), Reply()])
+    with pytest.raises(RuntimeError, match="HTTP 400"):
+        client.ask_json("player", MESSAGES, SCHEMA)
+    assert len(calls) == 1
+
+
 def test_429_waits_for_the_header_time(setup):
     client, _, sleeps = setup([Reply(429, headers={"retry-after": "7"}), Reply()])
     client.ask_json("player", MESSAGES, SCHEMA)
@@ -98,7 +127,7 @@ def test_minute_limit_waits_and_day_limit_pauses(setup):
 def test_oversized_request_is_refused_before_sending(setup):
     client, calls, _ = setup([Reply()])
     with pytest.raises(ValueError, match="shorten the prompt"):
-        client.ask_json("player", [{"role": "user", "content": "x" * 24_000}], SCHEMA)
+        client.ask_json("player", [{"role": "user", "content": "x" * 32_000}], SCHEMA)
     assert calls == []
 
 

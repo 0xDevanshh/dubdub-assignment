@@ -42,7 +42,10 @@ CLUES
 another form of it. Do not retell the headline with the answer left in.
 - At most 14 words. Everything it says must be stated in the article, and it must credit the right person \
 with what was said or done. Do not add a job, position, nationality or date from memory.
-- It must lead to one answer only, and make sense to someone who has not seen the article.
+- Every clue must include at least one specific detail from the story, such as a named person, team, \
+event, place, title or number, so that it points to one answer. Never use the answer itself as that detail.
+- It must make sense to someone who has not seen the article.
+- Avoid answers or clues that only make sense in one country's slang.
 - Never say "today", "this year", "this article" or "the headline".
 - Match the answer's grammar: a clue for a plural is plural, a clue for a surname describes the person.
 - Be specific, lively and natural. Avoid flat definitions.
@@ -81,6 +84,8 @@ A surname on its own is fine.
 5. The clue makes no sense without seeing the article, or relies on words like "today" or "this article".
 6. The clue is dull, clumsy or ungrammatical, or gives the answer away.
 7. The clue or its answer makes a game out of death, violence, abuse, illness or serious injury.
+8. It has no specific detail that separates its answer from similar people, places or things.
+9. It leaves something out and so gives a misleading picture of the story.
 
 Otherwise pass it. Judge every id exactly once: a reason of at most 12 words, then the verdict.
 Reply as JSON."""
@@ -414,7 +419,7 @@ if __name__ == "__main__":
                 chosen = creator.order[t][:creator.cfg["articles_per_topic"]]
                 size = len(json.dumps(creator.messages(chosen), ensure_ascii=False)) + len(json.dumps(CANDIDATES_SCHEMA))
                 print(f"{d} {t}: {len(chosen)} articles, tiers {dict(Counter(tier(a) for a in chosen))}, "
-                      f"worst case {size // 3 + creator.llm.cfg['roles']['creator']['max_completion_tokens']} tokens")
+                      f"worst case {size // 4 + creator.llm.cfg['roles']['creator']['max_completion_tokens']} tokens")
                 print("   sections: " + ", ".join(f"{s} {n}" for s, n in Counter(a["section"] for a in chosen).items()))
             continue
         puzzle = creator.create()
