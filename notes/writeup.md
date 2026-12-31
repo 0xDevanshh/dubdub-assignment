@@ -14,3 +14,7 @@ For people only. No code reads this file, and nothing in it may reach the creato
 - Answer in a headline: 9/12 in the own topic, 15/24 in other topics.
 - With no reading at all: 5/72.
 - The clues were committed before the player was finished, and neither has changed since.
+
+## Creator v0 on the development days
+- First prompts (commit 4cf7b12, files creator-dev-a): both days gave a puzzle that passes the checker. Weak points: 75 of 93 candidate answers came from headlines, "oblique" clues were mostly plain, and some clues used half a name or added facts.
+- Tightened prompts (creator-dev-b): FAILED on 8 December and never reached 9 December. The quality model did not return one verdict per item for a batch, 3 times. 11 of 46 clues also contained their own answer. No puzzle came from this version.
