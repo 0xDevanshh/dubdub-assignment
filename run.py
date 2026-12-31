@@ -13,6 +13,8 @@ import argparse
 import contextlib
 import hashlib
 import json
+import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -182,9 +184,10 @@ class Run:
     # ---------- steps, each skipped if it is already done ----------
 
     def creator_tokens(self):
+        """Creator-model tokens of every practice run so far, because they share one limit."""
         model = load_config()["llm"]["roles"]["creator"]["model"]
         return sum(x["tokens_in"] + x["tokens_out"] for x in llm.LLM("count").log
-                   if x["model"] == model and x["run_id"].startswith(f"{self.kind}-{self.log['run']}-"))
+                   if x["model"] == model and x["run_id"].startswith("practice-"))
 
     def create(self, name, state):
         """Make one puzzle. New candidates only after a failure, never because of how it played."""
@@ -410,6 +413,8 @@ def main():
         parser.error("the final run happens once; it has no --fresh")
     signal.signal(signal.SIGINT, signal.default_int_handler)
     signal.signal(signal.SIGTERM, signal.default_int_handler)
+    if shutil.which("caffeinate"):  # macOS: no idle sleep until this process ends
+        subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
     return execute(args.command, args.days.split(","), fresh=args.fresh, only_v0=args.only_v0)
 
 
