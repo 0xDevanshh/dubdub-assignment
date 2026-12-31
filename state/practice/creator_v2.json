@@ -1,23 +1,34 @@
 {
  "version": 2,
- "lessons": [],
- "next_lesson": 1,
+ "lessons": [
+  {
+   "id": "L2",
+   "text": "When a clue is taken from the article body, use a medium‑style clue rather than a direct one.",
+   "effect": "harder",
+   "affects": "body clues",
+   "evidence": [
+    "round 2: 6D",
+    "round 2: 3D"
+   ]
+  }
+ ],
+ "next_lesson": 3,
  "table": {
   "own|headline|direct": {
-   "tried": 6,
-   "solved": 3
+   "tried": 5,
+   "solved": 2
   },
   "own|headline|medium": {
-   "tried": 3,
+   "tried": 1,
    "solved": 1
   },
   "own|headline|oblique": {
-   "tried": 5,
-   "solved": 3
+   "tried": 6,
+   "solved": 6
   },
   "own|body|direct": {
-   "tried": 0,
-   "solved": 0
+   "tried": 2,
+   "solved": 2
   },
   "own|body|medium": {
    "tried": 2,
@@ -28,20 +39,20 @@
    "solved": 0
   },
   "other|headline|direct": {
-   "tried": 12,
-   "solved": 4
+   "tried": 10,
+   "solved": 2
   },
   "other|headline|medium": {
-   "tried": 6,
-   "solved": 3
+   "tried": 2,
+   "solved": 2
   },
   "other|headline|oblique": {
-   "tried": 10,
-   "solved": 8
+   "tried": 12,
+   "solved": 12
   },
   "other|body|direct": {
-   "tried": 0,
-   "solved": 0
+   "tried": 4,
+   "solved": 1
   },
   "other|body|medium": {
    "tried": 3,

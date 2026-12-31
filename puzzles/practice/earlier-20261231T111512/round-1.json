@@ -1,0 +1,244 @@
+{
+ "puzzle_id": "round-1",
+ "news_date": "2026-12-08",
+ "grid": [
+  "RENTING##",
+  "E########",
+  "F#S###P##",
+  "OPTIMISM#",
+  "R#E#A#G##",
+  "M#W#T####",
+  "#RAPHINHA",
+  "##R#I####",
+  "PETTS####"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 1,
+   "answer": "RENTING",
+   "clue": "Australian retirees say finding a place to live has become unaffordable",
+   "topic": "current_affairs",
+   "source": {
+    "title": "‘Renting is impossible’: Australian retirees feel the squeeze as super lags behind rent hikes",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/09/renting-superannuation-super-rent-hikes-retirement-housing",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 1,
+   "answer": "REFORM",
+   "clue": "Party led by a former EU referendum champion signs a local anti-immigration deal",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Reform UK and Restore Britain make ‘hostile environment’ pact in Norfolk",
+    "url": "https://www.theguardian.com/politics/2026/dec/08/reform-uk-and-restore-britain-make-hostile-environment-pact-in-norfolk",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 3,
+   "col": 3,
+   "answer": "STEWART",
+   "clue": "Late-night host who mocked Nvidia founder’s congressional grilling",
+   "topic": "entertainment",
+   "source": {
+    "title": "Jon Stewart on Jensen Huang: ‘It is hard to convey just how profoundly absurd this is’",
+    "url": "https://www.theguardian.com/culture/2026/dec/08/jon-stewart-jensen-huang-nvidia-trump",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 3,
+   "col": 7,
+   "answer": "PSG",
+   "clue": "Paris club that survived thanks to Pacho’s late intervention",
+   "topic": "sports",
+   "source": {
+    "title": "Willian Pacho rescues European champions PSG to force Aston Villa draw",
+    "url": "https://www.theguardian.com/football/2026/dec/08/aston-villa-paris-saint-germain-psg-champions-league-match-report",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 4,
+   "col": 1,
+   "answer": "OPTIMISM",
+   "clue": "Mood the United manager is trying to restore at the home ground",
+   "topic": "sports",
+   "source": {
+    "title": "Ayden Heaven rues late miss but United show renewed spirit in RB Leipzig draw",
+    "url": "https://www.theguardian.com/football/2026/dec/08/manchester-united-rb-leipzig-champions-league-match-report",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 4,
+   "col": 5,
+   "answer": "MATHIS",
+   "clue": "Singer whose greatest-hits set a 490-week chart record before Floyd’s 1983 breakthrough",
+   "topic": "entertainment",
+   "source": {
+    "title": "Pink Floyd’s The Dark Side of the Moon becomes first album to hit 1,000 weeks on US chart",
+    "url": "https://www.theguardian.com/music/2026/dec/08/pink-floyd-the-dark-side-of-the-moon-first-album-1000-weeks-us-chart",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 7,
+   "col": 2,
+   "answer": "RAPHINHA",
+   "clue": "Brazilian winger who netted the winner against Manchester City",
+   "topic": "sports",
+   "source": {
+    "title": "Raphinha sinks Manchester City after Haaland makes impression at Barcelona",
+    "url": "https://www.theguardian.com/football/2026/dec/08/barcelona-manchester-city-champions-league-match-report",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 9,
+   "col": 1,
+   "answer": "PETTS",
+   "clue": "Comedian who confessed industrial-scale binge-drinking on Taskmaster",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘I was binge-drinking on an industrial scale’: Chloe Petts on coming out via Taskmaster",
+    "url": "https://www.theguardian.com/stage/2026/dec/08/binge-drinking-chloe-petts-standup-taskmaster-call-me-by-my-surname",
+    "published_date": "2026-12-08"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "3D",
+     "guess": "PSG"
+    },
+    {
+     "word": "7A",
+     "guess": "CHLOE"
+    },
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": "RAPHINHA"
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "4A",
+     "guess": ""
+    }
+   ],
+   "gave_up": true,
+   "words_solved": 2
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "7A",
+     "guess": ""
+    },
+    {
+     "word": "5D",
+     "guess": "JOHNNY"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "PSG"
+    },
+    {
+     "word": "4A",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": "RAPHINHA"
+    },
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 2
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "1A",
+     "guess": "RENTING"
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "7A",
+     "guess": "CHLOE"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "PSG"
+    },
+    {
+     "word": "6A",
+     "guess": "RAPHINHA"
+    },
+    {
+     "word": "4A",
+     "guess": ""
+    },
+    {
+     "word": "5D",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 3
+  }
+ ]
+}

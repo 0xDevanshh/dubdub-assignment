@@ -1,7 +1,18 @@
 {
  "version": 1,
- "lessons": [],
- "next_lesson": 1,
+ "lessons": [
+  {
+   "id": "L1",
+   "text": "When a clue comes from the article body, make it a direct‑style clue rather than medium or oblique.",
+   "effect": "easier",
+   "affects": "body‑sourced clues",
+   "evidence": [
+    "round 1: 4A",
+    "round 1: 5D"
+   ]
+  }
+ ],
+ "next_lesson": 2,
  "table": {
   "own|headline|direct": {
    "tried": 5,

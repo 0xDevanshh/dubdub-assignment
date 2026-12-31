@@ -1,24 +1,19 @@
 {
  "kind": "practice",
- "run": "20261231T111512",
+ "run": "20261231T113351",
  "days": [
   "2026-12-08",
   "2026-12-09"
  ],
- "commit": "c8dff18f8df183dc7e06af04828cb47e8af127c4",
- "code": "1ae6ab11c4f4b8a1d236cc2cccb242d709b54740575b5594a6ccfa024b075991",
+ "commit": "660fa48c2edf844c0e49d9e726562df0d542671b",
+ "code": "f6003b3a16449dece44e3097fbdffc3415d9321260c107bd993ee3cde261569a",
  "player_hash": "b884149c2239433c816af70b94a940902b6c2b0d201a2993db5c32d95f04de2e",
  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
- "finished": "2026-12-31T11:32:38Z",
+ "finished": "2026-12-31T11:41:55Z",
  "sessions": [
   {
-   "started": "2026-12-31T11:15:12Z",
-   "ended": "2026-12-31T11:20:20Z",
-   "how": "stopped by a person"
-  },
-  {
-   "started": "2026-12-31T11:20:30Z",
-   "ended": "2026-12-31T11:32:38Z",
+   "started": "2026-12-31T11:33:51Z",
+   "ended": "2026-12-31T11:41:55Z",
    "how": "finished"
   }
  ],
@@ -87,7 +82,7 @@
     }
    },
    "predicted": {
-    "at": "2026-12-31T11:18:32Z",
+    "at": "2026-12-31T11:33:59Z",
     "personas": {
      "sports_fan": {
       "expected_solved": 4.0,
@@ -105,7 +100,7 @@
    },
    "games": {
     "sports_fan|0": {
-     "at": "2026-12-31T11:19:55Z",
+     "at": "2026-12-31T11:33:59Z",
      "persona": "sports_fan",
      "words_solved": 2,
      "gave_up": true,
@@ -155,7 +150,7 @@
      ]
     },
     "entertainment_fan|0": {
-     "at": "2026-12-31T11:21:14Z",
+     "at": "2026-12-31T11:33:59Z",
      "persona": "entertainment_fan",
      "words_solved": 2,
      "gave_up": false,
@@ -211,7 +206,7 @@
      ]
     },
     "current_affairs_fan|0": {
-     "at": "2026-12-31T11:22:40Z",
+     "at": "2026-12-31T11:33:59Z",
      "persona": "current_affairs_fan",
      "words_solved": 3,
      "gave_up": false,
@@ -268,16 +263,16 @@
     }
    },
    "seconds": {
-    "create": 199.6,
-    "play": 238.7,
-    "learn": 1.3
+    "create": 7.8,
+    "play": 0.1,
+    "learn": 1.1
    },
    "tokens": {
-    "openai/gpt-oss-120b": 15151,
-    "qwen/qwen3.8-27b": 7781
+    "openai/gpt-oss-120b": 1796,
+    "qwen/qwen3.8-27b": 0
    },
    "creation": {
-    "run_id": "practice-20261231T111512-round-1-try1",
+    "run_id": "practice-20261231T113351-round-1-try1",
     "state_version": 0,
     "crossings": 9,
     "layouts_scored": 2873,
@@ -295,7 +290,7 @@
    "learned": {
     "state_before": 0,
     "state_after": 1,
-    "state_hash": "c87dd8e08fe972c0af51ddee5d4f7678357cae2deda37b33cdf85c9e53d5785e",
+    "state_hash": "40f00d2f8f948f5ffbc38458c88824cb479969261eab98c1aa5e1f239767f902",
     "table": [
      {
       "cell": "own|headline|direct",
@@ -378,38 +373,34 @@
     ],
     "reflection": {
      "status": "ok",
-     "accepted": [],
-     "rejected": [
+     "accepted": [
       {
        "action": "add",
-       "lesson_id": "",
-       "text": "For clues about topics that are not the solver's own topic, use headline sources and keep the clue style direct rather than medium or body‑based.",
+       "lesson_id": "L1",
+       "text": "When a clue comes from the article body, make it a direct‑style clue rather than medium or oblique.",
        "effect": "easier",
-       "affects": "non‑own topic clues",
+       "affects": "body‑sourced clues",
        "evidence": [
-        "sports_fan solved 2/5 when clues were headline‑direct (3D,6A) but missed all medium‑body clues (4A).",
-        "entertainment_fan solved 2/8 with only headline‑direct clues (3D,6A) succeeding; medium‑body clues (4A) failed.",
-        "current_affairs_fan solved 3/8, all successes came from headline‑direct clues (1A,3D,6A)."
+        "4A",
+        "5D"
        ],
-       "reason": "Solvers consistently succeed on headline‑direct clues for other topics, while medium‑body clues yield no correct answers, indicating difficulty.",
-       "why_rejected": "evidence is missing or names unknown words"
-      },
-      {
-       "action": "add",
-       "lesson_id": "",
-       "text": "When using oblique clue style, ensure the answer appears in the headline rather than only in the article body.",
-       "effect": "easier",
-       "affects": "oblique clues",
-       "evidence": [
-        "Both solved oblique clues (3D,5D) were headline‑based; no solved oblique clues came from body text.",
-        "All unsolved oblique attempts involved body‑only sources."
-       ],
-       "reason": "Oblique clues are only effective when the answer is present in the headline, so limiting them to headline sources improves solve rates.",
-       "why_rejected": "evidence is missing or names unknown words"
+       "reason": "Medium‑style body clues (4A OPTIMISM, 5D MATHIS) were unsolved by all solvers, while the only body clue that succeeded (6A RAPHINHA) was direct."
       }
-     ]
+     ],
+     "rejected": []
     },
-    "lessons": []
+    "lessons": [
+     {
+      "id": "L1",
+      "text": "When a clue comes from the article body, make it a direct‑style clue rather than medium or oblique.",
+      "effect": "easier",
+      "affects": "body‑sourced clues",
+      "evidence": [
+       "round 1: 4A",
+       "round 1: 5D"
+      ]
+     }
+    ]
    }
   },
   "round-2": {
@@ -419,243 +410,243 @@
    "puzzle": "round-2.json",
    "words": {
     "1A": {
-     "answer": "HANDEL",
-     "clue": "Composer whose Easter-premiered oratorio rivals modern pop staples",
-     "topic": "entertainment",
-     "tag": "headline",
-     "style": "oblique"
-    },
-    "1D": {
-     "answer": "HEAVY",
-     "clue": "Descriptor of the period bleeding that drove thousands of Australian admissions",
+     "answer": "BBC",
+     "clue": "Broadcaster that could ‘shrink to insignificance’ without licence-fee reform",
      "topic": "current_affairs",
      "tag": "headline",
      "style": "oblique"
     },
     "2D": {
-     "answer": "DUNESDAY",
-     "clue": "Downey’s coined double-feature name for two sci-fi releases",
-     "topic": "entertainment",
+     "answer": "CUMMINS",
+     "clue": "Australia captain who walked out amid boos in Perth",
+     "topic": "sports",
      "tag": "headline",
      "style": "oblique"
     },
     "3D": {
-     "answer": "ENGLAND",
-     "clue": "Team that had to revise strategy after a warm-up collapse in South Africa",
-     "topic": "sports",
-     "tag": "headline",
-     "style": "medium"
-    },
-    "4A": {
-     "answer": "AACTA",
-     "clue": "Australian screen academy announces its 2027 contenders",
+     "answer": "NETFLIX",
+     "clue": "Streaming giant’s adaptation leads the 2027 Aacta nod count",
      "topic": "entertainment",
-     "tag": "headline",
-     "style": "medium"
-    },
-    "5D": {
-     "answer": "CUMMINS",
-     "clue": "Australian captain who faced a mixed reception before the Perth Test",
-     "topic": "sports",
-     "tag": "headline",
+     "tag": "body",
      "style": "direct"
     },
-    "6A": {
-     "answer": "AFD",
-     "clue": "German party that Farage claims the UK Labour leader should engage with",
+    "4D": {
+     "answer": "NANDY",
+     "clue": "Culture secretary who warned the broadcaster could cease to exist without reform",
      "topic": "current_affairs",
      "tag": "headline",
      "style": "medium"
     },
+    "5D": {
+     "answer": "FARAGE",
+     "clue": "Brexit campaigner who offered dialogue with Germany’s AfD",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "6D": {
+     "answer": "NYONI",
+     "clue": "Porto player whose deflection set up the winning goal",
+     "topic": "sports",
+     "tag": "body",
+     "style": "direct"
+    },
     "7A": {
-     "answer": "ERIKSEN",
-     "clue": "Denmark veteran who said goodbye to football",
+     "answer": "FED",
+     "clue": "Central bank that voted for a second rate rise this year",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "8A": {
+     "answer": "ARSENAL",
+     "clue": "Team whose manager Mikel Arteta lamented a six-game winless streak",
      "topic": "sports",
      "tag": "headline",
      "style": "oblique"
     }
    },
    "predicted": {
-    "at": "2026-12-31T11:22:50Z",
+    "at": "2026-12-31T11:37:23Z",
     "personas": {
      "sports_fan": {
-      "expected_solved": 4.0,
-      "chance_of_5_or_6": 0.327
+      "expected_solved": 3.84,
+      "chance_of_5_or_6": 0.293
      },
      "entertainment_fan": {
-      "expected_solved": 3.84,
-      "chance_of_5_or_6": 0.292
+      "expected_solved": 3.81,
+      "chance_of_5_or_6": 0.285
      },
      "current_affairs_fan": {
-      "expected_solved": 3.82,
-      "chance_of_5_or_6": 0.288
+      "expected_solved": 3.92,
+      "chance_of_5_or_6": 0.311
      }
     }
    },
    "games": {
     "sports_fan|0": {
-     "at": "2026-12-31T11:29:23Z",
+     "at": "2026-12-31T11:38:46Z",
      "persona": "sports_fan",
-     "words_solved": 5,
-     "gave_up": true,
+     "words_solved": 7,
+     "gave_up": false,
      "attempts": [
       {
+       "word": "6D",
+       "guess": "NYONI",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "ARSENAL",
+       "correct": true,
+       "rejected": null
+      },
+      {
        "word": "1A",
-       "guess": "HANDEL",
+       "guess": "BBC",
        "correct": true,
        "rejected": null
       },
       {
        "word": "7A",
-       "guess": "ERIKSEN",
-       "correct": true,
-       "rejected": null
-      },
-      {
-       "word": "5D",
-       "guess": "CUMMINS",
-       "correct": true,
-       "rejected": null
-      },
-      {
-       "word": "6A",
-       "guess": "AFD",
-       "correct": true,
-       "rejected": null
-      },
-      {
-       "word": "1D",
-       "guess": "HEAVY",
+       "guess": "FED",
        "correct": true,
        "rejected": null
       },
       {
        "word": "2D",
-       "guess": "",
-       "correct": false,
-       "rejected": "DOUBLE"
+       "guess": "CUMMINS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "FARAGE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "NANDY",
+       "correct": true,
+       "rejected": null
       },
       {
        "word": "3D",
-       "guess": "RETHINK",
-       "correct": false,
-       "rejected": "RETHINKS"
-      },
-      {
-       "word": "4A",
        "guess": "",
        "correct": false,
-       "rejected": "ACTRA"
+       "rejected": null
       }
      ]
     },
     "entertainment_fan|0": {
-     "at": "2026-12-31T11:30:55Z",
+     "at": "2026-12-31T11:40:11Z",
      "persona": "entertainment_fan",
-     "words_solved": 5,
+     "words_solved": 7,
      "gave_up": false,
      "attempts": [
       {
        "word": "1A",
-       "guess": "HANDEL",
-       "correct": true,
-       "rejected": null
-      },
-      {
-       "word": "6A",
-       "guess": "AFD",
+       "guess": "BBC",
        "correct": true,
        "rejected": null
       },
       {
        "word": "7A",
-       "guess": "ERIKSEN",
+       "guess": "FED",
        "correct": true,
        "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "ARSENAL",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "JOTA"
       },
       {
        "word": "5D",
-       "guess": "CUMMINS",
+       "guess": "FARAGE",
        "correct": true,
        "rejected": null
       },
       {
-       "word": "1D",
-       "guess": "HEAVY",
+       "word": "4D",
+       "guess": "NANDY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "NETFLIX",
        "correct": true,
        "rejected": null
       },
       {
        "word": "2D",
-       "guess": "",
-       "correct": false,
-       "rejected": "DOUBLE"
-      },
-      {
-       "word": "3D",
-       "guess": "",
-       "correct": false,
-       "rejected": "RETHINK"
-      },
-      {
-       "word": "4A",
-       "guess": "AECTA",
-       "correct": false,
+       "guess": "CUMMINS",
+       "correct": true,
        "rejected": null
       }
      ]
     },
     "current_affairs_fan|0": {
-     "at": "2026-12-31T11:32:36Z",
+     "at": "2026-12-31T11:41:54Z",
      "persona": "current_affairs_fan",
-     "words_solved": 5,
+     "words_solved": 7,
      "gave_up": false,
      "attempts": [
       {
-       "word": "6A",
-       "guess": "AFD",
+       "word": "7A",
+       "guess": "FED",
        "correct": true,
        "rejected": null
       },
       {
        "word": "1A",
-       "guess": "HANDEL",
+       "guess": "BBC",
        "correct": true,
        "rejected": null
       },
       {
-       "word": "1D",
-       "guess": "",
-       "correct": false,
-       "rejected": "MENSTRUAL"
-      },
-      {
-       "word": "7A",
-       "guess": "ERIKSEN",
-       "correct": true,
-       "rejected": null
-      },
-      {
-       "word": "5D",
-       "guess": "CUMMINS",
+       "word": "8A",
+       "guess": "ARSENAL",
        "correct": true,
        "rejected": null
       },
       {
        "word": "2D",
-       "guess": "",
-       "correct": false,
-       "rejected": "SCIFI"
-      },
-      {
-       "word": "4A",
-       "guess": "NOMIN",
-       "correct": false,
-       "rejected": "ACTAS"
+       "guess": "CUMMINS",
+       "correct": true,
+       "rejected": null
       },
       {
        "word": "3D",
-       "guess": "ENGLAND",
+       "guess": "NETFLIX",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "NANDY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "JONES"
+      },
+      {
+       "word": "5D",
+       "guess": "FARAGE",
        "correct": true,
        "rejected": null
       }
@@ -663,26 +654,25 @@
     }
    },
    "seconds": {
-    "create": 8.4,
-    "play": 586.4,
-    "learn": 1.4
+    "create": 202.1,
+    "play": 271.7,
+    "learn": 1.2
    },
    "tokens": {
-    "openai/gpt-oss-120b": 1766,
-    "qwen/qwen3.8-27b": 0
+    "openai/gpt-oss-120b": 16320,
+    "qwen/qwen3.8-27b": 8521
    },
    "creation": {
-    "run_id": "practice-20261231T111512-round-2-try1",
+    "run_id": "practice-20261231T113351-round-2-try1",
     "state_version": 1,
     "crossings": 7,
-    "layouts_scored": 6207,
-    "made": 48,
-    "left": 37,
+    "layouts_scored": 5302,
+    "made": 45,
+    "left": 36,
     "drops": {
-     "quality check": 6,
-     "supporting sentence is not in the article": 3,
-     "answer is not one word of 3-9 letters": 1,
-     "answer is not a word in the article": 1
+     "quality check": 7,
+     "answer is not a word in the article": 1,
+     "supporting sentence is not in the article": 1
     }
    },
    "state_version": 1,
@@ -690,21 +680,8 @@
    "learned": {
     "state_before": 1,
     "state_after": 2,
-    "state_hash": "f8633ace9f06058bb2a81c92e115bf8cddc4fd2329ffbfc5b09d2ee12c023646",
+    "state_hash": "abd4f8f421f68cd98e9873b4cf836f689ed0b0b992d383cbe6644fa6ec815191",
     "table": [
-     {
-      "cell": "own|headline|direct",
-      "before": {
-       "tried": 5,
-       "solved": 2
-      },
-      "after": {
-       "tried": 6,
-       "solved": 3
-      },
-      "rate_before": 0.455,
-      "rate_after": 0.5
-     },
      {
       "cell": "own|headline|medium",
       "before": {
@@ -712,11 +689,11 @@
        "solved": 0
       },
       "after": {
-       "tried": 3,
+       "tried": 1,
        "solved": 1
       },
       "rate_before": 0.5,
-      "rate_after": 0.444
+      "rate_after": 0.694
      },
      {
       "cell": "own|headline|oblique",
@@ -725,24 +702,24 @@
        "solved": 1
       },
       "after": {
-       "tried": 5,
-       "solved": 3
+       "tried": 6,
+       "solved": 6
       },
       "rate_before": 0.571,
-      "rate_after": 0.545
+      "rate_after": 0.821
      },
      {
-      "cell": "other|headline|direct",
+      "cell": "own|body|direct",
       "before": {
-       "tried": 10,
-       "solved": 2
+       "tried": 0,
+       "solved": 0
       },
       "after": {
-       "tried": 12,
-       "solved": 4
+       "tried": 2,
+       "solved": 2
       },
-      "rate_before": 0.277,
-      "rate_after": 0.396
+      "rate_before": 0.333,
+      "rate_after": 0.625
      },
      {
       "cell": "other|headline|medium",
@@ -751,11 +728,11 @@
        "solved": 0
       },
       "after": {
-       "tried": 6,
-       "solved": 3
+       "tried": 2,
+       "solved": 2
       },
       "rate_before": 0.405,
-      "rate_after": 0.511
+      "rate_after": 0.702
      },
      {
       "cell": "other|headline|oblique",
@@ -764,47 +741,69 @@
        "solved": 2
       },
       "after": {
-       "tried": 10,
-       "solved": 8
+       "tried": 12,
+       "solved": 12
       },
       "rate_before": 0.554,
-      "rate_after": 0.696
+      "rate_after": 0.868
+     },
+     {
+      "cell": "other|body|direct",
+      "before": {
+       "tried": 0,
+       "solved": 0
+      },
+      "after": {
+       "tried": 4,
+       "solved": 1
+      },
+      "rate_before": 0.3,
+      "rate_after": 0.289
      }
     ],
     "reflection": {
      "status": "ok",
-     "accepted": [],
-     "rejected": [
+     "accepted": [
       {
-       "action": "add",
-       "lesson_id": "",
-       "text": "For words that solvers will see only in headlines, use direct or medium‑style clues rather than oblique ones.",
-       "effect": "easier",
-       "affects": "clue style selection for non‑own‑topic entries",
+       "action": "retire",
+       "lesson_id": "L1",
+       "text": "",
+       "effect": "harder",
+       "affects": "body clues",
        "evidence": [
-        "2D",
+        "6D",
         "3D"
        ],
-       "reason": "Both 2D and 3D were oblique headline clues and all three solvers failed to answer them, indicating excessive difficulty when only headline context is available.",
-       "why_rejected": "it touches something lessons may not change: 'solvers'"
+       "reason": "Body‑sourced clues were always direct, leading to very high solve rates; removing this rule allows harder styles for body clues.",
+       "old_text": "When a clue comes from the article body, make it a direct‑style clue rather than medium or oblique."
       },
       {
-       "action": "revise",
-       "lesson_id": "L1",
-       "text": "When writing oblique clues, ensure the wordplay relies on common, widely known references rather than niche or newly coined terms.",
-       "effect": "easier",
-       "affects": "oblique clue construction",
+       "action": "add",
+       "lesson_id": "L2",
+       "text": "When a clue is taken from the article body, use a medium‑style clue rather than a direct one.",
+       "effect": "harder",
+       "affects": "body clues",
        "evidence": [
-        "2D",
-        "3D",
-        "4A"
+        "6D",
+        "3D"
        ],
-       "reason": "Failures on 2D (DOUBLE), 3D (RETHINK) and 4A (ACTRA) show that solvers struggled with obscure or invented phrasing; clearer, more familiar references would improve solve rates.",
-       "why_rejected": "there is no such lesson"
+       "reason": "Switching body clues to medium style introduces more abstraction, reducing the ease that direct body clues provided."
       }
-     ]
+     ],
+     "rejected": []
     },
-    "lessons": []
+    "lessons": [
+     {
+      "id": "L2",
+      "text": "When a clue is taken from the article body, use a medium‑style clue rather than a direct one.",
+      "effect": "harder",
+      "affects": "body clues",
+      "evidence": [
+       "round 2: 6D",
+       "round 2: 3D"
+      ]
+     }
+    ]
    }
   }
  }
