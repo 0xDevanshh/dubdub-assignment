@@ -7,6 +7,8 @@ import llm
 
 SCHEMA = {"type": "object", "properties": {"n": {"type": "integer"}},
           "required": ["n"], "additionalProperties": False}
+LIMITS = {"requests_per_minute": 10, "requests_per_day": 100, "tokens_per_minute": 8000,
+          "tokens_per_day": 200_000, "tokens_per_request": 8000}
 MESSAGES = [{"role": "user", "content": "hi"}]
 
 
@@ -22,22 +24,21 @@ class Reply:
 
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
-    """Returns make(replies, cap) -> (client, calls, sleeps)."""
+    """Returns make(replies, budget, **limits) -> (client, calls, sleeps)."""
     monkeypatch.setattr(llm, "LLM_DIR", tmp_path / "llm")
     monkeypatch.setattr(llm, "USAGE_LOG", tmp_path / "usage.jsonl")
     monkeypatch.setattr(llm, "get_key", lambda name: "test-key")
     calls, sleeps = [], []
     monkeypatch.setattr(llm.time, "sleep", sleeps.append)
 
-    def make(replies, cap=3.0):
+    def make(replies, budget=100_000, **limits):
         replies = iter(replies)
         monkeypatch.setattr(llm.requests, "post", lambda *a, **k: (calls.append(k["json"]), next(replies))[1])
         config = {"llm": {
-            "base_url": "http://x", "json_retries": 2, "http_retries": 3, "max_wait_seconds": 60,
-            "cost_cap_usd": cap,
-            "roles": {"player": {"model": "m", "temperature": 0, "reasoning_effort": "low",
-                                 "max_completion_tokens": 100}},
-            "prices": {"m": {"input": 1.0, "cached_input": 0.5, "output": 2.0}}}}
+            "json_retries": 2, "http_retries": 3, "max_wait_seconds": 90,
+            "providers": {"p": {"base_url": "http://x", "key_name": "K", "limits": {**LIMITS, **limits}}},
+            "puzzle_token_budget": {"m": budget},
+            "roles": {"player": {"provider": "p", "model": "m", "max_completion_tokens": 100}}}}
         return llm.LLM("run", config), calls, sleeps
     return make
 
@@ -65,25 +66,54 @@ def test_429_waits_for_the_header_time(setup):
     assert sleeps == [7.5]
 
 
-def test_429_with_a_very_long_wait_fails_loudly(setup):
+def test_429_with_a_very_long_wait_pauses_the_run(setup):
     client, _, sleeps = setup([Reply(429, headers={"retry-after": "4000"})])
-    with pytest.raises(RuntimeError, match="would need to wait"):
+    with pytest.raises(llm.Paused, match="Run the same command later"):
         client.ask_json("player", MESSAGES, SCHEMA)
     assert sleeps == []
 
 
-def test_cost_is_logged_and_survives_a_restart(setup):
-    client, _, _ = setup([Reply()])
+def test_wait_needed():
+    now = 100_000
+    assert llm.wait_needed([], now, 5000, LIMITS) == 0
+    assert llm.wait_needed([(now - 50, 1000)] * 10, now, 100, LIMITS) == 10          # 10 a minute
+    assert llm.wait_needed([(now - 50, 3000), (now - 20, 3000)], now, 4000, LIMITS) == 10  # one expires
+    assert llm.wait_needed([(now - 50, 3000), (now - 20, 3000)], now, 7000, LIMITS) == 40  # both must
+    assert llm.wait_needed([(now - 80_000, 10)] * 100, now, 100, LIMITS) == 6400     # 100 a day
+    assert llm.wait_needed([(now - 80_000, 199_000)], now, 5000, LIMITS) == 6400     # 200K a day
+
+
+def test_minute_limit_waits_and_day_limit_pauses(setup):
+    client, calls, sleeps = setup([Reply(), Reply()], requests_per_minute=1)
     client.ask_json("player", MESSAGES, SCHEMA)
-    assert client.cost == pytest.approx(0.0012)  # 1000 x $1/M + 100 x $2/M
-    assert setup([])[0].cost == pytest.approx(0.0012)
+    client.ask_json("player", MESSAGES, SCHEMA, repeat=1)
+    assert len(calls) == 2 and 59 < sleeps[0] <= 60.5
+    client, calls, _ = setup([Reply()], requests_per_day=2)  # a new client, so usage survived
+    with pytest.raises(llm.Paused):
+        client.ask_json("player", MESSAGES, SCHEMA, repeat=2)
+    assert len(calls) == 2
+    assert client.ask_json("player", MESSAGES, SCHEMA)["from_cache"]  # finished work still loads
 
 
-def test_cost_cap_stops_before_the_call(setup):
-    client, calls, _ = setup([Reply()], cap=0.0001)
-    with pytest.raises(llm.CostCapReached):
-        client.ask_json("player", MESSAGES, SCHEMA)
+def test_oversized_request_is_refused_before_sending(setup):
+    client, calls, _ = setup([Reply()])
+    with pytest.raises(ValueError, match="shorten the prompt"):
+        client.ask_json("player", [{"role": "user", "content": "x" * 24_000}], SCHEMA)
     assert calls == []
+
+
+def test_puzzle_budget_counts_earlier_calls(setup):
+    client, calls, _ = setup([Reply()], budget=1200)
+    client.ask_json("player", MESSAGES, SCHEMA)  # uses 1100
+    with pytest.raises(llm.BudgetReached):
+        client.ask_json("player", MESSAGES, SCHEMA, repeat=1)
+    assert len(calls) == 1
+
+
+def test_stops_if_the_account_is_not_on_the_free_plan(setup):
+    client, _, _ = setup([Reply(headers={"x-ratelimit-limit-requests": "1000"})])
+    with pytest.raises(RuntimeError, match="may be billed"):
+        client.ask_json("player", MESSAGES, SCHEMA)
 
 
 @pytest.mark.parametrize("text,value", [("7.66s", 7.66), ("2m59.5s", 179.5), ("120ms", 0.12), ("3", 3)])
