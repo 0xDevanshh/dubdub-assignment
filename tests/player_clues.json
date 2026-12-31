@@ -1,0 +1,317 @@
+{
+ "label": "TEST DATA ONLY. Hand-written clues to check the player. Written before any results were seen and not changed since. Never give these or their results to the creator.",
+ "clues": [
+  {
+   "n": 1,
+   "news_date": "2026-12-08",
+   "topic": "sports",
+   "where": "headline",
+   "answer": "PACHO",
+   "clue": "Defender whose late header earned Paris Saint-Germain a draw at Aston Villa",
+   "source": {
+    "title": "Willian Pacho rescues European champions PSG to force Aston Villa draw",
+    "url": "https://www.theguardian.com/football/2026/dec/08/aston-villa-paris-saint-germain-psg-champions-league-match-report",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 2,
+   "news_date": "2026-12-08",
+   "topic": "sports",
+   "where": "headline",
+   "answer": "RAPHINHA",
+   "clue": "Barcelona forward who scored the winner against Manchester City",
+   "source": {
+    "title": "Raphinha sinks Manchester City after Haaland makes impression at Barcelona",
+    "url": "https://www.theguardian.com/football/2026/dec/08/barcelona-manchester-city-champions-league-match-report",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 3,
+   "news_date": "2026-12-09",
+   "topic": "sports",
+   "where": "headline",
+   "answer": "ERIKSEN",
+   "clue": "Danish midfielder who announced his retirement from football at 34",
+   "source": {
+    "title": "Christian Eriksen announces retirement from football: ‘Now is the right time to stop’",
+    "url": "https://www.theguardian.com/football/2026/dec/09/christian-eriksen-announces-retirement-from-football",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 4,
+   "news_date": "2026-12-09",
+   "topic": "sports",
+   "where": "headline",
+   "answer": "PIDCOCK",
+   "clue": "British cyclist who would back a riders' strike over race safety",
+   "source": {
+    "title": "Pidcock supports cycling strike over continued safety issues after Tarling death",
+    "url": "https://www.theguardian.com/sport/2026/dec/09/tom-pidcock-supports-cycling-strike-safety-issues-fin-tarling-death",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 5,
+   "news_date": "2026-12-08",
+   "topic": "sports",
+   "where": "body",
+   "answer": "RICHMOND",
+   "clue": "Rugby club where Tayo Akinbiyi hopes to reach the first team",
+   "source": {
+    "title": "Meet rugby’s 30-year-old rookie: how the sport transformed Tayo Akinbiyi’s life",
+    "url": "https://www.theguardian.com/sport/2026/dec/08/rugby-union-late-bloomer-how-sport-transformed-tayo-akinbiyi-the-breakdown",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 6,
+   "news_date": "2026-12-08",
+   "topic": "sports",
+   "where": "body",
+   "answer": "PARKER",
+   "clue": "West Ham's manager, with one win in his first seven games",
+   "source": {
+    "title": "Lankshear and Joseph strike to reward slick Middlesbrough and deepen West Ham’s woes",
+    "url": "https://www.theguardian.com/football/2026/dec/08/west-ham-middlesbrough-championship-match-report",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 7,
+   "news_date": "2026-12-09",
+   "topic": "sports",
+   "where": "body",
+   "answer": "BAHRAIN",
+   "clue": "Country where a plane carrying Liverpool and Celtic made an emergency landing in 1986",
+   "source": {
+    "title": "‘We could get drunk on the plane’: forty years on from Liverpool v Celtic in the Dubai Super Cup",
+    "url": "https://www.theguardian.com/football/2026/dec/09/liverpool-celtic-dubai-super-cup-1986",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 8,
+   "news_date": "2026-12-09",
+   "topic": "sports",
+   "where": "body",
+   "answer": "DURBAN",
+   "clue": "Coastal city hosting England's warm-up match in South Africa",
+   "source": {
+    "title": "England forced into rethink as South Africa Test warm-up plans go awry",
+    "url": "https://www.theguardian.com/sport/2026/dec/09/england-south-africa-test-series-warmup-gus-atkinson-jofra-archer-cricket",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 9,
+   "news_date": "2026-12-08",
+   "topic": "entertainment",
+   "where": "headline",
+   "answer": "LAVERNE",
+   "clue": "Presenter leaving Desert Island Discs after eight years",
+   "source": {
+    "title": "‘My 40s have taught me so much’: Lauren Laverne quits Desert Island Discs",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/08/lauren-laverne-steps-down-desert-island-discs",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 10,
+   "news_date": "2026-12-08",
+   "topic": "entertainment",
+   "where": "headline",
+   "answer": "TAYLOR",
+   "clue": "Singer-songwriter James, whose Massachusetts home was destroyed by fire",
+   "source": {
+    "title": "Home of James Taylor destroyed by intense fire in Massachusetts",
+    "url": "https://www.theguardian.com/music/2026/dec/08/james-taylor-house-fire-massachusetts",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 11,
+   "news_date": "2026-12-09",
+   "topic": "entertainment",
+   "where": "headline",
+   "answer": "MINCHIN",
+   "clue": "Former BBC Breakfast presenter who lost parts of four toes to frostbite",
+   "source": {
+    "title": "Louise Minchin had toes amputated after suffering frostbite in Arctic",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/09/louise-minchin-toes-amputated-frostbite-arctic-charity-bike-race",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 12,
+   "news_date": "2026-12-09",
+   "topic": "entertainment",
+   "where": "headline",
+   "answer": "SUNDANCE",
+   "clue": "Film festival whose 2027 lineup is led by Keira Knightley",
+   "source": {
+    "title": "Keira Knightley, Connor Storrie and Amanda Seyfried lead 2027 Sundance lineup",
+    "url": "https://www.theguardian.com/film/2026/dec/09/sundance-2027-lineup",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 13,
+   "news_date": "2026-12-08",
+   "topic": "entertainment",
+   "where": "body",
+   "answer": "LENOX",
+   "clue": "Massachusetts town where James Taylor's house burned down",
+   "source": {
+    "title": "Home of James Taylor destroyed by intense fire in Massachusetts",
+    "url": "https://www.theguardian.com/music/2026/dec/08/james-taylor-house-fire-massachusetts",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 14,
+   "news_date": "2026-12-08",
+   "topic": "entertainment",
+   "where": "body",
+   "answer": "MATHIS",
+   "clue": "Johnny, whose hits compilation held the US album chart record before Pink Floyd",
+   "source": {
+    "title": "Pink Floyd’s The Dark Side of the Moon becomes first album to hit 1,000 weeks on US chart",
+    "url": "https://www.theguardian.com/music/2026/dec/08/pink-floyd-the-dark-side-of-the-moon-first-album-1000-weeks-us-chart",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 15,
+   "news_date": "2026-12-09",
+   "topic": "entertainment",
+   "where": "body",
+   "answer": "BOULDER",
+   "clue": "Colorado city that is the new home of the Sundance film festival",
+   "source": {
+    "title": "Keira Knightley, Connor Storrie and Amanda Seyfried lead 2027 Sundance lineup",
+    "url": "https://www.theguardian.com/film/2026/dec/09/sundance-2027-lineup",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 16,
+   "news_date": "2026-12-09",
+   "topic": "entertainment",
+   "where": "body",
+   "answer": "FIJI",
+   "clue": "Island nation due to host the next Fyre festival",
+   "source": {
+    "title": "Fyre festival will be back next year, without Billy McFarland",
+    "url": "https://www.theguardian.com/music/2026/dec/09/fyre-festival-returns-fiji",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 17,
+   "news_date": "2026-12-08",
+   "topic": "current_affairs",
+   "where": "headline",
+   "answer": "ESTONIA",
+   "clue": "Baltic country where British troops are digging trenches",
+   "source": {
+    "title": "UK troops dig trenches in Estonia to ‘deter Russian aggression’",
+    "url": "https://www.theguardian.com/uk-news/2026/dec/08/uk-troops-dig-trenches-in-estonia-to-deter-russian-aggression",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 18,
+   "news_date": "2026-12-08",
+   "topic": "current_affairs",
+   "where": "headline",
+   "answer": "AUDI",
+   "clue": "German carmaker clashing with unions over 12,500 job cuts",
+   "source": {
+    "title": "Audi clashes with unions over plans to cut 12,500 jobs to compete with rivals",
+    "url": "https://www.theguardian.com/business/2026/dec/08/audi-unions-carmaker-job-cuts-china-rivals",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 19,
+   "news_date": "2026-12-09",
+   "topic": "current_affairs",
+   "where": "headline",
+   "answer": "MELROSE",
+   "clue": "Takeover firm that received an £8.8bn buyout bid of its own",
+   "source": {
+    "title": "UK ‘robber baron’ takeover firm Melrose receives its own £8.8bn buyout bid",
+    "url": "https://www.theguardian.com/business/2026/dec/09/uk-takeover-firm-melrose-receives-buyout-bid",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 20,
+   "news_date": "2026-12-09",
+   "topic": "current_affairs",
+   "where": "headline",
+   "answer": "TEXAS",
+   "clue": "US state where Amazon is testing a robot delivery dog",
+   "source": {
+    "title": "Amazon trials step-climbing robot delivery dog in Texas",
+    "url": "https://www.theguardian.com/technology/2026/dec/09/amazon-trials-step-climbing-robot-delivery-dog-in-texas",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 21,
+   "news_date": "2026-12-08",
+   "topic": "current_affairs",
+   "where": "body",
+   "answer": "EMPERADOR",
+   "clue": "Hacking group said to have demanded an $80m ransom from Nestlé",
+   "source": {
+    "title": "KitKat owner Nestlé investigates cyber-attack as hackers ‘demand $80m’",
+    "url": "https://www.theguardian.com/business/2026/dec/08/kitkat-owner-nestle-investigates-cyber-attack-as-hackers-demand-80m",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 22,
+   "news_date": "2026-12-08",
+   "topic": "current_affairs",
+   "where": "body",
+   "answer": "DOMITIAN",
+   "clue": "Emperor in whose reign Rome's largest gladiator school was built",
+   "source": {
+    "title": "Rome opens ruins of gladiator training school to the public after €3.5m restoration",
+    "url": "https://www.theguardian.com/world/2026/dec/08/rome-opens-ancient-gladiator-training-school-public-restoration-ludus-magnus",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "n": 23,
+   "news_date": "2026-12-09",
+   "topic": "current_affairs",
+   "where": "body",
+   "answer": "TURIN",
+   "clue": "Italian city where the first home for humans on the moon will be built",
+   "source": {
+    "title": "Italy strikes deal with Nasa to build first home for humans on the moon",
+    "url": "https://www.theguardian.com/world/2026/dec/09/italy-build-first-homes-humans-moon-nasa-deal",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "n": 24,
+   "news_date": "2026-12-09",
+   "topic": "current_affairs",
+   "where": "body",
+   "answer": "CHENNAI",
+   "clue": "Indian city where a man-eating tiger escaped from a zoo",
+   "source": {
+    "title": "Elephants deployed as part of massive hunt for man-eating tiger that escaped zoo in India",
+    "url": "https://www.theguardian.com/world/2026/dec/09/elephants-deployed-as-part-of-massive-hunt-for-man-eating-tiger-that-escaped-zoo-in-india",
+    "published_date": "2026-12-09"
+   }
+  }
+ ]
+}

@@ -16,3 +16,6 @@ cache/
 *.pdf
 
 .DS_Store
+
+# Game transcripts (contain article text)
+transcripts/
