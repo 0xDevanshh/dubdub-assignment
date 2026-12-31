@@ -13,7 +13,7 @@ extra_call_articles = 11         # the one extra call is smaller, to stay inside
 excerpt_words = 80               # opening words shown for each article
 candidates_per_call = 15
 min_candidates = 24              # fewer survivors than this triggers the extra call
-quality_batch = 15
+quality_batch = 10
 layout_attempts = 20000
 
 [llm]
@@ -59,7 +59,7 @@ provider = "groq"
 model = "qwen/qwen3.8-27b"       # preview model: may change or disappear
 temperature = 0
 reasoning_effort = "none"
-max_completion_tokens = 1500
+max_completion_tokens = 900
 
 # The local player. Fixed before the 5 rounds and never changed after that.
 [player]

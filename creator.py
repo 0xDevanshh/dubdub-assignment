@@ -14,7 +14,7 @@ import grid
 import news
 import rates
 from check_puzzle import check
-from llm import LLM
+from llm import LLM, BudgetReached
 from player import plain, tokens  # text helpers only: accents, quotes, splitting into words
 from settings import ROOT, load_config
 
@@ -31,19 +31,22 @@ ANSWERS
 - One single word of 3 to 9 letters, A to Z only, that appears as a word in the article shown.
 - Something a person who follows the news could know: a surname, place, team, title, or a key noun of \
 the story. Never an obscure name mentioned in passing.
-- Never half of a name: not PEAKS for a show called Twin Peaks. A surname on its own is fine.
-- In the first {from_headlines} candidates the answer is a word from a headline (found_in: headline). In the other {from_text} it is a word that is in the opening text but in none of the headlines (found_in: text).
+- A surname on its own is allowed. A first name is not, and neither is half of any other name or title: \
+not PEAKS for a show called Twin Peaks, not SUPREME for the Supreme Court.
+- In the first {from_headlines} candidates the answer is a word from a headline (found_in: headline). In the \
+other {from_text} it is a word that is in the opening text but in none of the headlines (found_in: text).
 - Never use the same answer twice.
 
 CLUES
-- At most 14 words. Everything it says must be stated in the sentence you copy. Do not add a job, position, nationality or date from memory.
-- It must lead to one answer only, and make sense to someone who does not have the article in front of them. \
-Name the person, event or place that makes it specific.
-- Never say "today", "this article" or "the headline".
-- Never use the answer, part of it, or another form of it (no "retires" in a clue for RETIRED).
+- A clue describes the answer without naming it. THE CLUE MUST NEVER CONTAIN ITS OWN ANSWER, part of it, or \
+another form of it. Do not retell the headline with the answer left in.
+- At most 14 words. Everything it says must be stated in the article, and it must credit the right person \
+with what was said or done. Do not add a job, position, nationality or date from memory.
+- It must lead to one answer only, and make sense to someone who has not seen the article.
+- Never say "today", "this year", "this article" or "the headline".
 - Match the answer's grammar: a clue for a plural is plural, a clue for a surname describes the person.
 - Be specific, lively and natural. Avoid flat definitions.
-- Skip stories about death, violence, abuse, illness or serious injury. They are not material for a game.
+- Never build a clue on death, violence, abuse, illness or serious injury.
 
 CLUE STYLES: use each for a third of the candidates. The examples are for an invented story, "Harbour \
 bridge reopens after £4m repair", with the answer BRIDGE.
@@ -52,11 +55,12 @@ bridge reopens after £4m repair", with the answer BRIDGE.
 can get across on it again"
 - oblique: comes at the answer sideways, through wordplay or another meaning of the word, and still \
 points to the news. "Card game, or what harbour drivers got back for £4m"
+- wrong for any style, because it names the answer: "Bridge reopens to harbour drivers"
 
 FOR EACH CANDIDATE GIVE
 - article: the article's number
-- sentence: the one sentence (or headline) from that article that supports the clue. Copy it character for \
-character: no rewording, no joining of sentences, no "..."
+- sentence: the one sentence (or headline) from that article that best supports the clue. Copy it character \
+for character: no rewording, no joining of sentences, no "..."
 - found_in, answer, clue, style
 
 LESSONS FROM EARLIER PUZZLES
@@ -64,19 +68,21 @@ LESSONS FROM EARLIER PUZZLES
 
 Reply as JSON."""
 
-QUALITY_PROMPT = """You are the strict editor of a daily news crossword. For each item you get a clue, its \
-answer, and the sentence from a news article that the clue is based on. Solvers see only the clue and the \
-number of letters.
+QUALITY_PROMPT = """You are the strict editor of a daily news crossword. You get news articles (headline and \
+opening text). Under each are clues based on it, each with an id, its answer and the sentence it came from. \
+Solvers see only the clue and the number of letters.
 
-Fail an item if any of these is true:
-1. The sentence does not support what the clue says, including any job, role or position it gives someone.
-2. Another answer of the same length would fit the clue about as well, or the answer is only a fragment of \
-the name the clue describes (a surname on its own is fine).
-3. The clue makes no sense without seeing the article, or relies on words like "today" or "this article".
-4. The clue is dull, clumsy or ungrammatical, or gives the answer away.
-5. The clue makes a game out of death, violence, abuse, illness or serious injury.
+Fail a clue if any of these is true:
+1. The article does not support what the clue says, including any job, role or position it gives someone.
+2. It says the wrong person or group did, said or claimed something, even if the topic is right.
+3. Another answer of the same length would fit the clue about as well.
+4. The answer is a first name, or only half of a name or title that is not a surname (PEAKS for Twin Peaks). \
+A surname on its own is fine.
+5. The clue makes no sense without seeing the article, or relies on words like "today" or "this article".
+6. The clue is dull, clumsy or ungrammatical, or gives the answer away.
+7. The clue or its answer makes a game out of death, violence, abuse, illness or serious injury.
 
-Otherwise pass it. For every item, give a reason of at most 12 words, then the verdict.
+Otherwise pass it. Judge every id exactly once: a reason of at most 12 words, then the verdict.
 Reply as JSON."""
 
 
@@ -101,6 +107,23 @@ LAST_RESORT = {"reviews", "livereview", "comment", "letters", "editorials", "new
 NEVER = {"obituaries", "recipes"}
 
 
+# Stories a word game should not touch. Matched against whole headline words only, and a hyphenated
+# word counts as one word, so "cyber-attack" is not "attack".
+TRAGIC = set("""
+die dies died dead deadly death deaths dying kill kills killed killing killings killer murder murders murdered
+murderer manslaughter suicide homicide massacre genocide execution executed fatal fatally funeral obituary
+assault assaults assaulted assaulting rape rapes raped raping rapist abuse abused abuser abusers abusing
+violence violent stabbed stabbing shooting shootings gunman bomb bombs bombing bombings terror terrorist
+torture tortured trafficking hostage hostages victim victims injured wounded amputated frostbite drowned
+overdose hospitalised hospitalized cancer dementia tumour tumor disease measles harassment paedophile
+""".split())
+
+
+def tragic_words(headline):
+    words = re.findall(r"[a-z]+(?:-[a-z]+)*", re.sub(r"'s\b", "", plain(headline).lower()))
+    return sorted(TRAGIC & set(words))
+
+
 def tier(article):
     """0 = news reports, 1 = features and other reporting, 2 = reviews, opinion, lists, None = never."""
     tones = set(article["tones"])
@@ -114,6 +137,7 @@ def tier(article):
 def reading_order(articles, topic):
     """Best tier first. Inside a tier, take one article from each Guardian section in turn,
     longest first, so that no single section fills the list."""
+    articles = [a for a in articles if not tragic_words(a["headline"])]
     order = []
     for level in (0, 1, 2):
         sections = {}
@@ -202,6 +226,10 @@ class Creator:
         self.run_id = f"creator-{label}-{day}-v{state['version']}"
         self.llm = LLM(self.run_id)
         self.pool = news.get_pool(day)
+        self.articles = {a["id"]: a for a in self.pool["articles"]}
+        self.removed = [{"topic": a["topic"], "headline": a["headline"], "words": tragic_words(a["headline"])}
+                        for a in self.pool["articles"] if a["topic"] in MAIN_TOPICS and tragic_words(a["headline"])]
+        self.notes = []
         self.order = {t: reading_order(self.pool["articles"], t) for t in MAIN_TOPICS}
         self.headline_words = {w for a in self.pool["articles"] for w in tokens(a["headline"])}
         self.candidates, self.extra_call = [], None
@@ -211,7 +239,7 @@ class Creator:
         blocks = [f"[{i}] {a['headline']}\n{excerpt(a['body'], self.cfg['excerpt_words'])}"
                   for i, a in enumerate(articles, 1)]
         count = self.cfg["candidates_per_call"]
-        prompt = CREATOR_PROMPT.format(count=count, from_headlines=(count + 1) // 2, from_text=count // 2,
+        prompt = CREATOR_PROMPT.format(count=count, from_headlines=count // 2, from_text=(count + 1) // 2,
                                        lessons=lessons)
         return [{"role": "system", "content": prompt},
                 {"role": "user", "content": "\n\n".join(blocks)}]
@@ -237,24 +265,43 @@ class Creator:
         return [c for c in new if not c["dropped"]]
 
     def quality_messages(self, batch):
-        items = [f"id {c['id']}\nclue: {c['clue']} ({len(c['answer'])} letters)\nanswer: {c['answer']}\n"
-                 f"sentence: {c['sentence']}" for c in batch]
-        return [{"role": "system", "content": QUALITY_PROMPT}, {"role": "user", "content": "\n\n".join(items)}]
+        blocks, shown = [], None
+        for c in batch:  # sorted by article, so each article's text is sent once
+            if c["article"] != shown:
+                shown, a = c["article"], self.articles[c["article"]]
+                blocks.append(f"ARTICLE: {a['headline']}\n{excerpt(a['body'], self.cfg['excerpt_words'])}")
+            blocks.append(f"id {c['id']}\nclue: {c['clue']} ({len(c['answer'])} letters)\n"
+                          f"answer: {c['answer']}\nsentence: {c['sentence']}")
+        return [{"role": "system", "content": QUALITY_PROMPT}, {"role": "user", "content": "\n\n".join(blocks)}]
+
+    def judge(self, batch):
+        """Verdicts by id for the items the model did judge. Unknown and repeated ids are ignored."""
+        reply = self.llm.ask_json("quality", self.quality_messages(batch), QUALITY_SCHEMA)
+        verdicts, asked = {}, {c["id"] for c in batch}
+        for x in reply["data"]["items"]:
+            if x["id"] in asked:
+                verdicts.setdefault(x["id"], x)
+        return verdicts
 
     def quality_check(self, candidates):
+        candidates = sorted(candidates, key=lambda c: (c["article"], c["id"]))
         size = self.cfg["quality_batch"]
         for start in range(0, len(candidates), size):
             batch = candidates[start:start + size]
-
-            def every_item_judged(data):
-                if sorted(x["id"] for x in data["items"]) != sorted(c["id"] for c in batch):
-                    raise ValueError("the quality check did not judge every item exactly once")
-            reply = self.llm.ask_json("quality", self.quality_messages(batch), QUALITY_SCHEMA,
-                                      check=every_item_judged)
-            verdicts = {x["id"]: x for x in reply["data"]["items"]}
+            verdicts = {}
+            for _ in range(2):  # the second time only for items the first reply left out
+                missing = [c for c in batch if c["id"] not in verdicts]
+                if missing:
+                    try:
+                        verdicts.update(self.judge(missing))
+                    except BudgetReached as err:
+                        self.notes.append(str(err))
             for c in batch:
-                c["quality_reason"] = verdicts[c["id"]]["reason"]
-                if not verdicts[c["id"]]["pass"]:
+                verdict = verdicts.get(c["id"])
+                c["quality_reason"] = verdict["reason"] if verdict else "not judged"
+                if not verdict:
+                    c["dropped"] = "quality check left it unjudged"
+                elif not verdict["pass"]:
                     c["dropped"] = "quality check"
 
     def survivors(self):
@@ -304,6 +351,7 @@ class Creator:
         report = {
             "run_id": self.run_id, "news_date": self.day, "state_version": self.state["version"],
             "pool_hash": self.pool["hash"], "error": error, "extra_call": self.extra_call,
+            "notes": self.notes, "removed_as_tragic": self.removed,
             "drops": Counter(c["dropped"] for c in self.candidates if c["dropped"]),
             "tokens": {m: self.llm.tokens_used(m) for m in self.llm.cfg["puzzle_token_budget"]},
             "layouts": result and {"attempts": result.attempts, "valid": result.valid,
@@ -359,6 +407,9 @@ if __name__ == "__main__":
     for d in args.days.split(","):
         creator = Creator(d, rates.new_state(), args.label)
         if args.dry_run:
+            print(f"\n{d}: {len(creator.removed)} headlines removed as tragic")
+            for x in creator.removed:
+                print(f"  [{x['topic']}] {x['headline']}  <- {', '.join(x['words'])}")
             for t in MAIN_TOPICS:
                 chosen = creator.order[t][:creator.cfg["articles_per_topic"]]
                 size = len(json.dumps(creator.messages(chosen), ensure_ascii=False)) + len(json.dumps(CANDIDATES_SCHEMA))

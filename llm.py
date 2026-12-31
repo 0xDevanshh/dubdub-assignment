@@ -82,8 +82,9 @@ class LLM:
             return {**saved, "from_cache": True, "headers": {}}
 
         problem = None
-        for _ in range(self.cfg["json_retries"] + 1):
-            reply, headers = self._post(role, provider, body)
+        for attempt in range(self.cfg["json_retries"] + 1):
+            # A changed seed on a retry, because at temperature 0 the same request gives the same bad reply.
+            reply, headers = self._post(role, provider, {**body, "seed": attempt} if attempt else body)
             try:
                 data = json.loads(reply["choices"][0]["message"]["content"] or "")
                 jsonschema.validate(data, schema)

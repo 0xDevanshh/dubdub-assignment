@@ -132,3 +132,52 @@ def test_prompts_hold_no_solve_rates_or_personas():
 
 def test_clue_text_is_tidied():
     assert creator.tidy_clue("Heavy\u2011weight\u202fchampion  returns.") == "Heavy-weight champion returns"
+
+
+@pytest.mark.parametrize("headline,words", [
+    ("Comic legend dies aged 69", ["dies"]), ("Man charged with domestic violence murder", ["murder", "violence"]),
+    ("Retailer hit by second cyber-attack", []), ("Deadline looms for skilled workers", []),
+    ("United’s attack finds its killer instinct", ["killer"])])
+def test_tragic_words_match_whole_words_only(headline, words):
+    assert creator.tragic_words(headline) == words
+
+
+def test_tragic_stories_leave_room_for_others():
+    pool = [{**ARTICLE, "id": "sad", "headline": "Star dies at home"}, {**ARTICLE, "id": "fine"}]
+    assert [a["id"] for a in creator.reading_order(pool, "sports")] == ["fine"]
+
+
+def test_a_clue_naming_another_candidate_is_kept():
+    named = candidate(clue="Nordic capital where Lindqvist spoke")
+    assert creator.filter_reason(named, ARTICLE, {"LINDQVIST"}) is None
+
+
+class FakeQuality(creator.Creator):
+    def __init__(self, replies):
+        self.cfg = {"quality_batch": 10, "excerpt_words": 80}
+        self.articles, self.notes, self.asked = {"a1": ARTICLE}, [], []
+        self.replies = iter(replies)
+        self.llm = self
+
+    def ask_json(self, role, messages, schema):
+        text = messages[1]["content"]
+        assert text.count("ARTICLE:") == 1 and ARTICLE["headline"] in text and "Rower Maja" in text
+        self.asked.append([int(x.split()[1]) for x in text.splitlines() if x.startswith("id ")])
+        return {"data": {"items": [{"id": i, "reason": "r", "pass": ok} for i, ok in next(self.replies)]}}
+
+
+def items(n):
+    return [{**candidate(), "id": i, "article": "a1", "dropped": None} for i in range(1, n + 1)]
+
+
+def test_quality_batches_reask_only_for_missing_items():
+    fake, batch = FakeQuality([[(1, True), (1, False), (2, False), (99, True)], [(3, True)]]), items(4)
+    fake.quality_check(batch)
+    assert fake.asked == [[1, 2, 3, 4], [3, 4]]
+    assert [c["dropped"] for c in batch] == [None, "quality check", None, "quality check left it unjudged"]
+
+
+def test_quality_batches_hold_at_most_ten():
+    fake = FakeQuality([[(i, True) for i in range(1, 11)], [(i, True) for i in range(11, 13)]])
+    fake.quality_check(items(12))
+    assert [len(a) for a in fake.asked] == [10, 2]
