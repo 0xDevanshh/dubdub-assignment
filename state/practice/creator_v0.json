@@ -1,0 +1,55 @@
+{
+ "version": 0,
+ "lessons": [],
+ "next_lesson": 1,
+ "table": {
+  "own|headline|direct": {
+   "tried": 0,
+   "solved": 0
+  },
+  "own|headline|medium": {
+   "tried": 0,
+   "solved": 0
+  },
+  "own|headline|oblique": {
+   "tried": 0,
+   "solved": 0
+  },
+  "own|body|direct": {
+   "tried": 0,
+   "solved": 0
+  },
+  "own|body|medium": {
+   "tried": 0,
+   "solved": 0
+  },
+  "own|body|oblique": {
+   "tried": 0,
+   "solved": 0
+  },
+  "other|headline|direct": {
+   "tried": 0,
+   "solved": 0
+  },
+  "other|headline|medium": {
+   "tried": 0,
+   "solved": 0
+  },
+  "other|headline|oblique": {
+   "tried": 0,
+   "solved": 0
+  },
+  "other|body|direct": {
+   "tried": 0,
+   "solved": 0
+  },
+  "other|body|medium": {
+   "tried": 0,
+   "solved": 0
+  },
+  "other|body|oblique": {
+   "tried": 0,
+   "solved": 0
+  }
+ }
+}

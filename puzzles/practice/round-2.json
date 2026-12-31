@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "round-2",
+ "news_date": "2026-12-09",
+ "grid": [
+  "HANDEL##D",
+  "E#####E#U",
+  "AACTA#N#N",
+  "V#U###G#E",
+  "Y#M###L#S",
+  "##M###AFD",
+  "ERIKSEN#A",
+  "##N###D#Y",
+  "##S######"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 1,
+   "answer": "HANDEL",
+   "clue": "Composer whose Easter-premiered oratorio rivals modern pop staples",
+   "topic": "entertainment",
+   "source": {
+    "title": "The trumpets shall sound – and you will never hear Messiah in the same way again",
+    "url": "https://www.theguardian.com/music/2026/dec/09/handel-messiah-reimagined-quincy-jones-mozart-gospel",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 1,
+   "answer": "HEAVY",
+   "clue": "Descriptor of the period bleeding that drove thousands of Australian admissions",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Bleeding from heavy periods responsible for nearly 35,000 hospitalisations in Australia in a single year, new report reveals",
+    "url": "https://www.theguardian.com/society/2026/dec/09/heavy-periods-responsible-for-nearly-35000-hospitalisations-in-australia-in-a-single-year-new-report-reveals",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 9,
+   "answer": "DUNESDAY",
+   "clue": "Downey’s coined double-feature name for two sci-fi releases",
+   "topic": "entertainment",
+   "source": {
+    "title": "Forget Barbenheimer! Brace yourself for Dunesday – and the $1,000 ticket",
+    "url": "https://www.theguardian.com/film/2026/dec/09/barbenheimer-dunesday-dune-part-three-avengers-doomsday-cinemaxxing",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 2,
+   "col": 7,
+   "answer": "ENGLAND",
+   "clue": "Team that had to revise strategy after a warm-up collapse in South Africa",
+   "topic": "sports",
+   "source": {
+    "title": "England forced into rethink as South Africa Test warm-up plans go awry",
+    "url": "https://www.theguardian.com/sport/2026/dec/09/england-south-africa-test-series-warmup-gus-atkinson-jofra-archer-cricket",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 3,
+   "col": 1,
+   "answer": "AACTA",
+   "clue": "Australian screen academy announces its 2027 contenders",
+   "topic": "entertainment",
+   "source": {
+    "title": "My Brilliant Career and Tenzing lead 2027 Aacta award nominations",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/10/aacta-award-nominations-my-brilliant-career-tenzing-2027",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 3,
+   "col": 3,
+   "answer": "CUMMINS",
+   "clue": "Australian captain who faced a mixed reception before the Perth Test",
+   "topic": "sports",
+   "source": {
+    "title": "Pat Cummins greeted by mix of jeers and cheers as sandpapergate casts shadow over Perth Test",
+    "url": "https://www.theguardian.com/sport/2026/dec/09/pat-cummins-greeted-mix-jeers-cheers-sandpapergate-perth-test",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 6,
+   "col": 7,
+   "answer": "AFD",
+   "clue": "German party that Farage claims the UK Labour leader should engage with",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Farage says he would speak to Germany’s AfD – and Burnham should too",
+    "url": "https://www.theguardian.com/politics/2026/dec/09/nigel-farage-germany-far-right-afd-andy-burnham",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 7,
+   "col": 1,
+   "answer": "ERIKSEN",
+   "clue": "Denmark veteran who said goodbye to football",
+   "topic": "sports",
+   "source": {
+    "title": "Christian Eriksen announces retirement from football: ‘Now is the right time to stop’",
+    "url": "https://www.theguardian.com/football/2026/dec/09/christian-eriksen-announces-retirement-from-football",
+    "published_date": "2026-12-09"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "1A",
+     "guess": "HANDEL"
+    },
+    {
+     "word": "7A",
+     "guess": "ERIKSEN"
+    },
+    {
+     "word": "5D",
+     "guess": "CUMMINS"
+    },
+    {
+     "word": "6A",
+     "guess": "AFD"
+    },
+    {
+     "word": "1D",
+     "guess": "HEAVY"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "RETHINK"
+    },
+    {
+     "word": "4A",
+     "guess": ""
+    }
+   ],
+   "gave_up": true,
+   "words_solved": 5
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "1A",
+     "guess": "HANDEL"
+    },
+    {
+     "word": "6A",
+     "guess": "AFD"
+    },
+    {
+     "word": "7A",
+     "guess": "ERIKSEN"
+    },
+    {
+     "word": "5D",
+     "guess": "CUMMINS"
+    },
+    {
+     "word": "1D",
+     "guess": "HEAVY"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": ""
+    },
+    {
+     "word": "4A",
+     "guess": "AECTA"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 5
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "6A",
+     "guess": "AFD"
+    },
+    {
+     "word": "1A",
+     "guess": "HANDEL"
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "7A",
+     "guess": "ERIKSEN"
+    },
+    {
+     "word": "5D",
+     "guess": "CUMMINS"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "4A",
+     "guess": "NOMIN"
+    },
+    {
+     "word": "3D",
+     "guess": "ENGLAND"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 5
+  }
+ ]
+}
