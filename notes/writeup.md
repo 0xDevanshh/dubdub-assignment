@@ -19,3 +19,10 @@ For people only. No code reads this file, and nothing in it may reach the creato
 - First prompts (commit 4cf7b12, files creator-dev-a): both days gave a puzzle that passes the checker. Weak points: 75 of 93 candidate answers came from headlines, "oblique" clues were mostly plain, and some clues used half a name or added facts.
 - Tightened prompts (creator-dev-b): FAILED on 8 December and never reached 9 December. The quality model did not return one verdict per item for a batch, 3 times. 11 of 46 clues also contained their own answer. No puzzle came from this version.
 - Third prompts (creator-dev-c): 8 December met every target: checker PASS, 38 candidates left, 13 of them body answers. 9 December FAILED after its first call. Groq answered HTTP 400 because the model left the style out of one candidate, and llm.py treats a 400 as final instead of retrying it like other bad JSON.
+- Final prompts (creator-dev-d, tag creator-v0): 9 December met every target: checker PASS, 37 candidates left, 9 of them body answers. 8 December was made with these prompts in the practice loop.
+
+## Practice loop on the development days (not a result)
+- First run: worked from start to finish, but code rejected all 4 proposed lessons. 3 of them cited sentences instead of word ids, or a lesson that did not exist. The reply format now only allows real ids.
+- It was interrupted during round 1's second game and resumed with the same command: same puzzle, same prediction, and the finished game was not replayed.
+- Second run: lessons were accepted. Words solved were 2, 2, 3 in round 1 and 7, 7, 7 in round 2, against about 4 predicted. In the first run round 2 gave 5, 5, 5, also on 9 December, from the same table without a lesson. One lesson and a new set of candidates changed the scores a lot, so single rounds say little.
+- The reflection model gives false reasons. In round 2 it said that body clues were too easy (NYONI, NETFLIX). They were solved 3 times out of 6, while the oblique headline clues were solved 18 times out of 18. Code checked that the ids exist, not that the claim is true.

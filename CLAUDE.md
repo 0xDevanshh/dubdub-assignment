@@ -81,6 +81,8 @@ b) Lessons: an LLM reads the transcripts and current state and proposes at most 
 - python run.py loop --days d1,d2,d3,d4,d5 : resets to v0 and runs 5 rounds
 - python run.py final --days d1,d2,d3 : uses the learned state, frozen
 - python run.py evaluate --days ... : the experiment below
+- python run.py practice --days ... : the loop on development days only, saved in practice folders the real loop never reads
+- python run.py limits : what is left of the free daily limits
 - Every puzzle is checked with check_puzzle.py automatically. If creation fails, retry within a limit, log it, then fail loudly.
 
 ### Improvement log (logs/improvement_log.md and .json)
