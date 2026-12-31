@@ -26,3 +26,10 @@ For people only. No code reads this file, and nothing in it may reach the creato
 - It was interrupted during round 1's second game and resumed with the same command: same puzzle, same prediction, and the finished game was not replayed.
 - Second run: lessons were accepted. Words solved were 2, 2, 3 in round 1 and 7, 7, 7 in round 2, against about 4 predicted. In the first run round 2 gave 5, 5, 5, also on 9 December, from the same table without a lesson. One lesson and a new set of candidates changed the scores a lot, so single rounds say little.
 - The reflection model gives false reasons. In round 2 it said that body clues were too easy (NYONI, NETFLIX). They were solved 3 times out of 6, while the oblique headline clues were solved 18 times out of 18. Code checked that the ids exist, not that the claim is true.
+
+## What changed after the practice loop, and why (31 December 2026, before the real loop)
+- Code now compares a lesson's claim with the results of the words it cites: "easier" needs more misses than solves, "harder" more solves than misses, and ties are rejected. Reason: the model said body clues were too easy when they were solved 3 times and missed 3 times. With this check, practice lesson L1 (0 solved, 6 missed) is still accepted and L2 (3 and 3) is rejected.
+- Lessons may use the word "solvers". Reason: the filter had blocked a lesson that was only about clue style.
+- The evaluation report also shows results per day.
+- The prompts, the settings and the player did not change. The reason for each change was a false claim or a wrong block, not the number of words solved.
+- Still not checked: whether a reason is true beyond the counts, and whether retiring a lesson is justified.

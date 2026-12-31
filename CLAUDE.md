@@ -96,6 +96,14 @@ Five rounds on five different days cannot prove improvement, because an easy new
 - If budget allows, add one ablation: solve-rate table only, without lessons.
 - Report the result whatever it is. The sample is small, so state the counts and do not overclaim.
 
+## Evaluation plan
+Written on 31 December 2026, before the real loop, so before any real result.
+- Main measure: share of persona-games with 5 or 6 words solved.
+- Second measure: average distance from the 5-6 range (0 if inside it, 1 for 4 or 7, 2 for 3 or 8, and so on).
+- Compare three creators: v0, table only, and the full final version, on 2026-12-21, 2026-12-22 and 2026-12-23, 3 plays each.
+- Report results per day and per persona. The 3 repeats of a puzzle are not independent, so say clearly that there are only 3 puzzles per creator.
+- Report the result whatever it is.
+
 ## Keep days separate
 - Development days: 2026-12-08, 2026-12-09. Debugging and prompt work only.
 - Loop days: 2026-12-14 to 2026-12-18. The 5 rounds.
@@ -113,6 +121,8 @@ Do not look at news from loop, evaluation or final days while developing. If cod
 7. Package. README with setup and run steps, final-1.json to final-3.json, improvement log, material for the one-page write-up, and a simple HTML page where a person can play the 3 puzzles.
 
 ## Decisions
+- A new or revised lesson needs evidence that supports it: "easier" must cite words missed more often than solved, "harder" the reverse, counting only real attempts by all three personas. Ties are rejected. Retiring a lesson has no such check.
+- From tag loop-code-v1 the prompts, settings, learning method and player are frozen.
 - Recall design (keyword search, model sees only the top passages): approved. Disclose it in the write-up as a way the player is unlike a real person.
 - Submission is planned for 2 January 2027, so the final days stay as listed. The final command takes dates as arguments so they can change.
 - One attempt per word is our own rule, not the assignment's. Disclose it.
