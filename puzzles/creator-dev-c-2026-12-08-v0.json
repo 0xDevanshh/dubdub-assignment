@@ -1,0 +1,130 @@
+{
+ "puzzle_id": "creator-dev-c-2026-12-08-v0",
+ "news_date": "2026-12-08",
+ "grid": [
+  "#########",
+  "#HALLMARK",
+  "####A#U#H",
+  "M##NVIDIA",
+  "U###E#I#W",
+  "SUPER###A",
+  "E###N###J",
+  "#GORETZKA",
+  "#########"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 2,
+   "col": 2,
+   "answer": "HALLMARK",
+   "clue": "Brand that’s teaming up with Disney for a new festive romance",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘It’s part of a well-planned strategy to maximise time at the parks!’ Snuggle up for the ultimate festive romance, as Hallmark gets into bed with Disney",
+    "url": "https://www.theguardian.com/film/2026/dec/08/hallmark-disney-world-christmas-movie-product-placement-deranged",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 2,
+   "col": 5,
+   "answer": "LAVERNE",
+   "clue": "BBC presenter who announced her departure after eight years",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘My 40s have taught me so much’: Lauren Laverne quits Desert Island Discs",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/08/lauren-laverne-steps-down-desert-island-discs",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 2,
+   "col": 7,
+   "answer": "AUDI",
+   "clue": "German carmaker battling unions over job cuts",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Audi clashes with unions over plans to cut 12,500 jobs to compete with rivals",
+    "url": "https://www.theguardian.com/business/2026/dec/08/audi-unions-carmaker-job-cuts-china-rivals",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 2,
+   "col": 9,
+   "answer": "KHAWAJA",
+   "clue": "Australian batsman reaching out to Cummins",
+   "topic": "sports",
+   "source": {
+    "title": "Pat Cummins leaves Khawaja relationship on shaky ground: ‘Not a priority for me’",
+    "url": "https://www.theguardian.com/sport/2026/dec/08/pat-cummins-says-khawaja-relationship-not-a-priority-after-sandpapergate",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 4,
+   "col": 1,
+   "answer": "MUSE",
+   "clue": "Meta’s child-friendly AI chatbot mentioned by Nick Clegg",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Nick Clegg calls on ministers to protect children from AI chatbots that ‘dupe’ users",
+    "url": "https://www.theguardian.com/technology/2026/dec/08/nick-clegg-muse-children-ministers-urgent-ai-chatbots-dupe-users",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 4,
+   "col": 4,
+   "answer": "NVIDIA",
+   "clue": "Company at the centre of the tech-CEO grilling controversy",
+   "topic": "entertainment",
+   "source": {
+    "title": "Jon Stewart on Jensen Huang: ‘It is hard to convey just how profoundly absurd this is’",
+    "url": "https://www.theguardian.com/culture/2026/dec/08/jon-stewart-jensen-huang-nvidia-trump",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 6,
+   "col": 1,
+   "answer": "SUPER",
+   "clue": "Retiree’s savings vehicle that vanished before retirement",
+   "topic": "current_affairs",
+   "source": {
+    "title": "‘Renting is impossible’: Australian retirees feel the squeeze as super lags behind rent hikes",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/09/renting-superannuation-super-rent-hikes-retirement-housing",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 8,
+   "col": 2,
+   "answer": "GORETZKA",
+   "clue": "Midfielder whose exit sparked a stadium cheer",
+   "topic": "sports",
+   "source": {
+    "title": "Willian Pacho rescues European champions PSG to force Aston Villa draw",
+    "url": "https://www.theguardian.com/football/2026/dec/08/aston-villa-paris-saint-germain-psg-champions-league-match-report",
+    "published_date": "2026-12-08"
+   }
+  }
+ ],
+ "plays": []
+}

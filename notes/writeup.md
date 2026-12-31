@@ -18,3 +18,4 @@ For people only. No code reads this file, and nothing in it may reach the creato
 ## Creator v0 on the development days
 - First prompts (commit 4cf7b12, files creator-dev-a): both days gave a puzzle that passes the checker. Weak points: 75 of 93 candidate answers came from headlines, "oblique" clues were mostly plain, and some clues used half a name or added facts.
 - Tightened prompts (creator-dev-b): FAILED on 8 December and never reached 9 December. The quality model did not return one verdict per item for a batch, 3 times. 11 of 46 clues also contained their own answer. No puzzle came from this version.
+- Third prompts (creator-dev-c): 8 December met every target: checker PASS, 38 candidates left, 13 of them body answers. 9 December FAILED after its first call. Groq answered HTTP 400 because the model left the style out of one candidate, and llm.py treats a 400 as final instead of retrying it like other bad JSON.
