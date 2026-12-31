@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News crossword</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #eef1f4; --panel: #ffffff; --ink: #16202b; --muted: #56636f; --line: #9aa7b3; --block: #d5dce3;
+  --word: #cfe3f7; --cell: #ffd84d; --cell-ink: #16202b; --link: #0b5cad; --wrong: #b3261e; --help: #6a4bb0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #11171d; --panel: #2b3743; --ink: #eef2f6; --muted: #b0bcc7; --line: #55636f; --block: #0b1014;
+    --word: #2f5f8a; --cell: #ffd84d; --cell-ink: #16202b; --link: #9accff; --wrong: #ffaaa2; --help: #c5b0ff;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+h1 { font-size: 1.5rem; line-height: 1.2; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 6px; }
+#date { color: var(--muted); margin: 0; }
+#sample { background: var(--cell); color: var(--cell-ink); padding: 8px 12px; border-radius: 6px; margin: 0 0 12px; font-weight: 600; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+#tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+#tabs button { flex: 1; max-width: 160px; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+#tabs button[aria-pressed=true] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+#game { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#board { width: 100%; max-width: 480px; margin: 0 auto; }
+#grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); touch-action: manipulation; }
+.block { background: var(--block); aspect-ratio: 1; }
+.cell { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 0; background: var(--panel); display: grid; place-items: center;
+  font-size: clamp(1.1rem, 5.2vw, 1.6rem); font-weight: 600; line-height: 1; text-transform: uppercase; }
+.cell small { position: absolute; top: 2px; left: 3px; font-size: .68rem; font-weight: 500; }
+.cell.word { background: var(--word); }
+.cell.on { background: var(--cell); color: var(--cell-ink); }
+.cell.on:focus-visible { outline-offset: -3px; outline-color: var(--ink); }
+.cell.help { color: var(--help); }
+.cell.wrong { color: var(--wrong); text-decoration: line-through; }
+.cell.on.help, .cell.on.wrong { color: var(--cell-ink); }
+#bar { display: flex; align-items: stretch; margin-top: 8px; background: var(--word); border-radius: 6px; min-height: 60px; }
+#bar button { width: 44px; border: 0; background: none; font-size: 1.3rem; }
+#now { flex: 1; margin: 0; padding: 8px 4px; align-self: center; }
+#status { min-height: 1.5em; margin: 8px 0; }
+#keys { display: none; gap: 5px; flex-direction: column; user-select: none; }
+#keys div { display: flex; justify-content: center; gap: 4px; }
+#keys button { flex: 0 1 9.4%; min-width: 0; height: 46px; padding: 0; border: 0; border-radius: 5px; background: var(--panel); font-weight: 600; touch-action: manipulation; }
+#keys .wide { flex-basis: 15%; }
+#actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#actions button { flex: 1 1 auto; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+#actions #check { background: var(--ink); color: var(--page); border-color: var(--ink); }
+#clues { display: grid; gap: 16px; align-content: start; }
+#clues ol { list-style: none; margin: 0; padding: 0; }
+#clues li button { display: flex; gap: 10px; width: 100%; text-align: left; border: 0; border-radius: 6px; background: none; padding: 9px 8px; }
+#clues li button:hover { background: var(--panel); }
+#clues li button[aria-current=true] { background: var(--word); }
+#clues li b { min-width: 1.4em; }
+#clues .full:not([aria-current=true]) { color: var(--muted); }
+#clues .len { white-space: nowrap; }
+#done { background: var(--panel); border-radius: 8px; padding: 16px; margin-top: 16px; }
+#done:focus { outline: none; }
+#done h2 { font-size: 1.25rem; }
+#scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 20px; padding: 0; list-style: none; }
+#scores strong { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+#scores span { color: var(--muted); }
+#sources { list-style: none; padding: 0; margin: 0; }
+#sources li { padding: 12px 0; border-top: 1px solid var(--line); }
+#sources p { margin: 2px 0; }
+#sources .by { color: var(--muted); }
+a { color: var(--link); }
+@media (min-width: 800px) {
+  #game { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 32px; }
+  #scores { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #sources { columns: 2; column-gap: 32px; }
+  #sources li { break-inside: avoid; }
+}
+@media (max-width: 799px), (pointer: coarse) { #keys { display: flex; } }
+@media (max-width: 799px) { main { padding: 12px 16px; } header { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>News crossword</h1><p id="date"></p></header>
+  <p id="sample" hidden>SAMPLE: invented news from the assignment's sample_puzzle.json. Its links go to example.com. This is not one of our puzzles.</p>
+  <nav id="tabs" aria-label="Puzzles"></nav>
+  <div id="game">
+    <section id="board" aria-label="Crossword grid">
+      <div id="grid"></div>
+      <div id="bar"><button id="prev" aria-label="Previous clue">‹</button><p id="now" aria-live="polite"></p><button id="next" aria-label="Next clue">›</button></div>
+      <p id="status" role="status"></p>
+      <div id="keys" aria-label="Keyboard"></div>
+      <div id="actions"><button id="check">Check letters</button><button id="reveal">Reveal this word</button><button id="again">Start again</button></div>
+    </section>
+    <section id="clues" aria-label="Clues"></section>
+  </div>
+  <section id="done" tabindex="-1" hidden></section>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const FANS = { sports_fan: "Sports fan", entertainment_fan: "Entertainment fan", current_affairs_fan: "Current affairs fan" };
+
+// Build an element. Text is always set as text, never as HTML.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+let index = 0, puzzle, words, cells, at, dir, state;
+
+const key = (r, c) => r + "," + c;
+const storeName = () => "news-crossword:" + puzzle.puzzle_id + ":" + puzzle.news_date;
+function save() { try { localStorage.setItem(storeName(), JSON.stringify(state)); } catch { /* private window: play on without saving */ } }
+function stored() { try { return JSON.parse(localStorage.getItem(storeName())); } catch { return null; } }
+const blank = () => ({ letters: {}, help: [], helpedWords: [], checks: 0 });
+
+function open(i) {
+  index = i;
+  puzzle = DATA.puzzles[i];
+  state = { ...blank(), ...stored() };
+  words = puzzle.words.map(w => ({ ...w, cells: [...w.answer].map((_, n) =>
+    w.direction === "across" ? key(w.row, w.col + n) : key(w.row + n, w.col)) }));
+  cells = {};
+  for (const w of words) w.cells.forEach((k, n) => {
+    cells[k] = cells[k] || { answer: w.answer[n], words: {}, wrong: false };
+    cells[k].words[w.direction] = w;
+  });
+  document.querySelectorAll("#tabs button").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  $("date").textContent = "News of " + new Date(puzzle.news_date + "T12:00:00Z").toLocaleDateString("en-GB",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  buildGrid();
+  buildClues();
+  say("");
+  goTo(ordered()[0]);
+  $("done").hidden = true;
+  if (solved()) finish(false);
+}
+
+const ordered = () => [...words].sort((a, b) => a.direction.localeCompare(b.direction) || parseInt(a.id) - parseInt(b.id));
+const word = () => cells[at].words[dir];
+const solved = () => Object.entries(cells).every(([k, c]) => state.letters[k] === c.answer);
+const say = text => { $("status").textContent = text; };
+
+function buildGrid() {
+  $("grid").replaceChildren();
+  puzzle.grid.forEach((row, r) => [...row].forEach((ch, c) => {
+    if (ch === "#") return $("grid").append(el("div", { className: "block" }));
+    const k = key(r + 1, c + 1), button = el("button", { className: "cell", type: "button", tabIndex: -1 });
+    const start = words.find(w => w.cells[0] === k);
+    if (start) button.append(el("small", { textContent: parseInt(start.id) }));
+    button.append(el("span"));
+    button.onclick = () => tap(k);
+    cells[k].node = button;
+    cells[k].place = `Row ${r + 1}, column ${c + 1}`;
+    $("grid").append(button);
+  }));
+}
+
+function buildClues() {
+  $("clues").replaceChildren();
+  for (const d of ["across", "down"]) {
+    const list = el("ol");
+    for (const w of ordered().filter(w => w.direction === d)) {
+      w.node = el("button", { type: "button" }, el("b", { textContent: parseInt(w.id) }),
+        el("span", {}, w.clue + " ", el("span", { className: "len", textContent: `(${w.answer.length})` })));
+      w.node.onclick = () => { goTo(w); $("grid").scrollIntoView({ block: "nearest" }); fitKeys(); };
+      list.append(el("li", {}, w.node));
+    }
+    $("clues").append(el("div", {}, el("h2", { textContent: d === "across" ? "Across" : "Down" }), list));
+  }
+}
+
+function draw(focus = true) {
+  const current = word();
+  for (const [k, c] of Object.entries(cells)) {
+    const letter = state.letters[k] || "";
+    c.node.lastChild.textContent = letter;
+    c.node.className = "cell" + (current.cells.includes(k) ? " word" : "") + (k === at ? " on" : "")
+      + (state.help.includes(k) ? " help" : "") + (c.wrong ? " wrong" : "");
+    c.node.tabIndex = k === at ? 0 : -1;
+    c.node.setAttribute("aria-label", `${c.place}, ${letter || "empty"}${c.wrong ? ", wrong" : ""}`);
+  }
+  for (const w of words) {
+    w.node.setAttribute("aria-current", w === current);
+    w.node.classList.toggle("full", w.cells.every(k => state.letters[k]));
+  }
+  $("now").replaceChildren(el("b", { textContent: `${parseInt(current.id)} ${current.direction} ` }), `${current.clue} (${current.answer.length})`);
+  if (focus) cells[at].node.focus({ preventScroll: true });
+}
+
+function goTo(w) { dir = w.direction; at = w.cells.find(k => !state.letters[k]) || w.cells[0]; draw(); }
+function step(by) { const all = ordered(); goTo(all[(all.indexOf(word()) + by + all.length) % all.length]); }
+const other = d => d === "across" ? "down" : "across";
+
+// On a short phone, bring the grid to the top so that the keyboard fits below it.
+function fitKeys() {
+  const box = $("keys").getBoundingClientRect();
+  if (box.height && box.bottom > innerHeight) $("grid").scrollIntoView();
+}
+
+function tap(k) {
+  if (k === at && cells[k].words[other(dir)]) dir = other(dir);
+  else if (!cells[k].words[dir]) dir = other(dir);
+  at = k;
+  draw();
+  fitKeys();
+}
+
+function arrow(dr, dc) {
+  const wanted = dr ? "down" : "across";
+  if (dir !== wanted && cells[at].words[wanted]) { dir = wanted; return draw(); }
+  let [r, c] = at.split(",").map(Number);
+  do { r += dr; c += dc; } while (r >= 1 && r <= 9 && c >= 1 && c <= 9 && !cells[key(r, c)]);
+  if (!cells[key(r, c)]) return;
+  at = key(r, c);
+  if (!cells[at].words[dir]) dir = other(dir);
+  draw();
+}
+
+function type(letter) {
+  if (solved()) return;
+  if (!state.help.includes(at)) { state.letters[at] = letter; cells[at].wrong = false; }
+  const here = word().cells, n = here.indexOf(at);
+  if (n < here.length - 1) at = here[n + 1];
+  say("");
+  save();
+  draw();
+  ended();
+}
+
+function erase() {
+  if (solved()) return;
+  const here = word().cells, n = here.indexOf(at);
+  if ((!state.letters[at] || state.help.includes(at)) && n > 0) at = here[n - 1];
+  if (!state.help.includes(at)) { delete state.letters[at]; cells[at].wrong = false; }
+  save();
+  draw();
+}
+
+function ended() {
+  if (solved()) finish(true);
+  else if (Object.keys(cells).every(k => state.letters[k])) say("Every square is filled, but something is wrong. Try Check letters.");
+}
+
+function check() {
+  let wrong = 0, filled = 0;
+  for (const [k, c] of Object.entries(cells)) {
+    c.wrong = Boolean(state.letters[k]) && state.letters[k] !== c.answer;
+    wrong += c.wrong;
+    filled += Boolean(state.letters[k]);
+  }
+  if (filled) state.checks += 1;
+  save();
+  draw();
+  say(!filled ? "Nothing to check yet." : wrong ? `${wrong} ${wrong === 1 ? "letter is" : "letters are"} wrong.` : "All your letters so far are right.");
+}
+
+function reveal() {
+  if (solved()) return;
+  const w = word();
+  w.cells.forEach((k, n) => {
+    if (state.letters[k] !== w.answer[n]) { state.letters[k] = w.answer[n]; state.help.push(k); }
+    cells[k].wrong = false;
+  });
+  if (!state.helpedWords.includes(w.id)) state.helpedWords.push(w.id);
+  save();
+  draw();
+  say(`${parseInt(w.id)} ${w.direction} is ${w.answer}.`);
+  ended();
+}
+
+let sure;
+function again() {
+  if (!sure) {
+    $("again").textContent = "Clear everything?";
+    sure = setTimeout(() => { sure = null; $("again").textContent = "Start again"; }, 4000);
+    return;
+  }
+  clearTimeout(sure);
+  sure = null;
+  $("again").textContent = "Start again";
+  state = blank();
+  for (const c of Object.values(cells)) c.wrong = false;
+  save();
+  $("done").hidden = true;
+  say("");
+  goTo(ordered()[0]);
+}
+
+function finish(show) {
+  const alone = words.length - state.helpedWords.length;
+  const scores = el("ul", { id: "scores" }, el("li", {}, el("strong", { textContent: `${alone} of 8` }), "You",
+    el("br"), el("span", { textContent: state.helpedWords.length ? `${state.helpedWords.length} revealed` : "no words revealed" })));
+  for (const p of puzzle.plays) scores.append(el("li", {}, el("strong", { textContent: `${p.words_solved} of 8` }), FANS[p.persona],
+    el("br"), el("span", { textContent: p.gave_up ? "gave up" : "tried every word" })));
+  const sources = el("ol", { id: "sources" });
+  for (const w of ordered()) {
+    const by = puzzle.plays.filter(p => p.attempts.some(a => a.word === w.id && a.guess === w.answer)).map(p => FANS[p.persona].toLowerCase());
+    sources.append(el("li", {},
+      el("p", {}, el("b", { textContent: `${parseInt(w.id)} ${w.direction}: ${w.answer}` })),
+      el("p", {}, el("a", { href: w.source.url, target: "_blank", rel: "noopener", textContent: w.source.title })),
+      el("p", { className: "by", textContent: by.length ? "Solved by the " + by.join(", ").replace(/, ([^,]*)$/, " and $1") : "None of the three AI readers solved it" })));
+  }
+  $("done").replaceChildren(el("h2", { textContent: "Finished" }),
+    el("p", { textContent: "Three AI readers played this puzzle too. Each had read one topic in full and only the headlines of the rest." }),
+    scores, el("h2", { textContent: "The stories behind the clues" }), sources);
+  $("done").hidden = false;
+  say("Solved. The stories behind the clues are below.");
+  if (show) { $("done").focus({ preventScroll: true }); $("done").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+}
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const arrows = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+  const inGrid = $("grid").contains(document.activeElement) || document.activeElement === document.body;
+  if (/^[a-z]$/i.test(e.key) && !$("done").contains(document.activeElement)) type(e.key.toUpperCase());
+  else if (!inGrid) return;
+  else if (arrows[e.key]) arrow(...arrows[e.key]);
+  else if (e.key === "Backspace" || e.key === "Delete") erase();
+  else if (e.key === " ") { if (cells[at].words[other(dir)]) { dir = other(dir); draw(); } }
+  else if (e.key === "Enter") step(e.shiftKey ? -1 : 1);
+  else return;
+  e.preventDefault();
+});
+
+for (const row of ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM⌫"]) $("keys").append(el("div", {}, ...[...row].map(ch => {
+  const b = el("button", { type: "button", textContent: ch, tabIndex: -1 });
+  if (ch === "⌫") { b.className = "wide"; b.setAttribute("aria-label", "Delete"); }
+  b.onclick = () => ch === "⌫" ? erase() : type(ch);
+  return b;
+})));
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("check").onclick = check;
+$("reveal").onclick = reveal;
+$("again").onclick = again;
+$("sample").hidden = !DATA.sample;
+DATA.puzzles.forEach((p, i) => $("tabs").append(el("button", { type: "button", textContent: DATA.sample ? "Sample" : `Puzzle ${i + 1}`, onclick: () => open(i) })));
+$("tabs").hidden = DATA.puzzles.length < 2;
+open(0);
+</script>
+</body>
+</html>
