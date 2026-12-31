@@ -1,0 +1,130 @@
+{
+ "puzzle_id": "creator-dev-d-2026-12-09-v0",
+ "news_date": "2026-12-09",
+ "grid": [
+  "###CYBER#",
+  "###A##R#R",
+  "###M##I#E",
+  "###A##K#B",
+  "##OVERS#A",
+  "###I##E#T",
+  "#SUNDANCE",
+  "###G#F###",
+  "##HANDEL#"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 4,
+   "answer": "CYBER",
+   "clue": "Type of attacks that halted Woolworths’ digital storefront twice in seven days",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Woolworths can’t say when online shopping will return after second cyber-attack in a week",
+    "url": "https://www.theguardian.com/business/2026/dec/09/woolworths-customers-refunded-for-online-orders-amid-second-cyber-attack-this-month",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 4,
+   "answer": "CAMAVINGA",
+   "clue": "Midfielder who provided the assist for Real's second early goal",
+   "topic": "sports",
+   "source": {
+    "title": "Mikel Arteta says Arsenal mistakes helped heavy Real Madrid defeat",
+    "url": "https://www.theguardian.com/football/2026/dec/09/mikel-arteta-says-arsenal-mistakes-helped-heavy-real-madrid-defeat",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 7,
+   "answer": "ERIKSEN",
+   "clue": "Denmark veteran who said goodbye to football",
+   "topic": "sports",
+   "source": {
+    "title": "Christian Eriksen announces retirement from football: ‘Now is the right time to stop’",
+    "url": "https://www.theguardian.com/football/2026/dec/09/christian-eriksen-announces-retirement-from-football",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 2,
+   "col": 9,
+   "answer": "REBATE",
+   "clue": "Financial relief promised to millions of UK households this winter",
+   "topic": "current_affairs",
+   "source": {
+    "title": "John Healey promises to put ‘cheap energy first’ in 10-year plan",
+    "url": "https://www.theguardian.com/money/2026/dec/09/john-healey-promises-to-put-cheap-energy-first-in-10-year-plan",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 5,
+   "col": 3,
+   "answer": "OVERS",
+   "clue": "What the English plan to bowl in the warm-up fell short of",
+   "topic": "sports",
+   "source": {
+    "title": "England forced into rethink as South Africa Test warm-up plans go awry",
+    "url": "https://www.theguardian.com/sport/2026/dec/09/england-south-africa-test-series-warmup-gus-atkinson-jofra-archer-cricket",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "5A",
+   "direction": "across",
+   "row": 7,
+   "col": 2,
+   "answer": "SUNDANCE",
+   "clue": "Festival moving to Boulder will showcase the new lineup",
+   "topic": "entertainment",
+   "source": {
+    "title": "Keira Knightley, Connor Storrie and Amanda Seyfried lead 2027 Sundance lineup",
+    "url": "https://www.theguardian.com/film/2026/dec/09/sundance-2027-lineup",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "6D",
+   "direction": "down",
+   "row": 7,
+   "col": 6,
+   "answer": "AFD",
+   "clue": "German party that Farage claims the UK Labour leader should engage with",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Farage says he would speak to Germany’s AfD – and Burnham should too",
+    "url": "https://www.theguardian.com/politics/2026/dec/09/nigel-farage-germany-far-right-afd-andy-burnham",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 9,
+   "col": 3,
+   "answer": "HANDEL",
+   "clue": "Composer whose Easter-premiered oratorio rivals modern pop staples",
+   "topic": "entertainment",
+   "source": {
+    "title": "The trumpets shall sound – and you will never hear Messiah in the same way again",
+    "url": "https://www.theguardian.com/music/2026/dec/09/handel-messiah-reimagined-quincy-jones-mozart-gospel",
+    "published_date": "2026-12-09"
+   }
+  }
+ ],
+ "plays": []
+}
