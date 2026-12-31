@@ -1,0 +1,129 @@
+{
+ "puzzle_id": "TEST-FIXTURE",
+ "news_date": "2026-12-09",
+ "grid": [
+  "SUNDANCE#",
+  "######H##",
+  "MELROSE##",
+  "#R####N#T",
+  "MINCHIN#U",
+  "#K####A#R",
+  "#S###FIJI",
+  "TEXAS###N",
+  "#N#######"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 1,
+   "answer": "SUNDANCE",
+   "clue": "Film festival whose 2027 lineup is led by Keira Knightley",
+   "topic": "entertainment",
+   "source": {
+    "title": "Keira Knightley, Connor Storrie and Amanda Seyfried lead 2027 Sundance lineup",
+    "url": "https://www.theguardian.com/film/2026/dec/09/sundance-2027-lineup",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 7,
+   "answer": "CHENNAI",
+   "clue": "Indian city where a man-eating tiger escaped from a zoo",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Elephants deployed as part of massive hunt for man-eating tiger that escaped zoo in India",
+    "url": "https://www.theguardian.com/world/2026/dec/09/elephants-deployed-as-part-of-massive-hunt-for-man-eating-tiger-that-escaped-zoo-in-india",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "3A",
+   "direction": "across",
+   "row": 3,
+   "col": 1,
+   "answer": "MELROSE",
+   "clue": "Takeover firm that received an £8.8bn buyout bid of its own",
+   "topic": "current_affairs",
+   "source": {
+    "title": "UK ‘robber baron’ takeover firm Melrose receives its own £8.8bn buyout bid",
+    "url": "https://www.theguardian.com/business/2026/dec/09/uk-takeover-firm-melrose-receives-buyout-bid",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 3,
+   "col": 2,
+   "answer": "ERIKSEN",
+   "clue": "Danish midfielder who announced his retirement from football at 34",
+   "topic": "sports",
+   "source": {
+    "title": "Christian Eriksen announces retirement from football: ‘Now is the right time to stop’",
+    "url": "https://www.theguardian.com/football/2026/dec/09/christian-eriksen-announces-retirement-from-football",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 4,
+   "col": 9,
+   "answer": "TURIN",
+   "clue": "Italian city where the first home for humans on the moon will be built",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Italy strikes deal with Nasa to build first home for humans on the moon",
+    "url": "https://www.theguardian.com/world/2026/dec/09/italy-build-first-homes-humans-moon-nasa-deal",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 5,
+   "col": 1,
+   "answer": "MINCHIN",
+   "clue": "Former BBC Breakfast presenter who lost parts of four toes to frostbite",
+   "topic": "entertainment",
+   "source": {
+    "title": "Louise Minchin had toes amputated after suffering frostbite in Arctic",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/09/louise-minchin-toes-amputated-frostbite-arctic-charity-bike-race",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 7,
+   "col": 6,
+   "answer": "FIJI",
+   "clue": "Island nation due to host the next Fyre festival",
+   "topic": "entertainment",
+   "source": {
+    "title": "Fyre festival will be back next year, without Billy McFarland",
+    "url": "https://www.theguardian.com/music/2026/dec/09/fyre-festival-returns-fiji",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 8,
+   "col": 1,
+   "answer": "TEXAS",
+   "clue": "US state where Amazon is testing a robot delivery dog",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Amazon trials step-climbing robot delivery dog in Texas",
+    "url": "https://www.theguardian.com/technology/2026/dec/09/amazon-trials-step-climbing-robot-delivery-dog-in-texas",
+    "published_date": "2026-12-09"
+   }
+  }
+ ]
+}
