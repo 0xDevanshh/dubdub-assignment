@@ -31,11 +31,12 @@ ANSWERS
 - One single word of 3 to 9 letters, A to Z only, that appears as a word in the article shown.
 - Something a person who follows the news could know: a surname, place, team, title, or a key noun of \
 the story. Never an obscure name mentioned in passing.
-- About half should be words from a headline, and about half words found only in the article text.
+- Never half of a name: not PEAKS for a show called Twin Peaks. A surname on its own is fine.
+- In the first {from_headlines} candidates the answer is a word from a headline (found_in: headline). In the other {from_text} it is a word that is in the opening text but in none of the headlines (found_in: text).
 - Never use the same answer twice.
 
 CLUES
-- At most 14 words. Everything it says about the news must be stated in the sentence you copy.
+- At most 14 words. Everything it says must be stated in the sentence you copy. Do not add a job, position, nationality or date from memory.
 - It must lead to one answer only, and make sense to someone who does not have the article in front of them. \
 Name the person, event or place that makes it specific.
 - Never say "today", "this article" or "the headline".
@@ -44,17 +45,19 @@ Name the person, event or place that makes it specific.
 - Be specific, lively and natural. Avoid flat definitions.
 - Skip stories about death, violence, abuse, illness or serious injury. They are not material for a game.
 
-CLUE STYLES: use each for about a third of the candidates
-- direct: states the news fact plainly.
-- medium: rewords the fact, or describes the answer through a second detail, so the solver must connect \
-two things.
-- oblique: a playful or sideways angle, such as wordplay or a hint at the word's other meaning. It must \
-still be fair and accurate.
+CLUE STYLES: use each for a third of the candidates. The examples are for an invented story, "Harbour \
+bridge reopens after £4m repair", with the answer BRIDGE.
+- direct: states the news fact plainly. "Harbour crossing that reopened after a £4m repair"
+- medium: rewords the fact so the solver must work out what is meant. "After £4m of work, harbour drivers \
+can get across on it again"
+- oblique: comes at the answer sideways, through wordplay or another meaning of the word, and still \
+points to the news. "Card game, or what harbour drivers got back for £4m"
 
 FOR EACH CANDIDATE GIVE
 - article: the article's number
-- sentence: one sentence from that article (or its headline), copied exactly, that supports the clue
-- answer, clue, style
+- sentence: the one sentence (or headline) from that article that supports the clue. Copy it character for \
+character: no rewording, no joining of sentences, no "..."
+- found_in, answer, clue, style
 
 LESSONS FROM EARLIER PUZZLES
 {lessons}
@@ -66,8 +69,9 @@ answer, and the sentence from a news article that the clue is based on. Solvers 
 number of letters.
 
 Fail an item if any of these is true:
-1. The sentence does not support what the clue says.
-2. Another answer of the same length would fit the clue about as well.
+1. The sentence does not support what the clue says, including any job, role or position it gives someone.
+2. Another answer of the same length would fit the clue about as well, or the answer is only a fragment of \
+the name the clue describes (a surname on its own is fine).
 3. The clue makes no sense without seeing the article, or relies on words like "today" or "this article".
 4. The clue is dull, clumsy or ungrammatical, or gives the answer away.
 5. The clue makes a game out of death, violence, abuse, illness or serious injury.
@@ -84,7 +88,8 @@ def strict_list(name, fields):
 
 TEXT = {"type": "string"}
 CANDIDATES_SCHEMA = strict_list("candidates", {
-    "article": {"type": "integer"}, "sentence": TEXT, "answer": TEXT, "clue": TEXT,
+    "article": {"type": "integer"}, "sentence": TEXT,
+    "found_in": {"type": "string", "enum": ["headline", "text"]}, "answer": TEXT, "clue": TEXT,
     "style": {"type": "string", "enum": list(rates.STYLES)}})
 QUALITY_SCHEMA = strict_list("items", {"id": {"type": "integer"}, "reason": TEXT, "pass": {"type": "boolean"}})
 
@@ -183,6 +188,11 @@ def clean_answer(answer):
     return answer.removesuffix("'S") if re.fullmatch(r"[A-Z]+('S)?", answer) else answer
 
 
+def tidy_clue(clue):
+    """Ordinary hyphens and spaces instead of the special ones the model likes, and no full stop."""
+    return re.sub(r"\s+", " ", re.sub("[\u2010\u2011]", "-", clue)).strip().removesuffix(".")
+
+
 # ---------- one puzzle ----------
 
 class Creator:
@@ -200,8 +210,10 @@ class Creator:
         lessons = "\n".join(f"- {x['text']}" for x in self.state["lessons"]) or "(none yet)"
         blocks = [f"[{i}] {a['headline']}\n{excerpt(a['body'], self.cfg['excerpt_words'])}"
                   for i, a in enumerate(articles, 1)]
-        return [{"role": "system", "content": CREATOR_PROMPT.format(count=self.cfg["candidates_per_call"],
-                                                                    lessons=lessons)},
+        count = self.cfg["candidates_per_call"]
+        prompt = CREATOR_PROMPT.format(count=count, from_headlines=(count + 1) // 2, from_text=count // 2,
+                                       lessons=lessons)
+        return [{"role": "system", "content": prompt},
                 {"role": "user", "content": "\n\n".join(blocks)}]
 
     def ask_for_candidates(self, topic, articles):
@@ -211,6 +223,7 @@ class Creator:
         for raw in reply["data"]["candidates"]:
             article = articles[raw["article"] - 1] if 1 <= raw["article"] <= len(articles) else None
             c = {"id": len(self.candidates) + 1, **raw, "answer": clean_answer(raw["answer"]),
+                 "clue": tidy_clue(raw["clue"]),
                  "topic": topic, "article": article and article["id"]}
             c["dropped"] = filter_reason(c, article, seen)
             c["tag"] = "headline" if c["answer"].lower() in self.headline_words else "body"

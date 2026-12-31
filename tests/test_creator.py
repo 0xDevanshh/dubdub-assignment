@@ -128,3 +128,7 @@ def test_prompts_hold_no_solve_rates_or_personas():
     for prompt in (creator.CREATOR_PROMPT, creator.QUALITY_PROMPT):
         for banned in ("solve rate", "persona", "sports fan", "easier", "harder", "easy", "difficult"):
             assert banned not in prompt.lower()
+
+
+def test_clue_text_is_tidied():
+    assert creator.tidy_clue("Heavy\u2011weight\u202fchampion  returns.") == "Heavy-weight champion returns"
