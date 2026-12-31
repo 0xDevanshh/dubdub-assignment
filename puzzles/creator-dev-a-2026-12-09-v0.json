@@ -1,0 +1,130 @@
+{
+ "puzzle_id": "creator-dev-a-2026-12-09-v0",
+ "news_date": "2026-12-09",
+ "grid": [
+  "##TRUMP##",
+  "######E##",
+  "#ARTETA##",
+  "#B##R#K##",
+  "CUMMINS##",
+  "#D##K####",
+  "DUNESDAY#",
+  "####E####",
+  "##CANADA#"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 3,
+   "answer": "TRUMP",
+   "clue": "US president whose linked crypto firm will fund a massive east‑London datacentre",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Datacentre in east London will be financed using crypto firm linked to Donald Trump",
+    "url": "https://www.theguardian.com/uk-news/2026/dec/09/datacentre-in-east-london-will-be-financed-using-crypto-firm-linked-to-donald-trump",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 7,
+   "answer": "PEAKS",
+   "clue": "The cult TV series that’s getting a new game thanks to the late director’s estate.",
+   "topic": "entertainment",
+   "source": {
+    "title": "Twin Peaks video game being developed in partnership with David Lynch estate",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/09/twin-peaks-video-game-david-lynch",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "3A",
+   "direction": "across",
+   "row": 3,
+   "col": 2,
+   "answer": "ARTETA",
+   "clue": "The Arsenal boss lamented his side’s lacklustre display",
+   "topic": "sports",
+   "source": {
+    "title": "Mbappé at the double as Real Madrid outmuscle Arsenal in all-action clash",
+    "url": "https://www.theguardian.com/football/2026/dec/09/arsenal-real-madrid-champions-league-match-report",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 3,
+   "col": 2,
+   "answer": "ABUDU",
+   "clue": "Nigeria’s media mogul who champions Black cinema on the global stage.",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘The boys’ club does exist. Women have to fight and I have no qualms about that’: Mo Abudu on championing Black cinema",
+    "url": "https://www.theguardian.com/film/2026/dec/09/the-boys-club-does-exist-women-have-to-fight-and-i-have-no-qualms-about-that-mo-abudu-on-championing-black-cinema",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 3,
+   "col": 5,
+   "answer": "ERIKSEN",
+   "clue": "Danish midfielder who called time on his career at 34",
+   "topic": "sports",
+   "source": {
+    "title": "Christian Eriksen announces retirement from football: ‘Now is the right time to stop’",
+    "url": "https://www.theguardian.com/football/2026/dec/09/christian-eriksen-announces-retirement-from-football",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "5A",
+   "direction": "across",
+   "row": 5,
+   "col": 1,
+   "answer": "CUMMINS",
+   "clue": "Australian captain who walked out amid boos and cheers",
+   "topic": "sports",
+   "source": {
+    "title": "Pat Cummins greeted by mix of jeers and cheers as sandpapergate casts shadow over Perth Test",
+    "url": "https://www.theguardian.com/sport/2026/dec/09/pat-cummins-greeted-mix-jeers-cheers-sandpapergate-perth-test",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 7,
+   "col": 1,
+   "answer": "DUNESDAY",
+   "clue": "The fan‑coined mash‑up day for two blockbuster sequels, suggested by a Marvel star.",
+   "topic": "entertainment",
+   "source": {
+    "title": "Forget Barbenheimer! Brace yourself for Dunesday – and the $1,000 ticket",
+    "url": "https://www.theguardian.com/film/2026/dec/09/barbenheimer-dunesday-dune-part-three-avengers-doomsday-cinemaxxing",
+    "published_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 9,
+   "col": 3,
+   "answer": "CANADA",
+   "clue": "Country unveiling a ‘North Star’ plan to cut dependence on the US",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Canada unveils new ‘North Star’ foreign policy plan to reduce reliance on US",
+    "url": "https://www.theguardian.com/world/2026/dec/09/canada-north-star-foreign-policy-plan-reliance-us",
+    "published_date": "2026-12-09"
+   }
+  }
+ ],
+ "plays": []
+}

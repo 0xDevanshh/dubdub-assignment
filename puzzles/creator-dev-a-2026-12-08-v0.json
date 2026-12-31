@@ -1,0 +1,130 @@
+{
+ "puzzle_id": "creator-dev-a-2026-12-08-v0",
+ "news_date": "2026-12-08",
+ "grid": [
+  "#########",
+  "###F#CARE",
+  "#R#L###O#",
+  "#I#E#MOON",
+  "#C#M#I#K#",
+  "SERIAL#I#",
+  "###N#L#E#",
+  "CONGRESS#",
+  "#####R###"
+ ],
+ "words": [
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 2,
+   "col": 4,
+   "answer": "FLEMING",
+   "clue": "England’s coach who warned the squad might be under‑prepared for South Africa",
+   "topic": "sports",
+   "source": {
+    "title": "England face rookies in Test warm-up as Fleming voices doubts over preparation",
+    "url": "https://www.theguardian.com/sport/2026/dec/08/england-face-rookies-in-test-warm-up-as-fleming-voices-doubts-over-preparation",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "2A",
+   "direction": "across",
+   "row": 2,
+   "col": 6,
+   "answer": "CARE",
+   "clue": "Sector whose overhaul Burnham claims will remain insufficient",
+   "topic": "current_affairs",
+   "source": {
+    "title": "PM’s plan for care overhaul in England will not fix system, official review to say",
+    "url": "https://www.theguardian.com/society/2026/dec/08/pms-plan-for-care-overhaul-in-england-will-not-fix-system-official-review-to-say",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 2,
+   "col": 8,
+   "answer": "ROOKIES",
+   "clue": "Inexperienced players making up most of South Africa’s warm‑up side",
+   "topic": "sports",
+   "source": {
+    "title": "England face rookies in Test warm-up as Fleming voices doubts over preparation",
+    "url": "https://www.theguardian.com/sport/2026/dec/08/england-face-rookies-in-test-warm-up-as-fleming-voices-doubts-over-preparation",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 3,
+   "col": 2,
+   "answer": "RICE",
+   "clue": "Arsenal’s England star who signed a deal keeping him at the club until 2031",
+   "topic": "sports",
+   "source": {
+    "title": "Arteta concedes Declan Rice’s workload needs care as midfielder commits to 2031",
+    "url": "https://www.theguardian.com/football/2026/dec/08/declan-rice-contract-arsenal-champions-league-real-madrid",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "5A",
+   "direction": "across",
+   "row": 4,
+   "col": 6,
+   "answer": "MOON",
+   "clue": "The celestial body in the title of Pink Floyd’s record that just hit a millennium of weeks",
+   "topic": "entertainment",
+   "source": {
+    "title": "Pink Floyd’s The Dark Side of the Moon becomes first album to hit 1,000 weeks on US chart",
+    "url": "https://www.theguardian.com/music/2026/dec/08/pink-floyd-the-dark-side-of-the-moon-first-album-1000-weeks-us-chart",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 4,
+   "col": 6,
+   "answer": "MILLER",
+   "clue": "The surname of the comic book legend who created Batman’s Dark Knight Returns",
+   "topic": "entertainment",
+   "source": {
+    "title": "Frank Miller, comic book legend behind Daredevil, Batman and Sin City, dies aged 69",
+    "url": "https://www.theguardian.com/culture/2026/dec/08/frank-miller-comic-books-daredevil-batman-sin-city-dies",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 6,
+   "col": 1,
+   "answer": "SERIAL",
+   "clue": "The true‑crime podcast that turned listeners into amateur detectives",
+   "topic": "entertainment",
+   "source": {
+    "title": "The unstoppable true crime wave is now permeating culture at large",
+    "url": "https://www.theguardian.com/culture/2026/dec/08/the-closeup-newsletter-true-crime-podcasts-television-culture",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 8,
+   "col": 1,
+   "answer": "CONGRESS",
+   "clue": "Body Americans hope will tackle affordability and corruption",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Americans split on whether their quality of life will improve under new Congress, poll finds",
+    "url": "https://www.theguardian.com/business/2026/dec/08/americans-congress-poll-quality-of-life",
+    "published_date": "2026-12-08"
+   }
+  }
+ ],
+ "plays": []
+}
