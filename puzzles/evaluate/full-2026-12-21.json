@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "full-2026-12-21",
+ "news_date": "2026-12-21",
+ "grid": [
+  "#####S###",
+  "GUARDIAN#",
+  "##L##L###",
+  "R#Y##V##B",
+  "O#SCIENCE",
+  "U#S##S##R",
+  "GROMIT##R",
+  "H#N##R##Y",
+  "###SMITH#"
+ ],
+ "words": [
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 6,
+   "answer": "SILVESTRI",
+   "clue": "Composer whose music transports listeners back to a 90s feel-good film",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘Still transports me back’: why The Parent Trap is my feelgood movie",
+    "url": "https://www.theguardian.com/film/2026/dec/21/the-parent-trap-feelgood-movie",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "2A",
+   "direction": "across",
+   "row": 2,
+   "col": 1,
+   "answer": "GUARDIAN",
+   "clue": "Newspaper that published the leaked correspondence about the peace fund",
+   "topic": "sports",
+   "source": {
+    "title": "Gianni Infantino sidelined Fifa council when pledging to spearhead $75m investment in Trump’s Board of Peace",
+    "url": "https://www.theguardian.com/football/2026/dec/21/gianni-infantino-sidelined-fifa-council-pledging-donald-trump-board-of-peace",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 2,
+   "col": 3,
+   "answer": "ALYSSON",
+   "clue": "Striker whose brace sank Chelsea and sparked Villa’s red-card drama",
+   "topic": "sports",
+   "source": {
+    "title": "Alysson’s double punishes Chelsea before red-card chaos engulfs Aston Villa",
+    "url": "https://www.theguardian.com/football/2026/dec/21/chelsea-aston-villa-premier-league-match-report",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 4,
+   "col": 1,
+   "answer": "ROUGH",
+   "clue": "Descriptor for sleepers the new plan aims to help",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Six in 10 rough sleepers offered route off streets last month under Burnham plan",
+    "url": "https://www.theguardian.com/society/2026/dec/21/rough-sleepers-offered-route-off-streets-burnham-plan",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 4,
+   "col": 9,
+   "answer": "BERRY",
+   "clue": "TV baker whose Countdown is part of the holiday lineup",
+   "topic": "entertainment",
+   "source": {
+    "title": "From Anthony Bourdain to Mary Berry: the seven greatest ever TV chefs",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/the-greatest-ever-tv-chefs",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 5,
+   "col": 3,
+   "answer": "SCIENCE",
+   "clue": "Field researchers say new residency rules jeopardise its future",
+   "topic": "current_affairs",
+   "source": {
+    "title": "‘Disgraceful’: UK researchers condemn new residency rules as threat to science",
+    "url": "https://www.theguardian.com/science/2026/dec/21/uk-researchers-residency-rules-threat-science",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 7,
+   "col": 1,
+   "answer": "GROMIT",
+   "clue": "Clay-mated companion featured in the 50-year Aardman celebration",
+   "topic": "entertainment",
+   "source": {
+    "title": "TV tonight: a lovely time celebrating Aardman’s wonderful characters",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/tv-tonight-a-lovely-time-celebrating-aardmans-wonderful-characters",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 9,
+   "col": 4,
+   "answer": "SMITH",
+   "clue": "Cambridge chancellor urged to withdraw from ceremonial roles",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Cambridge University asks chancellor Chris Smith to ‘step back from all official duties’",
+    "url": "https://www.theguardian.com/politics/2026/dec/21/cambridge-university-chancellor-chris-smith-step-back-official-duties",
+    "published_date": "2026-12-21"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "7A",
+     "guess": "GROMIT"
+    },
+    {
+     "word": "3D",
+     "guess": "ALYSSON"
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "2A",
+     "guess": "THETIMES"
+    },
+    {
+     "word": "4D",
+     "guess": "ROUGH"
+    },
+    {
+     "word": "5D",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": "SCIENCE"
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "5D",
+     "guess": ""
+    },
+    {
+     "word": "7A",
+     "guess": "GROMIT"
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "4D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "ALYSSON"
+    },
+    {
+     "word": "2A",
+     "guess": "GUARDIAN"
+    },
+    {
+     "word": "6A",
+     "guess": "SCIENCE"
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "2A",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "ALYSSON"
+    },
+    {
+     "word": "4D",
+     "guess": ""
+    },
+    {
+     "word": "5D",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": "SCIENCE"
+    },
+    {
+     "word": "7A",
+     "guess": "GROMIT"
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 3
+  }
+ ]
+}

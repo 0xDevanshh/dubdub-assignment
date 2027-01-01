@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "table_only-2026-12-21",
+ "news_date": "2026-12-21",
+ "grid": [
+  "RECORDS##",
+  "##H###O##",
+  "FURIOUS#A",
+  "##I#####N",
+  "##S##W##G",
+  "SUTSKEVER",
+  "##M##I##Y",
+  "#HAVERTZ#",
+  "##S##S###"
+ ],
+ "words": [
+  {
+   "id": "1A",
+   "direction": "across",
+   "row": 1,
+   "col": 1,
+   "answer": "RECORDS",
+   "clue": "What the two films shattered together on their debut weekend",
+   "topic": "entertainment",
+   "source": {
+    "title": "Dunesday has landed: Avengers: Doomsday and Dune: Part Three break records at the box office",
+    "url": "https://www.theguardian.com/film/2026/dec/21/avengers-doomsday-dune-part-three-break-records-dunesday-box-office",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 3,
+   "answer": "CHRISTMAS",
+   "clue": "Holiday on which four bottom-placed clubs earned ten points to survive",
+   "topic": "sports",
+   "source": {
+    "title": "Manchester United, take heart: the teams bottom on Christmas Day who beat the drop",
+    "url": "https://www.theguardian.com/football/2026/dec/21/manchester-united-christmas-day-bottom-relegation-west-brom-sunderland-leicester-wolves-premier-league",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 1,
+   "col": 7,
+   "answer": "SOS",
+   "clue": "Call for help as New Zealand chase a series win down under",
+   "topic": "sports",
+   "source": {
+    "title": "Australia are in disarray with trans-Tasman sibling power inverted. Time to send an SOS",
+    "url": "https://www.theguardian.com/sport/2026/dec/21/australia-must-recall-nathan-lyon-as-injury-decimates-bowling-attack",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 3,
+   "col": 1,
+   "answer": "FURIOUS",
+   "clue": "Title of the Emmy-Rossum thriller praised as “lightning striking”",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘I clearly blacked out – because I threw a grenade!’ Emmy Rossum on rage, refusing to be nice and her smash-hit TV thriller",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/emmy-rossum-furious-smash-hit-tv-thriller",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 3,
+   "col": 9,
+   "answer": "ANGRY",
+   "clue": "Adjective describing the bird-based franchise whose third film reviews its climate-crisis plot",
+   "topic": "entertainment",
+   "source": {
+    "title": "The Angry Birds Movie 3 review – phone game spinoff runs out of gas as it birdsplains climate crisis",
+    "url": "https://www.theguardian.com/film/2026/dec/21/angry-birds-movie-3-review-jason-sudeikis-animation",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "6D",
+   "direction": "down",
+   "row": 5,
+   "col": 6,
+   "answer": "WEIRS",
+   "clue": "Obstructions such as these in rivers hinder salmon migration",
+   "topic": "current_affairs",
+   "source": {
+    "title": "England’s rivers to get 10-year plan to save endangered salmon",
+    "url": "https://www.theguardian.com/environment/2026/dec/21/salmon-england-rivers-rescue-plan-endangered-fish-extinction-risk",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 6,
+   "col": 1,
+   "answer": "SUTSKEVER",
+   "clue": "Surname of the scientist whose early model foreshadowed ChatGPT",
+   "topic": "entertainment",
+   "source": {
+    "title": "Why would I deceive you? How the techlash took over screens in 2026",
+    "url": "https://www.theguardian.com/film/2026/dec/21/how-techlash-took-over-screens-2026",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 8,
+   "col": 2,
+   "answer": "HAVERTZ",
+   "clue": "German forward whose volley sparked Arsenal’s late-stage celebration",
+   "topic": "sports",
+   "source": {
+    "title": "Arsenal’s resolution for 2027: ditch dependency on making things difficult",
+    "url": "https://www.theguardian.com/football/2026/dec/21/arsenal-kai-havertz-manchester-united-premier-league",
+    "published_date": "2026-12-21"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "8A",
+     "guess": "HAVERTZ"
+    },
+    {
+     "word": "4A",
+     "guess": ""
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": "CHRISTMAS"
+    },
+    {
+     "word": "6D",
+     "guess": ""
+    },
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "SOS"
+    },
+    {
+     "word": "5D",
+     "guess": "ANGRY"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "4A",
+     "guess": "FURIOUS"
+    },
+    {
+     "word": "1A",
+     "guess": ""
+    },
+    {
+     "word": "5D",
+     "guess": "ANGRY"
+    },
+    {
+     "word": "2D",
+     "guess": "CHRISTMAS"
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": ""
+    },
+    {
+     "word": "6D",
+     "guess": ""
+    }
+   ],
+   "gave_up": true,
+   "words_solved": 3
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "1A",
+     "guess": "RECORDS"
+    },
+    {
+     "word": "2D",
+     "guess": "CHRISTMAS"
+    },
+    {
+     "word": "3D",
+     "guess": "SOS"
+    },
+    {
+     "word": "6D",
+     "guess": "WEIRS"
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    },
+    {
+     "word": "5D",
+     "guess": "ANGRY"
+    },
+    {
+     "word": "4A",
+     "guess": ""
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 5
+  }
+ ]
+}

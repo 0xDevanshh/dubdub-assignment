@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "full-2026-12-23",
+ "news_date": "2026-12-23",
+ "grid": [
+  "#T#SMITH#",
+  "#H##I####",
+  "#E#USL###",
+  "VAR#T####",
+  "#T##LUPE#",
+  "#R##E####",
+  "#EASTWOOD",
+  "####O####",
+  "##QUENTIN"
+ ],
+ "words": [
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 2,
+   "answer": "THEATRE",
+   "clue": "Art form highlighted alongside comedy and dance in the year-end roundup",
+   "topic": "entertainment",
+   "source": {
+    "title": "The best theatre, comedy and dance of 2026",
+    "url": "https://www.theguardian.com/stage/2026/dec/23/the-best-theatre-comedy-and-dance-of-2026",
+    "published_date": "2026-12-23"
+   }
+  },
+  {
+   "id": "2A",
+   "direction": "across",
+   "row": 1,
+   "col": 4,
+   "answer": "SMITH",
+   "clue": "Chancellor whose name appears in the call to step back",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Cambridge University chancellor and vice-chancellor face calls to resign",
+    "url": "https://www.theguardian.com/education/2026/dec/23/cambridge-university-chancellor-vice-calls-to-resign",
+    "published_date": "2026-12-23"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 1,
+   "col": 5,
+   "answer": "MISTLETOE",
+   "clue": "Parasitic shrub that set a new genome-size record",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Mistletoe claims world record for largest genome ever assembled",
+    "url": "https://www.theguardian.com/science/2026/dec/23/mistletoe-claims-the-world-record-for-largest-genome-ever-assembled",
+    "published_date": "2026-12-23"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 3,
+   "col": 4,
+   "answer": "USL",
+   "clue": "League seeing multiple clubs drop senior sides for 2027",
+   "topic": "sports",
+   "source": {
+    "title": "New York Cosmos to cease operations amid unpaid wages and ownership breakdown",
+    "url": "https://www.theguardian.com/football/2026/dec/23/new-york-cosmos-usl-cease-operations",
+    "published_date": "2026-12-23"
+   }
+  },
+  {
+   "id": "5A",
+   "direction": "across",
+   "row": 4,
+   "col": 1,
+   "answer": "VAR",
+   "clue": "Technology that changed match-changing decisions a decade ago",
+   "topic": "sports",
+   "source": {
+    "title": "After review: a clear and obvious history of football’s first decade with VAR",
+    "url": "https://www.theguardian.com/football/2026/dec/23/after-review-a-clear-and-obvious-history-of-footballs-first-decade-with-var",
+    "published_date": "2026-12-23"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 5,
+   "col": 5,
+   "answer": "LUPE",
+   "clue": "Actress who discussed her on-screen kiss and personal life in the feature",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘I was proud of growing bigger on camera’: Justine Lupe on pregnancy, sex anthems and TV’s kiss of the year",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/23/justine-lupe-pregnancy-sex-anthems-nobody-wants-this",
+    "published_date": "2026-12-23"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 7,
+   "col": 2,
+   "answer": "EASTWOOD",
+   "clue": "Legendary director and actor recalled by fans in a nostalgia piece",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘A piece of my childhood has gone’: readers remember Clint Eastwood",
+    "url": "https://www.theguardian.com/film/2026/dec/23/readers-remember-clint-eastwood",
+    "published_date": "2026-12-23"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 9,
+   "col": 3,
+   "answer": "QUENTIN",
+   "clue": "Actress who introduced a holiday reading of Oliver Twist on BBC Four",
+   "topic": "entertainment",
+   "source": {
+    "title": "TV tonight: Caroline Quentin kicks off a Dickensian Christmas",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/23/tv-tonight-caroline-quentin-kicks-off-a-dickensian-christmas",
+    "published_date": "2026-12-23"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "6A",
+     "guess": "LUPE"
+    },
+    {
+     "word": "1D",
+     "guess": "THEATRE"
+    },
+    {
+     "word": "5A",
+     "guess": "VAR"
+    },
+    {
+     "word": "4A",
+     "guess": "USL"
+    },
+    {
+     "word": "7A",
+     "guess": "EASTWOOD"
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "MISTLETOE"
+    },
+    {
+     "word": "2A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 6
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "8A",
+     "guess": "QUENTIN"
+    },
+    {
+     "word": "1D",
+     "guess": "THEATRE"
+    },
+    {
+     "word": "5A",
+     "guess": "VAR"
+    },
+    {
+     "word": "2A",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": "MISTLETOE"
+    },
+    {
+     "word": "6A",
+     "guess": "LUPE"
+    },
+    {
+     "word": "7A",
+     "guess": "EASTWOOD"
+    },
+    {
+     "word": "4A",
+     "guess": "USL"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 7
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "6A",
+     "guess": "LUPE"
+    },
+    {
+     "word": "1D",
+     "guess": "THEATRE"
+    },
+    {
+     "word": "7A",
+     "guess": "EASTWOOD"
+    },
+    {
+     "word": "3D",
+     "guess": "MISTLETOE"
+    },
+    {
+     "word": "5A",
+     "guess": "VAR"
+    },
+    {
+     "word": "4A",
+     "guess": "PSL"
+    },
+    {
+     "word": "2A",
+     "guess": "SMITH"
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 6
+  }
+ ]
+}

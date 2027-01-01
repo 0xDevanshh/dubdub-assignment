@@ -1,0 +1,5376 @@
+{
+ "kind": "evaluate",
+ "run": "20270101T110952",
+ "days": [
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23"
+ ],
+ "commit": "ea2c7c349c402c21f032c21c88af51be364560a4",
+ "code": "9d1b000d79a2f50b3b0b2516e1d6b9ca34e277c8447d4aae0faa0a4702913ccf",
+ "player_hash": "b884149c2239433c816af70b94a940902b6c2b0d201a2993db5c32d95f04de2e",
+ "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+ "finished": "2027-01-01T14:04:55Z",
+ "sessions": [
+  {
+   "started": "2027-01-01T11:09:52Z",
+   "ended": "2027-01-01T14:04:55Z",
+   "how": "finished"
+  }
+ ],
+ "items": {
+  "v0-2026-12-21": {
+   "news_date": "2026-12-21",
+   "creator": "v0",
+   "failed_tries": [],
+   "puzzle": "v0-2026-12-21.json",
+   "words": {
+    "1D": {
+     "answer": "JACKSON",
+     "clue": "Striker whose hat-trick put him second only to Haaland in the scoring chart",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "2D": {
+     "answer": "WEIRS",
+     "clue": "Obstructions such as these in rivers hinder salmon migration",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "3D": {
+     "answer": "THAMES",
+     "clue": "Water firm’s creditors bought ads to convince the public they’ll manage the capital’s river",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "4A": {
+     "answer": "CHRISTMAS",
+     "clue": "Holiday on which four bottom-placed clubs earned ten points to survive",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "5A": {
+     "answer": "SUTSKEVER",
+     "clue": "Surname of the scientist whose early model foreshadowed ChatGPT",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "6A": {
+     "answer": "NUMBERS",
+     "clue": "Site that supplied the $365 million estimate for the opening weekend",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "medium"
+    },
+    "7D": {
+     "answer": "SOS",
+     "clue": "Call for help as New Zealand chase a series win down under",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "8A": {
+     "answer": "FURIOUS",
+     "clue": "Title of the Emmy-Rossum thriller praised as “lightning striking”",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:13:19Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     },
+     "entertainment_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     },
+     "current_affairs_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T11:38:53Z",
+     "persona": "sports_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "JACKSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "GLOWUP"
+      },
+      {
+       "word": "7D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THAMESWATER"
+      },
+      {
+       "word": "4A",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHANNON"
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T11:40:19Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "FURIOUS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "DUNESDAY"
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "RAHEM"
+      },
+      {
+       "word": "7D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "SUTSKEVER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "TAMADES"
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T11:41:52Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 2,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3D",
+       "guess": "THAMES",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "RAHEEM"
+      },
+      {
+       "word": "2D",
+       "guess": "WEIRS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "BOXINGDAY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TURING"
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "7D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HELP"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BLACKOUT"
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T12:28:49Z",
+     "persona": "sports_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "JACKSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "GLOWUP"
+      },
+      {
+       "word": "7D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THAMESWATER"
+      },
+      {
+       "word": "4A",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHANNON"
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T12:30:42Z",
+     "persona": "entertainment_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "FURIOUS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "RAHEM"
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "7D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "CREDITORS"
+      },
+      {
+       "word": "4A",
+       "guess": "BOXINGDAY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "SUTSKEVER",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T12:32:38Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3D",
+       "guess": "THAMES",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HALETS"
+      },
+      {
+       "word": "2D",
+       "guess": "WEIRS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "BOXINGDAY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TURING"
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "7D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BLACKOUTS"
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T13:19:50Z",
+     "persona": "sports_fan",
+     "words_solved": 3,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BLACKOUT"
+      },
+      {
+       "word": "7D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "JACKSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      },
+      {
+       "word": "4A",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THAMESWATER"
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHANNON"
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T13:21:17Z",
+     "persona": "entertainment_fan",
+     "words_solved": 1,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "FURIOUS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "RAHEMST",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "7D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HELP"
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THAMESWATER"
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T13:23:13Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3D",
+       "guess": "THAMES",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "WEIRS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HALE"
+      },
+      {
+       "word": "4A",
+       "guess": "BOXINGDAY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TURING"
+      },
+      {
+       "word": "6A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "7D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BLACKOUTS"
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 207.3,
+    "play": 906.4
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 19106,
+    "qwen/qwen3.8-27b": 7357
+   },
+   "creation": {
+    "run_id": "evaluate-20270101T110952-v0-2026-12-21-try1",
+    "state_version": 0,
+    "crossings": 9,
+    "layouts_scored": 2469,
+    "made": 58,
+    "left": 26,
+    "drops": {
+     "clue contains the answer": 19,
+     "answer is not a word in the article": 3,
+     "quality check": 7,
+     "supporting sentence is not in the article": 1,
+     "clue says former, the article does not": 1,
+     "duplicate answer": 1
+    }
+   },
+   "state_version": 0,
+   "checker": "PASS"
+  },
+  "v0-2026-12-22": {
+   "news_date": "2026-12-22",
+   "creator": "v0",
+   "failed_tries": [],
+   "puzzle": "v0-2026-12-22.json",
+   "words": {
+    "1D": {
+     "answer": "CHELSEA",
+     "clue": "London club that secured the Australian striker’s return",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "2A": {
+     "answer": "AHMED",
+     "clue": "Actor who stars as Shah Latif in the Bond-spoof drama",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "3D": {
+     "answer": "DRONE",
+     "clue": "Technology whose factory plans split opinions in an English countryside community",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "4A": {
+     "answer": "PBS",
+     "clue": "Australian scheme that may soon subsidise a miscarriage medication",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "5D": {
+     "answer": "SPURS",
+     "clue": "Tottenham side De Zerbi says he would rather lose than stage a penalty drama",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "6D": {
+     "answer": "MARKS",
+     "clue": "What the author claims to have given themselves for the year’s best viewing",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "7A": {
+     "answer": "ALBUMS",
+     "clue": "What the list ranks, spanning three-disc sets and sextet sessions",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "8A": {
+     "answer": "KONSTAS",
+     "clue": "Bolter opener added to the Test squad after Adelaide’s second-Test disaster",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:17:31Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     },
+     "entertainment_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     },
+     "current_affairs_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T11:53:23Z",
+     "persona": "sports_fan",
+     "words_solved": 3,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "EVERTON",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "KONSTAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "MIFEP"
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "AFLUX"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SUSIE"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHAHLATIF"
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T11:54:39Z",
+     "persona": "entertainment_fan",
+     "words_solved": 0,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "RIZAHMED"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DRONES"
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "MIFEG"
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T11:56:27Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 2,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "EVERTON",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "LATIF",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DRONES"
+      },
+      {
+       "word": "5D",
+       "guess": "SUCCESS",
+       "correct": false,
+       "rejected": "SUCCEES"
+      },
+      {
+       "word": "6D",
+       "guess": "VIEWS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "RANKING",
+       "correct": false,
+       "rejected": "RANKINGS"
+      },
+      {
+       "word": "8A",
+       "guess": "KONSTAS",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T12:45:47Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "EVERTON",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "MIFEPYR"
+      },
+      {
+       "word": "8A",
+       "guess": "KONSTAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "AFLUX"
+      },
+      {
+       "word": "5D",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": "SUSIES"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHAHLATIF"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DRONES"
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T12:47:12Z",
+     "persona": "entertainment_fan",
+     "words_solved": 0,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "EVERTON",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "RIZAHMED"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DRONES"
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "MIFEG"
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T12:49:04Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 2,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "EVERTON",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DRONES"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHAHATIF"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SUCCESSION"
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SIGHTING"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "RANKINGS"
+      },
+      {
+       "word": "8A",
+       "guess": "KONSTAS",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T13:36:44Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "EVERTON",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "KONSTAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "MIFEG"
+      },
+      {
+       "word": "2A",
+       "guess": "LATIF",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SEASONS"
+      },
+      {
+       "word": "5D",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DRONES"
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T13:38:04Z",
+     "persona": "entertainment_fan",
+     "words_solved": 0,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "EVERTON",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "RIZAHMED"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DRONES"
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "MIFEG"
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T13:39:53Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 1,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "EVERTON",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "LATIF",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DRONES"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SUCCEE"
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "PROMISE"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "RANKINGS"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOLTEROPENER"
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 251.4,
+    "play": 920.8
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 13703,
+    "qwen/qwen3.8-27b": 7908
+   },
+   "creation": {
+    "run_id": "evaluate-20270101T110952-v0-2026-12-22-try1",
+    "state_version": 0,
+    "crossings": 9,
+    "layouts_scored": 7950,
+    "made": 45,
+    "left": 31,
+    "drops": {
+     "quality check": 6,
+     "supporting sentence is not in the article": 2,
+     "answer is not one word of 3-9 letters": 6
+    }
+   },
+   "state_version": 0,
+   "checker": "PASS"
+  },
+  "v0-2026-12-23": {
+   "news_date": "2026-12-23",
+   "creator": "v0",
+   "failed_tries": [],
+   "puzzle": "v0-2026-12-23.json",
+   "words": {
+    "1A": {
+     "answer": "STORMS",
+     "clue": "Severe weather that followed the heatwave, battering Sydney with damaging winds",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "1D": {
+     "answer": "SONGS",
+     "clue": "What the Guardian writers compiled for listeners seeking fresh festive tunes",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "2D": {
+     "answer": "ORREGO",
+     "clue": "Governor demanding licence loss for Anglo American after river spills",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "3D": {
+     "answer": "MAGNUM",
+     "clue": "Revolver brand whose six cartridges match Eastwood’s iconic gun-moments",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "4D": {
+     "answer": "BARRY",
+     "clue": "Irish youngster who pushed the three-time champion to a deciding leg",
+     "topic": "sports",
+     "tag": "body",
+     "style": "medium"
+    },
+    "5A": {
+     "answer": "GREEN",
+     "clue": "Colour of the baggy cap Murphy has yet to wear on Australian soil",
+     "topic": "sports",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "6A": {
+     "answer": "MPS",
+     "clue": "Parliamentarians whose side-jobs generated eight million pounds",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "7A": {
+     "answer": "DONMAR",
+     "clue": "London venue where the praised procedural played to a packed house",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "medium"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:20:55Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     },
+     "entertainment_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     },
+     "current_affairs_fan": {
+      "expected_solved": 4.0,
+      "chance_of_5_or_6": 0.328
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T12:09:16Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "5A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "MAGNUM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SPIN"
+      },
+      {
+       "word": "6A",
+       "guess": "MPS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "OFFICE"
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "KEANEBARRY"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "ALHAMBRA"
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T12:11:48Z",
+     "persona": "entertainment_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3D",
+       "guess": "MAGNUM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "SONGS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "OCCAS"
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MURPHY"
+      },
+      {
+       "word": "5A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "MPS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "ALHAMBRA"
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T12:14:13Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "SINGS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "ORDER",
+       "correct": false,
+       "rejected": "OCCAS"
+      },
+      {
+       "word": "3D",
+       "guess": "MAGNUM",
+       "correct": true,
+       "rejected": "SNAKE"
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHEEHAN"
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "YELLOW"
+      },
+      {
+       "word": "6A",
+       "guess": "MPS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "WESTEND"
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T13:01:44Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "5A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "SINGE",
+       "correct": false,
+       "rejected": "SPINNY"
+      },
+      {
+       "word": "2D",
+       "guess": "OILERS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "MAGNUM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "KEANEBARRY"
+      },
+      {
+       "word": "6A",
+       "guess": "MPS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "ALHAMBRA"
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T13:03:38Z",
+     "persona": "entertainment_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3D",
+       "guess": "MAGNUM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "SONGS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "OILERS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MURPHY"
+      },
+      {
+       "word": "5A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "MPS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "ALHAMBRA"
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T13:05:55Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 2,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SPEERS"
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "OCCAM"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMPSON"
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MURPHY"
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "YELLOW"
+      },
+      {
+       "word": "6A",
+       "guess": "MPS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T13:51:43Z",
+     "persona": "sports_fan",
+     "words_solved": 3,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "5A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "SINGAL",
+       "correct": false,
+       "rejected": "SPINOFF"
+      },
+      {
+       "word": "6A",
+       "guess": "MPS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "OILERS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SHERID"
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "KEANEBARRY"
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T13:53:33Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "3D",
+       "guess": "MAGNUM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "SONGS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "MPSS",
+       "correct": false,
+       "rejected": "MPSSS"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "ALHAMBRA"
+      },
+      {
+       "word": "2D",
+       "guess": "OILERS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MURPHY"
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T13:55:20Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "SINGS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "ORDER",
+       "correct": false,
+       "rejected": "OCCAS"
+      },
+      {
+       "word": "3D",
+       "guess": "MAGNUM",
+       "correct": true,
+       "rejected": "SNAKE"
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MURPHY"
+      },
+      {
+       "word": "5A",
+       "guess": "",
+       "correct": false,
+       "rejected": "YELLOW"
+      },
+      {
+       "word": "6A",
+       "guess": "MPS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 204.8,
+    "play": 1122.2
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 13869,
+    "qwen/qwen3.8-27b": 8656
+   },
+   "creation": {
+    "run_id": "evaluate-20270101T110952-v0-2026-12-23-try1",
+    "state_version": 0,
+    "crossings": 10,
+    "layouts_scored": 6640,
+    "made": 47,
+    "left": 34,
+    "drops": {
+     "quality check": 7,
+     "answer is not one word of 3-9 letters": 1,
+     "answer is not a word in the article": 1,
+     "clue says former, the article does not": 1,
+     "clue contains the answer": 1,
+     "supporting sentence is not in the article": 1,
+     "duplicate answer": 1
+    }
+   },
+   "state_version": 0,
+   "checker": "PASS"
+  },
+  "table_only-2026-12-21": {
+   "news_date": "2026-12-21",
+   "creator": "table_only",
+   "failed_tries": [],
+   "puzzle": "table_only-2026-12-21.json",
+   "words": {
+    "1A": {
+     "answer": "RECORDS",
+     "clue": "What the two films shattered together on their debut weekend",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "2D": {
+     "answer": "CHRISTMAS",
+     "clue": "Holiday on which four bottom-placed clubs earned ten points to survive",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "3D": {
+     "answer": "SOS",
+     "clue": "Call for help as New Zealand chase a series win down under",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4A": {
+     "answer": "FURIOUS",
+     "clue": "Title of the Emmy-Rossum thriller praised as “lightning striking”",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "5D": {
+     "answer": "ANGRY",
+     "clue": "Adjective describing the bird-based franchise whose third film reviews its climate-crisis plot",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "6D": {
+     "answer": "WEIRS",
+     "clue": "Obstructions such as these in rivers hinder salmon migration",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "7A": {
+     "answer": "SUTSKEVER",
+     "clue": "Surname of the scientist whose early model foreshadowed ChatGPT",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "8A": {
+     "answer": "HAVERTZ",
+     "clue": "German forward whose volley sparked Arsenal’s late-stage celebration",
+     "topic": "sports",
+     "tag": "body",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:21:01Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.18,
+      "chance_of_5_or_6": 0.619
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.23,
+      "chance_of_5_or_6": 0.603
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.03,
+      "chance_of_5_or_6": 0.566
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T11:43:15Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "HAVERTZ",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BLACKOUTS"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TURING"
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": "XMASDAY"
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DAMS"
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "3D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T11:44:54Z",
+     "persona": "entertainment_fan",
+     "words_solved": 3,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "4A",
+       "guess": "FURIOUS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": "XMASDAY"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HESSE"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SUTSK"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BATS"
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T11:46:27Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "RECORDS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "WEIRS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TURING"
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": "ANGRIER"
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "EMMYROSUM"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T12:34:23Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "HAVERTZ",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BLACKOUT"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TURING"
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": "XMASDAY"
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DAMS"
+      },
+      {
+       "word": "3D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T12:36:07Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "4A",
+       "guess": "FURIOUS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "7A",
+       "guess": "SUTSKEVER",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "KASCHKA",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      },
+      {
+       "word": "3D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXINGDAY"
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T12:37:39Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "RECORDS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "WEIRS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TURING"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HUMMELS"
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "EMMYROSUM"
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T13:24:59Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "HAVERTZ",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BLACKOUT"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HUGHEYS"
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": "XMAS"
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "DAMS"
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "3D",
+       "guess": "SOS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T13:26:56Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BOXOFFICE"
+      },
+      {
+       "word": "4A",
+       "guess": "FURIOUS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": "XMASDAY"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "WOMEN"
+      },
+      {
+       "word": "8A",
+       "guess": "WANDERS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRIERS"
+      },
+      {
+       "word": "7A",
+       "guess": "SUTSKEVER",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T13:28:38Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "TRUSTED",
+       "correct": false,
+       "rejected": "IDENTITY"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HELP"
+      },
+      {
+       "word": "6D",
+       "guess": "WEIRS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TURING"
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BLACKOUT"
+      },
+      {
+       "word": "5D",
+       "guess": "ANGRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "KASPRZAK"
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "play": 901.1
+   },
+   "tokens": {},
+   "creation": {
+    "candidates_from": "evaluate-20270101T110952-v0-2026-12-21-try1",
+    "crossings": 9
+   },
+   "state_version": 5,
+   "checker": "PASS"
+  },
+  "full-2026-12-21": {
+   "news_date": "2026-12-21",
+   "creator": "full",
+   "failed_tries": [],
+   "puzzle": "full-2026-12-21.json",
+   "words": {
+    "1D": {
+     "answer": "SILVESTRI",
+     "clue": "Composer whose music transports listeners back to a 90s feel-good film",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "2A": {
+     "answer": "GUARDIAN",
+     "clue": "Newspaper that published the leaked correspondence about the peace fund",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "medium"
+    },
+    "3D": {
+     "answer": "ALYSSON",
+     "clue": "Striker whose brace sank Chelsea and sparked Villa’s red-card drama",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "4D": {
+     "answer": "ROUGH",
+     "clue": "Descriptor for sleepers the new plan aims to help",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "5D": {
+     "answer": "BERRY",
+     "clue": "TV baker whose Countdown is part of the holiday lineup",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "6A": {
+     "answer": "SCIENCE",
+     "clue": "Field researchers say new residency rules jeopardise its future",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "7A": {
+     "answer": "GROMIT",
+     "clue": "Clay-mated companion featured in the 50-year Aardman celebration",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "8A": {
+     "answer": "SMITH",
+     "clue": "Cambridge chancellor urged to withdraw from ceremonial roles",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:24:25Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.26,
+      "chance_of_5_or_6": 0.584
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.66,
+      "chance_of_5_or_6": 0.568
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.48,
+      "chance_of_5_or_6": 0.625
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T11:48:11Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "STEVIE"
+      },
+      {
+       "word": "2A",
+       "guess": "THETIMES",
+       "correct": false,
+       "rejected": "THEGUARDIAN"
+      },
+      {
+       "word": "4D",
+       "guess": "ROUGH",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MAGGIE"
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T11:50:01Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MARY"
+      },
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "JENNIFER"
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HOMELESS"
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "GUARDIAN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T11:51:42Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "FILATOV"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEGUARDIAN"
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SLEEPERS"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MAGGIE"
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T12:39:37Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "STARR"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEGUARDIAN"
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ROUGH",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MAGGIE"
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T12:41:40Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HALLIE"
+      },
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "MERRY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "GUARDIAN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HOMELESS"
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T12:43:38Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "FILATOV"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEGUARDIAN"
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SLEEPERS"
+      },
+      {
+       "word": "5D",
+       "guess": "MOLLY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T13:30:36Z",
+     "persona": "sports_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HAYNES"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEGUARDIAN"
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ROUGH",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MAGGIE"
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T13:32:50Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "JENNIFER"
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HOMELESS"
+      },
+      {
+       "word": "5D",
+       "guess": "MERRY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "GUARDIAN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T13:34:43Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "FILATOV"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEGUARDIAN"
+      },
+      {
+       "word": "3D",
+       "guess": "ALYSSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "SLEEP",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "MOLLY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "SCIENCE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "GROMIT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 204.1,
+    "play": 1039.3
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 16548,
+    "qwen/qwen3.8-27b": 9718
+   },
+   "creation": {
+    "run_id": "evaluate-20270101T110952-full-2026-12-21-try1",
+    "state_version": 5,
+    "crossings": 9,
+    "layouts_scored": 1594,
+    "made": 55,
+    "left": 36,
+    "drops": {
+     "clue says former, the article does not": 1,
+     "answer is not one word of 3-9 letters": 4,
+     "clue contains another form of the answer": 3,
+     "quality check": 7,
+     "clue contains the answer": 1,
+     "clue refers to its source": 2,
+     "clue gives an office the article does not": 1
+    }
+   },
+   "state_version": 5,
+   "checker": "PASS"
+  },
+  "table_only-2026-12-22": {
+   "news_date": "2026-12-22",
+   "creator": "table_only",
+   "failed_tries": [],
+   "puzzle": "table_only-2026-12-22.json",
+   "words": {
+    "1D": {
+     "answer": "MAPLE",
+     "clue": "Platform name hit by unauthorised access in the Queensland Health hack",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "2D": {
+     "answer": "BARRY",
+     "clue": "Tuchel’s England aide linked with the Suffolk club’s job",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "3A": {
+     "answer": "BALLARAT",
+     "clue": "City where emergency bushfire warning was issued near a national park",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4D": {
+     "answer": "ALBUMS",
+     "clue": "What the list ranks, spanning three-disc sets and sextet sessions",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "5D": {
+     "answer": "FLYNN",
+     "clue": "Surname of the actor whose new character brightened the series",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "6D": {
+     "answer": "MOLE",
+     "clue": "Surname of the beleaguered adolescent whose diary returns to screens",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "7A": {
+     "answer": "JOHNSON",
+     "clue": "Ex-FIFA chief who now steers Canadian soccer after guiding the 2023 women’s tournament",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "8A": {
+     "answer": "CHELSEA",
+     "clue": "London club that secured the Australian striker’s return",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:24:32Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.19,
+      "chance_of_5_or_6": 0.622
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.51,
+      "chance_of_5_or_6": 0.597
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.5,
+      "chance_of_5_or_6": 0.596
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T11:58:15Z",
+     "persona": "sports_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "CHELSEA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "JOHNSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MYSPACE"
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BURNS"
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T12:00:04Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MYSPACE"
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "LOWDEN"
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "JIMMYFIO"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T12:01:52Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "MAPLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "CHELSEA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "RANKS"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "HOPKIN"
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "JIMMYJOHNSON"
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T12:50:46Z",
+     "persona": "sports_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "CHELSEA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "JOHNSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MYSPACE"
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BURNS"
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T12:52:46Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MYSPACE"
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": "RANKS"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "LOWDEN"
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "JAMESJOHNSON"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T12:54:37Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "MAPLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "CHELSEA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "RANKS"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "ROWLING"
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "JIMMYSEAR"
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T13:41:45Z",
+     "persona": "sports_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "CHELSEA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "JOHNSON",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MYSPACE"
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "BURNS"
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T13:43:37Z",
+     "persona": "entertainment_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "MYSPACE"
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": "RANKS"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "LOWDEN"
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "JIMMYJOHNSON"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T13:45:16Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 7,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3A",
+       "guess": "BALLARAT",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "MAPLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "CHELSEA",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "BARRY",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "ALBUMS",
+       "correct": true,
+       "rejected": "RANKS"
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "ROWLING"
+      },
+      {
+       "word": "6D",
+       "guess": "MOLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "JOHNSON",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "play": 980.7
+   },
+   "tokens": {},
+   "creation": {
+    "candidates_from": "evaluate-20270101T110952-v0-2026-12-22-try1",
+    "crossings": 7
+   },
+   "state_version": 5,
+   "checker": "PASS"
+  },
+  "full-2026-12-22": {
+   "news_date": "2026-12-22",
+   "creator": "full",
+   "failed_tries": [],
+   "puzzle": "full-2026-12-22.json",
+   "words": {
+    "1D": {
+     "answer": "PBS",
+     "clue": "Australian scheme that may now cover the miscarriage medication",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "2A": {
+     "answer": "CHART",
+     "clue": "List where the seasonal number-one song competes",
+     "topic": "entertainment",
+     "tag": "body",
+     "style": "direct"
+    },
+    "2D": {
+     "answer": "CHRISTMAS",
+     "clue": "The festive season that frames the film’s yearly broadcast",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "3A": {
+     "answer": "SPURS",
+     "clue": "North London club whose coach warned against feigning penalties",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4D": {
+     "answer": "CAFE",
+     "clue": "Small venue run by young people with special needs that faced shutdown",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "direct"
+    },
+    "5D": {
+     "answer": "GOTHAM",
+     "clue": "American club that Kerr left before re-joining Chelsea",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "6A": {
+     "answer": "TURTLE",
+     "clue": "Reptile whose eggs were found littered with plastic fragments",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "7A": {
+     "answer": "PAGE",
+     "clue": "MCG curator who described his shock at England’s rapid victory",
+     "topic": "sports",
+     "tag": "body",
+     "style": "medium"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:27:50Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.43,
+      "chance_of_5_or_6": 0.606
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.35,
+      "chance_of_5_or_6": 0.587
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.37,
+      "chance_of_5_or_6": 0.589
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T12:03:27Z",
+     "persona": "sports_fan",
+     "words_solved": 7,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "PAGE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "GOTHAM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEME"
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "CHART",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T12:04:57Z",
+     "persona": "entertainment_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "ABORT"
+      },
+      {
+       "word": "2A",
+       "guess": "CHART",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "GRIFF"
+      },
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "GOTHAM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEATRE"
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T12:06:56Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "MIFARE"
+      },
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BROWN"
+      },
+      {
+       "word": "2A",
+       "guess": "CHARTS",
+       "correct": false,
+       "rejected": "BILLBOARD"
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAST",
+       "correct": false,
+       "rejected": "XMAS"
+      },
+      {
+       "word": "5D",
+       "guess": "NORTH",
+       "correct": false,
+       "rejected": "NYGOTH"
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "CAFE",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T12:56:30Z",
+     "persona": "sports_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "PAGE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "ABORT"
+      },
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "CHARTS",
+       "correct": false,
+       "rejected": "BILLBOARD"
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": "HOLIDAY"
+      },
+      {
+       "word": "5D",
+       "guess": "GOTHAM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEME"
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T12:58:09Z",
+     "persona": "entertainment_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "ABORT"
+      },
+      {
+       "word": "2A",
+       "guess": "CHART",
+       "correct": true,
+       "rejected": "CHARTS"
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "YOUTHS"
+      },
+      {
+       "word": "5D",
+       "guess": "NETANY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "TUGGLE"
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T12:59:48Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 4,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "MISCAR"
+      },
+      {
+       "word": "7A",
+       "guess": "WILK",
+       "correct": false,
+       "rejected": "WILKS"
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BILLBOARD"
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAST",
+       "correct": false,
+       "rejected": "XMAS"
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "CAFE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "NETHERS"
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T13:47:00Z",
+     "persona": "sports_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "7A",
+       "guess": "PAGE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "MISCARRIAGE"
+      },
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "CHARTS",
+       "correct": false,
+       "rejected": "BILLBOARD"
+      },
+      {
+       "word": "5D",
+       "guess": "GOTHAM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEME"
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T13:48:32Z",
+     "persona": "entertainment_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "",
+       "correct": false,
+       "rejected": "ABORT"
+      },
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BARRY"
+      },
+      {
+       "word": "2A",
+       "guess": "CHART",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "GOTHAM",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "",
+       "correct": false,
+       "rejected": "THEME"
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T13:50:01Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "TURTLE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "PBS",
+       "correct": true,
+       "rejected": "MISCAR"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "BROWN"
+      },
+      {
+       "word": "2A",
+       "guess": "CHART",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "CHRISTMAS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5D",
+       "guess": "",
+       "correct": false,
+       "rejected": "NEWMARK"
+      },
+      {
+       "word": "3A",
+       "guess": "SPURS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4D",
+       "guess": "CAFE",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 198.6,
+    "play": 899.6
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 14568,
+    "qwen/qwen3.8-27b": 7102
+   },
+   "creation": {
+    "run_id": "evaluate-20270101T110952-full-2026-12-22-try1",
+    "state_version": 5,
+    "crossings": 7,
+    "layouts_scored": 7031,
+    "made": 47,
+    "left": 29,
+    "drops": {
+     "answer is not one word of 3-9 letters": 3,
+     "quality check": 6,
+     "clue contains the answer": 1,
+     "supporting sentence is not in the article": 6,
+     "clue says former, the article does not": 1,
+     "clue refers to its source": 1
+    }
+   },
+   "state_version": 5,
+   "checker": "PASS"
+  },
+  "table_only-2026-12-23": {
+   "news_date": "2026-12-23",
+   "creator": "table_only",
+   "failed_tries": [],
+   "puzzle": "table_only-2026-12-23.json",
+   "words": {
+    "1A": {
+     "answer": "VAR",
+     "clue": "Technology whose trials began in 2016 with a friendly between PSV and Eindhoven",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "2D": {
+     "answer": "ALTMAN",
+     "clue": "The OpenAI chief whose name appears on the company's charter",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "3A": {
+     "answer": "GREEN",
+     "clue": "Colour of the baggy cap Murphy has yet to wear on Australian soil",
+     "topic": "sports",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "3D": {
+     "answer": "GERWEN",
+     "clue": "Three-time champion who fought past Keane Barry despite an eye infection",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4D": {
+     "answer": "EASTWOOD",
+     "clue": "Legendary director whose cigar-smoke silhouette fans still idolise",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "5A": {
+     "answer": "STORMS",
+     "clue": "Severe weather that followed the heatwave, battering Sydney with damaging winds",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "6D": {
+     "answer": "ORREGO",
+     "clue": "Governor demanding licence loss for Anglo American after river spills",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "7A": {
+     "answer": "SONGS",
+     "clue": "What the Guardian writers compiled for listeners seeking fresh festive tunes",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:27:57Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.55,
+      "chance_of_5_or_6": 0.601
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.22,
+      "chance_of_5_or_6": 0.631
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.38,
+      "chance_of_5_or_6": 0.589
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T12:16:45Z",
+     "persona": "sports_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMUEL"
+      },
+      {
+       "word": "3D",
+       "guess": "GERWEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "OILERS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HOLIDAY"
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T12:19:14Z",
+     "persona": "entertainment_fan",
+     "words_solved": 3,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": "CLINT"
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "VR"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SUTSKEVER"
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMALT"
+      },
+      {
+       "word": "3A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "OILERS",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HITS"
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T12:21:23Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 2,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "OVALLE",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "AI"
+      },
+      {
+       "word": "3A",
+       "guess": "",
+       "correct": false,
+       "rejected": "GOLDEN"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "OCTAVS"
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMUEL"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T13:08:01Z",
+     "persona": "sports_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMUEL"
+      },
+      {
+       "word": "3D",
+       "guess": "GERWEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "OFFICE",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T13:10:08Z",
+     "persona": "entertainment_fan",
+     "words_solved": 3,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "VR"
+      },
+      {
+       "word": "3A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMALT"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "LISTEN"
+      },
+      {
+       "word": "3D",
+       "guess": "GRIFFA",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "OCCUPY",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T13:12:14Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 2,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "OVALLE",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "AI"
+      },
+      {
+       "word": "3A",
+       "guess": "",
+       "correct": false,
+       "rejected": "YELLOW"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "OCTAVS"
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMUEL"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T13:57:01Z",
+     "persona": "sports_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "GREEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMUEL"
+      },
+      {
+       "word": "3D",
+       "guess": "GERWEN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "OFFICE",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "HOLIDAY"
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T13:58:39Z",
+     "persona": "entertainment_fan",
+     "words_solved": 2,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3A",
+       "guess": "",
+       "correct": false,
+       "rejected": "YELLOW"
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMALT"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "LISTEN"
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T14:00:17Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 2,
+     "gave_up": true,
+     "attempts": [
+      {
+       "word": "4D",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "STORMS",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6D",
+       "guess": "OVALLE",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "1A",
+       "guess": "",
+       "correct": false,
+       "rejected": "AI"
+      },
+      {
+       "word": "3A",
+       "guess": "",
+       "correct": false,
+       "rejected": "YELLOW"
+      },
+      {
+       "word": "7A",
+       "guess": "",
+       "correct": false,
+       "rejected": "OCTAV"
+      },
+      {
+       "word": "2D",
+       "guess": "",
+       "correct": false,
+       "rejected": "SAMUEL"
+      },
+      {
+       "word": "3D",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "play": 1105.8
+   },
+   "tokens": {},
+   "creation": {
+    "candidates_from": "evaluate-20270101T110952-v0-2026-12-23-try1",
+    "crossings": 8
+   },
+   "state_version": 5,
+   "checker": "PASS"
+  },
+  "full-2026-12-23": {
+   "news_date": "2026-12-23",
+   "creator": "full",
+   "failed_tries": [],
+   "puzzle": "full-2026-12-23.json",
+   "words": {
+    "1D": {
+     "answer": "THEATRE",
+     "clue": "Art form highlighted alongside comedy and dance in the year-end roundup",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "2A": {
+     "answer": "SMITH",
+     "clue": "Chancellor whose name appears in the call to step back",
+     "topic": "current_affairs",
+     "tag": "body",
+     "style": "oblique"
+    },
+    "3D": {
+     "answer": "MISTLETOE",
+     "clue": "Parasitic shrub that set a new genome-size record",
+     "topic": "current_affairs",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "4A": {
+     "answer": "USL",
+     "clue": "League seeing multiple clubs drop senior sides for 2027",
+     "topic": "sports",
+     "tag": "body",
+     "style": "direct"
+    },
+    "5A": {
+     "answer": "VAR",
+     "clue": "Technology that changed match-changing decisions a decade ago",
+     "topic": "sports",
+     "tag": "headline",
+     "style": "oblique"
+    },
+    "6A": {
+     "answer": "LUPE",
+     "clue": "Actress who discussed her on-screen kiss and personal life in the feature",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "7A": {
+     "answer": "EASTWOOD",
+     "clue": "Legendary director and actor recalled by fans in a nostalgia piece",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    },
+    "8A": {
+     "answer": "QUENTIN",
+     "clue": "Actress who introduced a holiday reading of Oliver Twist on BBC Four",
+     "topic": "entertainment",
+     "tag": "headline",
+     "style": "direct"
+    }
+   },
+   "predicted": {
+    "at": "2027-01-01T11:37:25Z",
+    "personas": {
+     "sports_fan": {
+      "expected_solved": 5.36,
+      "chance_of_5_or_6": 0.586
+     },
+     "entertainment_fan": {
+      "expected_solved": 5.58,
+      "chance_of_5_or_6": 0.647
+     },
+     "current_affairs_fan": {
+      "expected_solved": 5.56,
+      "chance_of_5_or_6": 0.578
+     }
+    }
+   },
+   "games": {
+    "sports_fan|0": {
+     "at": "2027-01-01T12:23:18Z",
+     "persona": "sports_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "LUPE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "USL",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "EMILYMOT"
+      },
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "STARKEN"
+      }
+     ]
+    },
+    "entertainment_fan|0": {
+     "at": "2027-01-01T12:25:11Z",
+     "persona": "entertainment_fan",
+     "words_solved": 7,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "QUENTIN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "EASTWOOD"
+      },
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "LUPE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "USL",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|0": {
+     "at": "2027-01-01T12:27:06Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "LUPE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PSL",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "SMITH",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "EMILYMOTTRAM"
+      }
+     ]
+    },
+    "sports_fan|1": {
+     "at": "2027-01-01T13:14:15Z",
+     "persona": "sports_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "LUPE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "USL",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "JULIETTE"
+      },
+      {
+       "word": "2A",
+       "guess": "EISENKOT",
+       "correct": false,
+       "rejected": "CAMBRIDGE"
+      },
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "entertainment_fan|1": {
+     "at": "2027-01-01T13:16:08Z",
+     "persona": "entertainment_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "8A",
+       "guess": "QUENTIN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "EISENKOT"
+      },
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "",
+       "correct": false,
+       "rejected": "UCL"
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "LUPE",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|1": {
+     "at": "2027-01-01T13:18:05Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "LUPE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PSL",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "SMITH",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "SARAHJESSICA"
+      }
+     ]
+    },
+    "sports_fan|2": {
+     "at": "2027-01-01T14:01:47Z",
+     "persona": "sports_fan",
+     "words_solved": 5,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "LUCY",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": "KATEWINSLET"
+      },
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "USL",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "STARKEN"
+      }
+     ]
+    },
+    "entertainment_fan|2": {
+     "at": "2027-01-01T14:03:24Z",
+     "persona": "entertainment_fan",
+     "words_solved": 7,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "8A",
+       "guess": "QUENTIN",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "",
+       "correct": false,
+       "rejected": "EISENKOT"
+      },
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "6A",
+       "guess": "LUPE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "USL",
+       "correct": true,
+       "rejected": null
+      }
+     ]
+    },
+    "current_affairs_fan|2": {
+     "at": "2027-01-01T14:04:55Z",
+     "persona": "current_affairs_fan",
+     "words_solved": 6,
+     "gave_up": false,
+     "attempts": [
+      {
+       "word": "6A",
+       "guess": "LUPE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "1D",
+       "guess": "THEATRE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "7A",
+       "guess": "EASTWOOD",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "3D",
+       "guess": "MISTLETOE",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "5A",
+       "guess": "VAR",
+       "correct": true,
+       "rejected": null
+      },
+      {
+       "word": "4A",
+       "guess": "PSL",
+       "correct": false,
+       "rejected": null
+      },
+      {
+       "word": "2A",
+       "guess": "SMITH",
+       "correct": true,
+       "rejected": "CRISMITH"
+      },
+      {
+       "word": "8A",
+       "guess": "",
+       "correct": false,
+       "rejected": null
+      }
+     ]
+    }
+   },
+   "seconds": {
+    "create": 567.9,
+    "play": 973.2
+   },
+   "tokens": {
+    "openai/gpt-oss-120b": 14690,
+    "qwen/qwen3.8-27b": 7945
+   },
+   "creation": {
+    "run_id": "evaluate-20270101T110952-full-2026-12-23-try1",
+    "state_version": 5,
+    "crossings": 7,
+    "layouts_scored": 3235,
+    "made": 47,
+    "left": 31,
+    "drops": {
+     "quality check": 9,
+     "clue says former, the article does not": 2,
+     "clue refers to its source": 4,
+     "duplicate answer": 1
+    }
+   },
+   "state_version": 5,
+   "checker": "PASS"
+  }
+ },
+ "learned_state": "233df7581604b57cc1d823cedab3183eff67dcdd0e557c90de5673aafb456817"
+}

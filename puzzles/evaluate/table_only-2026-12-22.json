@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "table_only-2026-12-22",
+ "news_date": "2026-12-22",
+ "grid": [
+  "#M##B####",
+  "BALLARAT#",
+  "#P##R#L#F",
+  "#L##R#B#L",
+  "#E##Y#U#Y",
+  "###M##M#N",
+  "##JOHNSON",
+  "###L#####",
+  "#CHELSEA#"
+ ],
+ "words": [
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 2,
+   "answer": "MAPLE",
+   "clue": "Platform name hit by unauthorised access in the Queensland Health hack",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Hack involving Queensland Health affects 30,000 people as cyber-attacks in Australia surge 70% in a year",
+    "url": "https://www.theguardian.com/technology/2026/dec/22/australia-cyber-attacks-national-cabinet-protect-yourself-online-albanese-warns",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 5,
+   "answer": "BARRY",
+   "clue": "Tuchel’s England aide linked with the Suffolk club’s job",
+   "topic": "sports",
+   "source": {
+    "title": "England assistant Anthony Barry in talks to become Ipswich manager",
+    "url": "https://www.theguardian.com/football/2026/dec/22/ipswich-england-assistant-anthony-barry-new-manager",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "3A",
+   "direction": "across",
+   "row": 2,
+   "col": 1,
+   "answer": "BALLARAT",
+   "clue": "City where emergency bushfire warning was issued near a national park",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Emergency bushfire warning near Ballarat as bushwalkers rescued from Tasman national park",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/22/australia-weather-fire-ban-summer-heatwave-bushfires",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 2,
+   "col": 7,
+   "answer": "ALBUMS",
+   "clue": "What the list ranks, spanning three-disc sets and sextet sessions",
+   "topic": "entertainment",
+   "source": {
+    "title": "The 10 best jazz albums of 2026",
+    "url": "https://www.theguardian.com/music/2026/dec/22/the-10-best-jazz-albums-of-2026",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 3,
+   "col": 9,
+   "answer": "FLYNN",
+   "clue": "Surname of the actor whose new character brightened the series",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘Full marks from me!’ It’s your top TV of 2026",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/22/full-marks-from-me-its-your-top-tv-of-2026",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "6D",
+   "direction": "down",
+   "row": 6,
+   "col": 4,
+   "answer": "MOLE",
+   "clue": "Surname of the beleaguered adolescent whose diary returns to screens",
+   "topic": "entertainment",
+   "source": {
+    "title": "TV tonight: Oliver Savell is fantastic as teenage diarist Adrian Mole",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/22/tv-tonight-oliver-savell-is-fantastic-as-teenage-diarist-adrian-mole",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 7,
+   "col": 3,
+   "answer": "JOHNSON",
+   "clue": "Ex-FIFA chief who now steers Canadian soccer after guiding the 2023 women’s tournament",
+   "topic": "sports",
+   "source": {
+    "title": "‘I don’t see it rewinding’: ex-Fifa exec James Johnson on mega World Cups and soccer’s North American future",
+    "url": "https://www.theguardian.com/football/2026/dec/22/james-johnson-canada-soccer-interview-world-cups",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 9,
+   "col": 2,
+   "answer": "CHELSEA",
+   "clue": "London club that secured the Australian striker’s return",
+   "topic": "sports",
+   "source": {
+    "title": "Sam Kerr rejoins Chelsea from Gotham FC in shock transfer deal",
+    "url": "https://www.theguardian.com/football/2026/dec/22/sam-kerr-rejoins-chelsea-from-gotham-fc-in-shock-transfer-deal",
+    "published_date": "2026-12-22"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "8A",
+     "guess": "CHELSEA"
+    },
+    {
+     "word": "6D",
+     "guess": "MOLE"
+    },
+    {
+     "word": "7A",
+     "guess": "JOHNSON"
+    },
+    {
+     "word": "4D",
+     "guess": "ALBUMS"
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": "BARRY"
+    },
+    {
+     "word": "3A",
+     "guess": "BALLARAT"
+    },
+    {
+     "word": "5D",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 6
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": "BARRY"
+    },
+    {
+     "word": "3A",
+     "guess": "BALLARAT"
+    },
+    {
+     "word": "4D",
+     "guess": "ALBUMS"
+    },
+    {
+     "word": "5D",
+     "guess": ""
+    },
+    {
+     "word": "6D",
+     "guess": "MOLE"
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "3A",
+     "guess": "BALLARAT"
+    },
+    {
+     "word": "1D",
+     "guess": "MAPLE"
+    },
+    {
+     "word": "8A",
+     "guess": "CHELSEA"
+    },
+    {
+     "word": "2D",
+     "guess": "BARRY"
+    },
+    {
+     "word": "4D",
+     "guess": ""
+    },
+    {
+     "word": "5D",
+     "guess": ""
+    },
+    {
+     "word": "6D",
+     "guess": "MOLE"
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 5
+  }
+ ]
+}

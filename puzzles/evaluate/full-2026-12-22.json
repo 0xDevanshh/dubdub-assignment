@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "full-2026-12-22",
+ "news_date": "2026-12-22",
+ "grid": [
+  "P##CHART#",
+  "B##H#####",
+  "SPURS###C",
+  "###I##G#A",
+  "###S##O#F",
+  "###TURTLE",
+  "###M##H##",
+  "###A#PAGE",
+  "###S##M##"
+ ],
+ "words": [
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 1,
+   "answer": "PBS",
+   "clue": "Australian scheme that may now cover the miscarriage medication",
+   "topic": "current_affairs",
+   "source": {
+    "title": "‘A win for patients’: pregnancy loss medication could soon be listed on PBS, helping thousands of women",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/23/pregnancy-loss-miscarriage-drug-medication-ms2step-pbs-australia-health-subsidised",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "2A",
+   "direction": "across",
+   "row": 1,
+   "col": 4,
+   "answer": "CHART",
+   "clue": "List where the seasonal number-one song competes",
+   "topic": "entertainment",
+   "source": {
+    "title": "How did the Christmas No 1 race end up dominated by edgelords – and Amazon?",
+    "url": "https://www.theguardian.com/music/2026/dec/22/how-did-the-christmas-no-1-race-end-up-dominated-by-edgelords-and-amazon",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 4,
+   "answer": "CHRISTMAS",
+   "clue": "The festive season that frames the film’s yearly broadcast",
+   "topic": "entertainment",
+   "source": {
+    "title": "It is a Christmas classic – but in 2026, It’s a Wonderful Life is becoming an anxiety-inducing watch",
+    "url": "https://www.theguardian.com/film/2026/dec/23/christmas-classic-its-a-wonderful-life-an-anxiety-inducing-watch-in-2026",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "3A",
+   "direction": "across",
+   "row": 3,
+   "col": 1,
+   "answer": "SPURS",
+   "clue": "North London club whose coach warned against feigning penalties",
+   "topic": "sports",
+   "source": {
+    "title": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
+    "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 3,
+   "col": 9,
+   "answer": "CAFE",
+   "clue": "Small venue run by young people with special needs that faced shutdown",
+   "topic": "current_affairs",
+   "source": {
+    "title": "‘Cultural vandalism’: anger at Reform plan to shut town’s museum and gallery",
+    "url": "https://www.theguardian.com/politics/2026/dec/22/cultural-vandalism-anger-reform-plan-shut-hartlepool-museum-gallery",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 4,
+   "col": 7,
+   "answer": "GOTHAM",
+   "clue": "American club that Kerr left before re-joining Chelsea",
+   "topic": "sports",
+   "source": {
+    "title": "Sam Kerr rejoins Chelsea from Gotham FC in shock transfer deal",
+    "url": "https://www.theguardian.com/football/2026/dec/22/sam-kerr-rejoins-chelsea-from-gotham-fc-in-shock-transfer-deal",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 6,
+   "col": 4,
+   "answer": "TURTLE",
+   "clue": "Reptile whose eggs were found littered with plastic fragments",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Vulnerable sea turtle species at risk from microplastics in their eggs",
+    "url": "https://www.theguardian.com/environment/2026/dec/22/sea-turtles-olive-ridley-at-risk-microplastics-eggs",
+    "published_date": "2026-12-22"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 8,
+   "col": 6,
+   "answer": "PAGE",
+   "clue": "MCG curator who described his shock at England’s rapid victory",
+   "topic": "sports",
+   "source": {
+    "title": "Drone tech and ball tracking: MCG curator goes to great lengths to avoid another short Boxing Day Test",
+    "url": "https://www.theguardian.com/sport/2026/dec/22/mcg-curator-melbourne-cricket-ground-pitch-grass-boxing-day-test",
+    "published_date": "2026-12-22"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "7A",
+     "guess": "PAGE"
+    },
+    {
+     "word": "6A",
+     "guess": "TURTLE"
+    },
+    {
+     "word": "5D",
+     "guess": "GOTHAM"
+    },
+    {
+     "word": "4D",
+     "guess": ""
+    },
+    {
+     "word": "3A",
+     "guess": "SPURS"
+    },
+    {
+     "word": "2A",
+     "guess": "CHART"
+    },
+    {
+     "word": "2D",
+     "guess": "CHRISTMAS"
+    },
+    {
+     "word": "1D",
+     "guess": "PBS"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 7
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "1D",
+     "guess": "PBS"
+    },
+    {
+     "word": "2A",
+     "guess": "CHART"
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": "TURTLE"
+    },
+    {
+     "word": "5D",
+     "guess": "GOTHAM"
+    },
+    {
+     "word": "2D",
+     "guess": "CHRISTMAS"
+    },
+    {
+     "word": "3A",
+     "guess": "SPURS"
+    },
+    {
+     "word": "4D",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 6
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "1D",
+     "guess": "PBS"
+    },
+    {
+     "word": "6A",
+     "guess": "TURTLE"
+    },
+    {
+     "word": "7A",
+     "guess": ""
+    },
+    {
+     "word": "2A",
+     "guess": "CHARTS"
+    },
+    {
+     "word": "2D",
+     "guess": "CHRISTMAST"
+    },
+    {
+     "word": "5D",
+     "guess": "NORTH"
+    },
+    {
+     "word": "3A",
+     "guess": "SPURS"
+    },
+    {
+     "word": "4D",
+     "guess": "CAFE"
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  }
+ ]
+}

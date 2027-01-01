@@ -1,0 +1,248 @@
+{
+ "puzzle_id": "v0-2026-12-21",
+ "news_date": "2026-12-21",
+ "grid": [
+  "J##W###T#",
+  "A##E###H#",
+  "CHRISTMAS",
+  "K##R###M#",
+  "SUTSKEVER",
+  "O######S#",
+  "NUMBERS##",
+  "######O##",
+  "FURIOUS##"
+ ],
+ "words": [
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 1,
+   "answer": "JACKSON",
+   "clue": "Striker whose hat-trick put him second only to Haaland in the scoring chart",
+   "topic": "sports",
+   "source": {
+    "title": "Revitalised Nicolas Jackson ready for Stamford Bridge return with Aston Villa",
+    "url": "https://www.theguardian.com/football/2026/dec/21/premier-league-aston-villa-nicolas-jackson-unai-emery-chelsea",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "2D",
+   "direction": "down",
+   "row": 1,
+   "col": 4,
+   "answer": "WEIRS",
+   "clue": "Obstructions such as these in rivers hinder salmon migration",
+   "topic": "current_affairs",
+   "source": {
+    "title": "England’s rivers to get 10-year plan to save endangered salmon",
+    "url": "https://www.theguardian.com/environment/2026/dec/21/salmon-england-rivers-rescue-plan-endangered-fish-extinction-risk",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 1,
+   "col": 8,
+   "answer": "THAMES",
+   "clue": "Water firm’s creditors bought ads to convince the public they’ll manage the capital’s river",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Thames Water’s creditors spend more than £100k on social media ads in PR effort",
+    "url": "https://www.theguardian.com/business/2026/dec/21/thames-water-creditors-social-media-ads-pr-effort-to-avoid-temporary-nationalisation",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 3,
+   "col": 1,
+   "answer": "CHRISTMAS",
+   "clue": "Holiday on which four bottom-placed clubs earned ten points to survive",
+   "topic": "sports",
+   "source": {
+    "title": "Manchester United, take heart: the teams bottom on Christmas Day who beat the drop",
+    "url": "https://www.theguardian.com/football/2026/dec/21/manchester-united-christmas-day-bottom-relegation-west-brom-sunderland-leicester-wolves-premier-league",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "5A",
+   "direction": "across",
+   "row": 5,
+   "col": 1,
+   "answer": "SUTSKEVER",
+   "clue": "Surname of the scientist whose early model foreshadowed ChatGPT",
+   "topic": "entertainment",
+   "source": {
+    "title": "Why would I deceive you? How the techlash took over screens in 2026",
+    "url": "https://www.theguardian.com/film/2026/dec/21/how-techlash-took-over-screens-2026",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 7,
+   "col": 1,
+   "answer": "NUMBERS",
+   "clue": "Site that supplied the $365 million estimate for the opening weekend",
+   "topic": "entertainment",
+   "source": {
+    "title": "Dunesday has landed: Avengers: Doomsday and Dune: Part Three break records at the box office",
+    "url": "https://www.theguardian.com/film/2026/dec/21/avengers-doomsday-dune-part-three-break-records-dunesday-box-office",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "7D",
+   "direction": "down",
+   "row": 7,
+   "col": 7,
+   "answer": "SOS",
+   "clue": "Call for help as New Zealand chase a series win down under",
+   "topic": "sports",
+   "source": {
+    "title": "Australia are in disarray with trans-Tasman sibling power inverted. Time to send an SOS",
+    "url": "https://www.theguardian.com/sport/2026/dec/21/australia-must-recall-nathan-lyon-as-injury-decimates-bowling-attack",
+    "published_date": "2026-12-21"
+   }
+  },
+  {
+   "id": "8A",
+   "direction": "across",
+   "row": 9,
+   "col": 1,
+   "answer": "FURIOUS",
+   "clue": "Title of the Emmy-Rossum thriller praised as “lightning striking”",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘I clearly blacked out – because I threw a grenade!’ Emmy Rossum on rage, refusing to be nice and her smash-hit TV thriller",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/emmy-rossum-furious-smash-hit-tv-thriller",
+    "published_date": "2026-12-21"
+   }
+  }
+ ],
+ "plays": [
+  {
+   "persona": "sports_fan",
+   "attempts": [
+    {
+     "word": "1D",
+     "guess": "JACKSON"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    },
+    {
+     "word": "7D",
+     "guess": "SOS"
+    },
+    {
+     "word": "3D",
+     "guess": ""
+    },
+    {
+     "word": "4A",
+     "guess": "CHRISTMAS"
+    },
+    {
+     "word": "5A",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 3
+  },
+  {
+   "persona": "entertainment_fan",
+   "attempts": [
+    {
+     "word": "8A",
+     "guess": "FURIOUS"
+    },
+    {
+     "word": "6A",
+     "guess": ""
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "7D",
+     "guess": "SOS"
+    },
+    {
+     "word": "4A",
+     "guess": "CHRISTMAS"
+    },
+    {
+     "word": "5A",
+     "guess": "SUTSKEVER"
+    },
+    {
+     "word": "2D",
+     "guess": ""
+    },
+    {
+     "word": "3D",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 4
+  },
+  {
+   "persona": "current_affairs_fan",
+   "attempts": [
+    {
+     "word": "3D",
+     "guess": "THAMES"
+    },
+    {
+     "word": "1D",
+     "guess": ""
+    },
+    {
+     "word": "2D",
+     "guess": "WEIRS"
+    },
+    {
+     "word": "4A",
+     "guess": "BOXINGDAY"
+    },
+    {
+     "word": "5A",
+     "guess": ""
+    },
+    {
+     "word": "6A",
+     "guess": ""
+    },
+    {
+     "word": "7D",
+     "guess": ""
+    },
+    {
+     "word": "8A",
+     "guess": ""
+    }
+   ],
+   "gave_up": false,
+   "words_solved": 2
+  }
+ ]
+}
