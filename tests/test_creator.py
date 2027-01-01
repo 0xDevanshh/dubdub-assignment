@@ -181,3 +181,66 @@ def test_quality_batches_hold_at_most_ten():
     fake = FakeQuality([[(i, True) for i in range(1, 11)], [(i, True) for i in range(11, 13)]])
     fake.quality_check(items(12))
     assert [len(a) for a in fake.asked] == [10, 2]
+
+
+# ---------- clue rules added after the loop ----------
+
+def story(body, headline="An invented headline"):
+    return {**ARTICLE, "headline": headline, "body": body}
+
+
+@pytest.mark.parametrize("answer,clue,body,rule", [
+    ("OSLO", "City in the lead, according to the report", "Oslo leads.", "clue refers to its source"),
+    ("OSLO", "City that reported a lead and headlines a festival", "Oslo leads.", None),
+    ("VOSS", "Former mayor of Oslo", "Mayor Voss spoke in Oslo.", "clue says former, the article does not"),
+    ("VOSS", "Former Oslo mayor", "Ada Voss spoke. The former Oslo mayor was calm.", None),
+    ("VOSS", "Former Oslo mayor", "Mayor Voss met a former rower.", "clue says former, the article does not"),
+    ("VOSS", "Rower who met an ex-champion", "Voss met a former champion.", None),
+    ("VOSS", "Mayor who rows", "Ada Voss rows.", "clue gives an office the article does not"),
+    ("VOSS", "Premier who rows", "Ada Voss rows. The PM was calm.", None),
+    ("VOSS", "PM who rows", "Ada Voss, the prime minister, rows.", None),
+    ("VOSS", "Chef on television at 8 pm", "Ada Voss cooks.", None),
+    ("VOSS", "Chef on television at 8.30PM", "Ada Voss cooks.", None),
+    ("VOSS", "Premier League rower", "Ada Voss rows.", None),
+    ("PENIS", "Part of a worm's nickname", "The penis worm.", "crude answer")])
+def test_clue_rules(answer, clue, body, rule):
+    broken = creator.clue_rule(answer, clue, story(body))
+    assert (broken and broken[0]) == rule
+
+
+@pytest.mark.parametrize("text,found", [
+    ("He was killed and she was seriously injured.", ["killed", "seriously injured"]),
+    ("They were held captive for a year in confinement.", ["confinement", "held captive"]),
+    ("A killer pass, a dead ball, a shot, an attack and a sudden death play-off after an injury.", [])])
+def test_severe_words_leave_sports_language_alone(text, found):
+    assert creator.severe_words(text) == found
+
+
+def test_severe_stories_are_removed_before_reading(monkeypatch):
+    articles = [{**story("The man was killed there. " + "Filler words here. " * 30), "id": "severe"},
+                {**story("A calm day. " + "Filler words here. " * 60 + "Someone was killed."), "id": "fine"}]
+    monkeypatch.setattr(creator.news, "get_pool", lambda day: {"articles": articles, "hash": "x"})
+    made = creator.Creator("2000-01-01", rates.new_state(), "test")
+    assert [a["id"] for a in made.order["sports"]] == ["fine"]  # only the opening text counts
+    assert [(x["id"], x["words"]) for x in made.severe] == [("severe", ["killed"])]
+
+
+@pytest.mark.parametrize("left,works", [(24, True), (16, True), (15, False)])
+def test_the_extra_call_needs_sixteen_left(left, works):
+    made = creator.Creator.__new__(creator.Creator)
+    made.cfg = {"articles_per_topic": 18, "extra_call_articles": 11, "min_candidates": 24, "min_after_extra": 16}
+    made.day, made.candidates, made.extra_call = "2000-01-01", [], None
+    made.order, made.quality_check, asked = {t: [] for t in creator.MAIN_TOPICS}, lambda c: None, []
+
+    def ask(topic, articles):
+        asked.append(topic)
+        if len(asked) == 1:
+            made.candidates = [{"topic": "sports", "dropped": None}] * left
+        return []
+    made.ask_for_candidates = ask
+    if works:
+        made.gather()
+    else:
+        with pytest.raises(creator.CreationFailed):
+            made.gather()
+    assert len(asked) == (3 if left >= 24 else 4)

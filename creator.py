@@ -211,6 +211,71 @@ def filter_reason(c, article, seen):
     return None
 
 
+# ---------- clue rules added after the loop, before the evaluation ----------
+# The clue and answer are checked against the full article. Severe stories are removed before reading.
+
+SOURCE_WORDS = re.compile(r"\b(article|headline|according to|the report|this report|the story)\b")
+FORMER = re.compile(r"\b(?:former\b|ex-)")
+# "Premier League" and the like are not an office.
+OFFICES = re.compile(r"\b(prime minister|premier(?! league)|president|mayor|minister|secretary|chancellor|governor|"
+                     r"senator|king|queen)s?\b")
+CRUDE = set("""
+penis vagina vulva anus anal genital genitals testicle testicles scrotum breast breasts boob boobs tits nipple
+nipples arse arses asshole bum bollocks cock dick porn porno sex sexy sexual erotic erotica orgasm semen sperm
+condom condoms dildo fetish kinky nude nudes nudity naked fuck fucked fucking shit shitty crap piss pissed wank
+wanker slut whore bitch bastard prostitute brothel stripper
+""".split())
+# Looked for in the headline and opening text. No "shot", "attack", "killer", "beaten", "injury" or plain
+# "dead": sports reports use them every day.
+SEVERE = re.compile(r"\b(died|dies|(?<!sudden )deaths?|killed|killings?|found dead|shot dead|murder(?:s|ed|er|ers)?|"
+                    r"manslaughter|suicide|massacre|genocide|rap(?:e|es|ed|ist)|stabb(?:ed|ing|ings)|gunm[ae]n|"
+                    r"assault(?:s|ed|ing)?|violence|abus(?:e|ed|er|ers|ing)|neglect(?:ed|ing)?|tortur(?:e|ed|ing)|"
+                    r"paedophiles?|life-threatening|confinement|captivity|held (?:captive|hostage)|hostages?|"
+                    r"kidnap(?:s|ped|per|pers|ping)?|abduct(?:s|ed|ion|ions)?|enslaved|(?:seriously|critically|severely) (?:injured|hurt|wounded))\b")
+
+
+def offices(text):
+    """Public offices a text names. PM counts only in capitals and not after a number ("8 PM")."""
+    text = re.sub(r"(?<!\d)(?<!\d )\bPMs?\b", "prime minister", plain(text)).lower()
+    return ["prime minister" if x == "premier" else x for x in OFFICES.findall(text)]
+
+
+def severe_words(text):
+    return sorted({m.group(0) for m in SEVERE.finditer(plain(text).lower())})
+
+
+def said_former(clue, answer, text):
+    """Does the article call the same person or thing former? If the clue opens with the word, it
+    describes the answer, so the answer must be close by in the article too."""
+    def after(where, match):
+        return {w for w in tokens(where[match.end():])[:5] if len(w) > 2}
+    in_clue = FORMER.search(clue)
+    sentences = re.split(r"(?<=[.!?”\"\n])\s+", text)
+    for i, sentence in enumerate(sentences):
+        for found in FORMER.finditer(sentence):
+            same_words = bool(after(clue, in_clue) & after(sentence, found))
+            near = answer.lower() in tokens(" ".join(sentences[max(i - 1, 0):i + 2]))
+            if (same_words and near) if in_clue.start() == 0 else (same_words or near):
+                return True
+    return False
+
+
+def clue_rule(answer, clue, article):
+    """(rule broken, matching words), or None."""
+    text = article["headline"] + "\n" + article["body"]
+    small = plain(clue).lower()
+    if found := SOURCE_WORDS.findall(small):
+        return "clue refers to its source", found
+    if (found := FORMER.search(small)) and not said_former(small, answer, plain(text).lower()):
+        return "clue says former, the article does not", [found.group(0)]
+    held = offices(text)
+    if found := [x for x in offices(clue) if x not in held]:
+        return "clue gives an office the article does not", found
+    if answer.lower() in CRUDE:
+        return "crude answer", [answer]
+    return None
+
+
 def clean_answer(answer):
     """NESTLÉ -> NESTLE. Anything that is not a single word is left alone, so the filter rejects it."""
     answer = plain(answer).strip().upper()
@@ -239,14 +304,22 @@ class Creator:
         self.removed = [{"topic": a["topic"], "headline": a["headline"], "words": tragic_words(a["headline"])}
                         for a in self.pool["articles"] if a["topic"] in MAIN_TOPICS and tragic_words(a["headline"])]
         self.notes = []
-        self.order = {t: reading_order(self.pool["articles"], t) for t in MAIN_TOPICS}
+        self.severe = [{"topic": a["topic"], "headline": a["headline"], "words": found, "id": a["id"]}
+                       for a in self.pool["articles"] if a["topic"] in MAIN_TOPICS
+                       and not tragic_words(a["headline"]) and (found := severe_words(self.shown(a)))]
+        unfit = {x["id"] for x in self.severe}
+        fit = [a for a in self.pool["articles"] if a["id"] not in unfit]
+        self.order = {t: reading_order(fit, t) for t in MAIN_TOPICS}
         self.headline_words = {w for a in self.pool["articles"] for w in tokens(a["headline"])}
         self.candidates, self.extra_call = [], None
 
+    def shown(self, article):
+        """What the creator sees of an article."""
+        return f"{article['headline']}\n{excerpt(article['body'], self.cfg['excerpt_words'])}"
+
     def messages(self, articles):
         lessons = "\n".join(f"- {x['text']}" for x in self.state["lessons"]) or "(none yet)"
-        blocks = [f"[{i}] {a['headline']}\n{excerpt(a['body'], self.cfg['excerpt_words'])}"
-                  for i, a in enumerate(articles, 1)]
+        blocks = [f"[{i}] {self.shown(a)}" for i, a in enumerate(articles, 1)]
         count = self.cfg["candidates_per_call"]
         prompt = CREATOR_PROMPT.format(count=count, from_headlines=count // 2, from_text=(count + 1) // 2,
                                        lessons=lessons)
@@ -263,6 +336,8 @@ class Creator:
                  "clue": tidy_clue(raw["clue"]),
                  "topic": topic, "article": article and article["id"]}
             c["dropped"] = filter_reason(c, article, seen)
+            if not c["dropped"] and (broken := clue_rule(c["answer"], c["clue"], article)):
+                c["dropped"], c["matched"] = broken
             c["tag"] = "headline" if c["answer"].lower() in self.headline_words else "body"
             if article:
                 c["source"] = {"title": article["headline"], "url": article["url"],
@@ -278,7 +353,7 @@ class Creator:
         for c in batch:  # sorted by article, so each article's text is sent once
             if c["article"] != shown:
                 shown, a = c["article"], self.articles[c["article"]]
-                blocks.append(f"ARTICLE: {a['headline']}\n{excerpt(a['body'], self.cfg['excerpt_words'])}")
+                blocks.append(f"ARTICLE: {self.shown(a)}")
             blocks.append(f"id {c['id']}\nclue: {c['clue']} ({len(c['answer'])} letters)\n"
                           f"answer: {c['answer']}\nsentence: {c['sentence']}")
         return [{"role": "system", "content": QUALITY_PROMPT}, {"role": "user", "content": "\n\n".join(blocks)}]
@@ -329,9 +404,9 @@ class Creator:
             articles = unread + self.order[weakest][:extra - len(unread)]
             self.extra_call = weakest
             self.quality_check(self.ask_for_candidates(weakest, articles))
-        if len(self.survivors()) < self.cfg["min_candidates"]:
+        if len(self.survivors()) < self.cfg["min_after_extra"]:
             raise CreationFailed(f"{self.day}: only {len(self.survivors())} candidates survived after the extra "
-                               f"call; {self.cfg['min_candidates']} are needed")
+                                 f"call; {self.cfg['min_after_extra']} are needed")
 
     def create(self, puzzle_id=None):
         """Returns (puzzle without plays, details). Details hold what the player must never see."""
@@ -358,7 +433,7 @@ class Creator:
         report = {
             "run_id": self.run_id, "news_date": self.day, "state_version": self.state["version"],
             "pool_hash": self.pool["hash"], "error": error, "extra_call": self.extra_call,
-            "notes": self.notes, "removed_as_tragic": self.removed,
+            "notes": self.notes, "removed_as_tragic": self.removed, "removed_as_severe": self.severe,
             "drops": Counter(c["dropped"] for c in self.candidates if c["dropped"]),
             "tokens": {m: self.llm.tokens_used(m) for m in self.llm.cfg["puzzle_token_budget"]},
             "layouts": result and {"attempts": result.attempts, "valid": result.valid,
@@ -419,13 +494,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", required=True)
     parser.add_argument("--label", required=True, help="names this run, for example dev-a")
+    parser.add_argument("--state", help="a creator state file; without it, v0")
     parser.add_argument("--dry-run", action="store_true", help="show prompt sizes without calling any model")
     args = parser.parse_args()
     for d in args.days.split(","):
-        creator = Creator(d, rates.new_state(), f"creator-{args.label}-{d}-v0")
+        state = json.loads(Path(args.state).read_text(encoding="utf-8")) if args.state else rates.new_state()
+        creator = Creator(d, state, f"creator-{args.label}-{d}-v{state['version']}")
         if args.dry_run:
             print(f"\n{d}: {len(creator.removed)} headlines removed as tragic")
             for x in creator.removed:
+                print(f"  [{x['topic']}] {x['headline']}  <- {', '.join(x['words'])}")
+            print(f"{d}: {len(creator.severe)} more removed for severe words in the opening text")
+            for x in creator.severe:
                 print(f"  [{x['topic']}] {x['headline']}  <- {', '.join(x['words'])}")
             for t in MAIN_TOPICS:
                 chosen = creator.order[t][:creator.cfg["articles_per_topic"]]

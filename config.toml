@@ -13,6 +13,7 @@ extra_call_articles = 11         # the one extra call is smaller, to stay inside
 excerpt_words = 80               # opening words shown for each article
 candidates_per_call = 15
 min_candidates = 24              # fewer survivors than this triggers the extra call
+min_after_extra = 16             # fewer than this after the extra call fails the try
 quality_batch = 10
 layout_attempts = 20000
 
@@ -36,7 +37,7 @@ tokens_per_request = 8000
 
 # Most tokens one puzzle may use on each model, input plus output.
 [llm.puzzle_token_budget]
-"openai/gpt-oss-120b" = 20000
+"openai/gpt-oss-120b" = 22000
 "qwen/qwen3.8-27b" = 15000
 
 # In each role, everything except provider is sent to the API as it is.
