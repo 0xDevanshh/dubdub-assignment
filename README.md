@@ -11,9 +11,9 @@ To play, open [play.html](play.html). It needs no server and no internet. *The p
 | Persona-games with 5 or 6 solved | TO FILL | TO FILL | TO FILL |
 | Average distance from 5-6 | TO FILL | TO FILL | TO FILL |
 
-Final puzzles, words solved by each reader: TO FILL
+Final puzzles (news of 2026-12-31, 2027-01-01 and 2027-01-02, run on 3 January 2027), words solved by each reader: TO FILL
 
-How success is judged was fixed before the real loop: see "Evaluation plan" in [CLAUDE.md](CLAUDE.md).
+How success is judged was fixed before the real loop. A second evaluation, on 2026-12-28 to 2026-12-30, was added after seeing the first result, because 3 days is a small sample. See "Evaluation plan" in [CLAUDE.md](CLAUDE.md).
 
 ## How it works
 
