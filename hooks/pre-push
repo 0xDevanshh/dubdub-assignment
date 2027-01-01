@@ -1,0 +1,5 @@
+#!/bin/sh
+# Git runs this before every push and tells it, on standard input, which commits are being pushed.
+# Turn it on once per clone: git config core.hooksPath "$PWD/hooks"
+here="$(cd "$(dirname "$0")/.." && pwd)"
+exec "$here/.venv/bin/python" -B "$here/hooks/scan.py"
