@@ -1,0 +1,130 @@
+{
+ "puzzle_id": "creator-livecheck-TEST-2026-12-08-v5",
+ "news_date": "2026-12-08",
+ "grid": [
+  "#######R#",
+  "##FARAGE#",
+  "#######A#",
+  "##A##PSG#",
+  "B#U##E#A#",
+  "ALDERTON#",
+  "K#I##T###",
+  "U##JOSHUA",
+  "#########"
+ ],
+ "words": [
+  {
+   "id": "1D",
+   "direction": "down",
+   "row": 1,
+   "col": 8,
+   "answer": "REAGAN",
+   "clue": "President mentioned in film about Desmond Tutu’s White House visit",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘Reagan can go to hell’: the riveting film revealing the fierce and furious side of archbishop Desmond Tutu",
+    "url": "https://www.theguardian.com/film/2026/dec/08/reagan-fierce-furious-archbishop-desmond-tutu-apartheid-south-africa",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "2A",
+   "direction": "across",
+   "row": 2,
+   "col": 3,
+   "answer": "FARAGE",
+   "clue": "Brexit-hardline leader whose party now backs a hostile-environment pact in Norfolk",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Reform UK and Restore Britain make ‘hostile environment’ pact in Norfolk",
+    "url": "https://www.theguardian.com/politics/2026/dec/08/reform-uk-and-restore-britain-make-hostile-environment-pact-in-norfolk",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "3D",
+   "direction": "down",
+   "row": 4,
+   "col": 3,
+   "answer": "AUDI",
+   "clue": "German carmaker locked in a battle with staff unions over job cuts",
+   "topic": "current_affairs",
+   "source": {
+    "title": "Audi clashes with unions over plans to cut 12,500 jobs to compete with rivals",
+    "url": "https://www.theguardian.com/business/2026/dec/08/audi-unions-carmaker-job-cuts-china-rivals",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "4A",
+   "direction": "across",
+   "row": 4,
+   "col": 6,
+   "answer": "PSG",
+   "clue": "Club whose European champion status was rescued by Pacho",
+   "topic": "sports",
+   "source": {
+    "title": "Willian Pacho rescues European champions PSG to force Aston Villa draw",
+    "url": "https://www.theguardian.com/football/2026/dec/08/aston-villa-paris-saint-germain-psg-champions-league-match-report",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "4D",
+   "direction": "down",
+   "row": 4,
+   "col": 6,
+   "answer": "PETTS",
+   "clue": "Comedian who discussed binge-drinking on an industrial scale",
+   "topic": "entertainment",
+   "source": {
+    "title": "‘I was binge-drinking on an industrial scale’: Chloe Petts on coming out via Taskmaster",
+    "url": "https://www.theguardian.com/stage/2026/dec/08/binge-drinking-chloe-petts-standup-taskmaster-call-me-by-my-surname",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "5D",
+   "direction": "down",
+   "row": 5,
+   "col": 1,
+   "answer": "BAKU",
+   "clue": "Leipzig forward who exchanged goals with Mason Mount",
+   "topic": "sports",
+   "source": {
+    "title": "Ayden Heaven rues late miss but United show renewed spirit in RB Leipzig draw",
+    "url": "https://www.theguardian.com/football/2026/dec/08/manchester-united-rb-leipzig-champions-league-match-report",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "6A",
+   "direction": "across",
+   "row": 6,
+   "col": 1,
+   "answer": "ALDERTON",
+   "clue": "Writer behind the Netflix re-imagining of Pride and Prejudice",
+   "topic": "entertainment",
+   "source": {
+    "title": "Pride and Prejudice just got given a new ending – and it changes everything",
+    "url": "https://www.theguardian.com/tv-and-radio/2026/dec/08/pride-and-prejudice-just-got-given-a-new-ending-and-it-changes-everything",
+    "published_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "7A",
+   "direction": "across",
+   "row": 8,
+   "col": 4,
+   "answer": "JOSHUA",
+   "clue": "Opponent whose threat Fury downplayed with a knockout forecast",
+   "topic": "sports",
+   "source": {
+    "title": "Tyson Fury dismisses Anthony Joshua threat with crushing knockout prediction",
+    "url": "https://www.theguardian.com/sport/2026/dec/08/tyson-fury-anthony-joshua-heavyweight-boxing",
+    "published_date": "2026-12-08"
+   }
+  }
+ ],
+ "plays": []
+}
