@@ -104,11 +104,17 @@ Written on 31 December 2026, before the real loop, so before any real result.
 - Report results per day and per persona. The 3 repeats of a puzzle are not independent, so say clearly that there are only 3 puzzles per creator.
 - Report the result whatever it is.
 
+Second evaluation, added on 1 January 2027 after seeing the first result:
+- Days 2026-12-28, 2026-12-29 and 2026-12-30, with the same frozen code (tag eval-code-v1), creators, measures and 3 plays per puzzle.
+- It was added after seeing the first result, because 3 days is a small sample. We say so openly.
+- Report the first 3 days, the new 3 days and all 6 together, whatever they show. No more evaluation days will be added after this.
+
 ## Keep days separate
 - Development days: 2026-12-08, 2026-12-09. Debugging and prompt work only.
 - Loop days: 2026-12-14 to 2026-12-18. The 5 rounds.
 - Evaluation days: 2026-12-21, 2026-12-22, 2026-12-23. V0 against final.
-- Final days: 2026-12-30, 2026-12-31, 2027-01-01. Run once, last, on 2 January after 05:30 IST.
+- Second evaluation days: 2026-12-28, 2026-12-29, 2026-12-30.
+- Final days: 2026-12-31, 2027-01-01, 2027-01-02. Run once, last, on 3 January 2027 after 05:30 IST, never earlier.
 Do not look at news from loop, evaluation or final days while developing. If code or prompts change after the loop, rerun the loop from v0.
 
 ## Phases
@@ -127,7 +133,7 @@ Do not look at news from loop, evaluation or final days while developing. If cod
 - Changed at the same time: the gpt-oss-120b budget per puzzle went from 20K to 22K so the extra call for candidates fits, and after that call 16 candidates are enough instead of 24.
 - From tag eval-code-v1 these rules are frozen too.
 - Recall design (keyword search, model sees only the top passages): approved. Disclose it in the write-up as a way the player is unlike a real person.
-- Submission is planned for 2 January 2027, so the final days stay as listed. The final command takes dates as arguments so they can change.
+- Submission is planned for 3 January 2027 (moved from 2 January on 1 January, before any final puzzle was made), so the final days are 2026-12-31, 2027-01-01 and 2027-01-02. The final command takes dates as arguments so they can change.
 - One attempt per word is our own rule, not the assignment's. Disclose it.
 - Final puzzles are played exactly once per persona. Repeat plays are for evaluation only.
 - A hand-made puzzle is allowed only as a clearly labelled test fixture in tests/. It never counts as a result.

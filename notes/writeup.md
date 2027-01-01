@@ -40,3 +40,7 @@ For people only. No code reads this file, and nothing in it may reach the creato
 - Good clues they also lose: WENGER, ARTETA and CUSHING ("former" is true, but the article does not say it clearly enough for the code), RIVALS (a television drama), REEF and CORAL (coral was "killed").
 - An office passes if the article gives it to anybody, so a wrong person can still get it.
 - One v5 puzzle was made on 8 December to see that the changed code runs. It was never played: puzzles/creator-livecheck-TEST-2026-12-08-v5.json.
+
+## Dates still to come (decided 1 January 2027, after the first evaluation)
+- Final puzzles: news of 2026-12-31, 2027-01-01 and 2027-01-02, run once on 3 January 2027 after 05:30 IST, the day of submission.
+- A second evaluation uses 2026-12-28, 2026-12-29 and 2026-12-30. It was added after seeing the first result, because 3 days is a small sample. The first 3 days, the new 3 and all 6 together are reported, whatever they show.
