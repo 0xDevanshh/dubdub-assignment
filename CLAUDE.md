@@ -39,7 +39,7 @@ Never edit check_puzzle.py.
 - Quality check: Groq qwen/qwen3.8-27b, free plan. It is a preview model, so the name lives in config.
 - Providers, model names, limits and budgets live in config.toml.
 - Free limits per model: 10 requests/min, 100 requests/day, 8K tokens/min, 200K tokens/day. llm.py tracks usage, waits when needed, and stops cleanly so a run can resume from cache. It also stops if Groq reports limits above the free plan's.
-- Budget per puzzle: at most 20K tokens on gpt-oss-120b (creator and reflection together) and 15K on qwen. Every request, including its maximum output, stays under 8K tokens.
+- Budget per puzzle: at most 22K tokens on gpt-oss-120b (creator and reflection together) and 15K on qwen. Every request, including its maximum output, stays under 8K tokens.
 - Validate JSON output in code, with limited retries. On a 429, wait for the time in the response headers.
 - Cache responses on disk by full request plus a repeat number, so a crashed run resumes. Repeated plays use different repeat numbers.
 - Log tokens per run.
@@ -123,6 +123,9 @@ Do not look at news from loop, evaluation or final days while developing. If cod
 ## Decisions
 - A new or revised lesson needs evidence that supports it: "easier" must cite words missed more often than solved, "harder" the reverse, counting only real attempts by all three personas. Ties are rejected. Retiring a lesson has no such check.
 - From tag loop-code-v1 the prompts, settings, learning method and player are frozen.
+- Deliberate exception to "if code or prompts change after the loop, rerun the loop from v0" (1 January 2027, after tag loop-complete, before any evaluation or final puzzle). The 5-round loop ran WITHOUT these rules, and creator v5 learned without them. Code now also drops: clues that refer to their source; clues that say "former" or give a public office when the full article does not; crude answers; and, before the 18 articles are chosen, stories whose headline or opening has a severe word about death, violence, abuse, neglect, captivity or serious injury. The reason is the weak clues we read in the loop puzzles (wrong, out of date, tasteless), not the scores. The rules are the same for v0, table only and full. Prompts, learned state and player did not change. Disclose it.
+- Changed at the same time: the gpt-oss-120b budget per puzzle went from 20K to 22K so the extra call for candidates fits, and after that call 16 candidates are enough instead of 24.
+- From tag eval-code-v1 these rules are frozen too.
 - Recall design (keyword search, model sees only the top passages): approved. Disclose it in the write-up as a way the player is unlike a real person.
 - Submission is planned for 2 January 2027, so the final days stay as listed. The final command takes dates as arguments so they can change.
 - One attempt per word is our own rule, not the assignment's. Disclose it.
@@ -136,4 +139,4 @@ Do not look at news from loop, evaluation or final days while developing. If cod
 4. Small, logical commits with clear messages that say what changed. No messages like "update" or "fix".
 5. Push to origin main after committing, once tests pass.
 6. Never force push. If the remote already has commits, fetch and integrate them safely. If a push or login fails, show the error and stop. Never ask for a token in chat.
-7. Before every push, check the files and commits being pushed for API keys, .env, cached articles and full article text. If any are found, stop and say so.
+7. The pre-push hook (hooks/pre-push, turned on with core.hooksPath) scans the exact branches and tags being pushed. Before every push, check the files and commits being pushed for API keys, .env, cached articles and full article text. If any are found, stop and say so.

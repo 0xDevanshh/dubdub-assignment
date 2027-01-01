@@ -33,3 +33,10 @@ For people only. No code reads this file, and nothing in it may reach the creato
 - The evaluation report also shows results per day.
 - The prompts, the settings and the player did not change. The reason for each change was a false claim or a wrong block, not the number of words solved.
 - Still not checked: whether a reason is true beyond the counts, and whether retiring a lesson is justified.
+
+## What changed after the loop, and why (1 January 2027, before the evaluation)
+- Code rules for clues were added after reading the loop puzzles. The reason was weak clues, not scores: TRUMP "former", BURNHAM "mayor", BRISBANE (a child kept locked up), PENIS, and clues that said "according to the report". CLAUDE.md "Decisions" has the list. The loop ran without them.
+- Tested on the saved candidates of the 5 loop days without model calls: they leave 27, 27, 24, 26 and 23 candidates. TRUMP and BURNHAM are caught, and the BRISBANE story is no longer read.
+- Good clues they also lose: WENGER, ARTETA and CUSHING ("former" is true, but the article does not say it clearly enough for the code), RIVALS (a television drama), REEF and CORAL (coral was "killed").
+- An office passes if the article gives it to anybody, so a wrong person can still get it.
+- One v5 puzzle was made on 8 December to see that the changed code runs. It was never played: puzzles/creator-livecheck-TEST-2026-12-08-v5.json.
