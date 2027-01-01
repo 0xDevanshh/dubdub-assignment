@@ -1,6 +1,6 @@
 # Facts for the write-up
 
-Each fact names the file, log or commit it comes from. Nothing here is read by the code. Written on 31 December 2026, while the real loop was paused before its last step.
+Each fact names the file, log or commit it comes from. Nothing here is read by the code. Written on 31 December 2026. The loop's last step and the first evaluation were added on 1 January 2027.
 
 ## Key choices and why
 
@@ -65,7 +65,7 @@ The prompts and the player did not change after practice. The reasons above were
 
 Practice also showed how noisy one round is. Round 2 gave 5, 5, 5 in the first run and 7, 7, 7 in the second. It was the same day, with one lesson and new candidates between them. Source: both practice logs.
 
-## The real loop so far
+## The real loop
 
 Source: logs/improvement_log.md, commit e29352e, tag loop-code-v1. Scores are sports / entertainment / current affairs.
 
@@ -78,11 +78,49 @@ Source: logs/improvement_log.md, commit e29352e, tag loop-code-v1. Scores are sp
 | 5 | v4 | 7 / 7 / 6 | 1 | 6 / 2 |
 
 - 8 of 15 games landed on 5 or 6. The best round was the untrained creator's, so **the loop itself does not show improvement**.
-- The table moved the creator towards headline words. Direct clues with headline answers were solved 18 of 20 times in a reader's own topic and 28 of 40 in others, by the end of round 4. Source: state/creator_v4.json.
+- The table moved the creator towards headline words. Direct clues with headline answers were solved 23 of 25 times in a reader's own topic and 36 of 50 in others, over the 5 rounds. Source: state/creator_v5.json.
 - One lesson was accepted, L1: "When an answer is only in the article body, write the clue in a direct style rather than an oblique one." Only 1 of the 5 body words used after that had a direct clue.
-- Five proposals were rejected: 3 by the results check, 2 by the bug below.
+- Six proposals were rejected: 4 by the results check, 2 by the bug below.
+- **Round 5's learning:** it updated the table and changed no lesson. Its one proposal, to prefer direct over medium clues for headline answers, was rejected. The model cited all 8 words as evidence. They were solved 20 times and missed 4, but an "easier" lesson needs more misses than solves. The idea fits the table, where medium headline clues were solved 1 of 4 and 2 of 8 times. The evidence given for it did not. Source: logs/improvement_log.md, round 5.
+- v5, the final state, therefore holds the table and one lesson, L1.
 - The run was stopped once by a person in round 3 and resumed about two hours later. It then paused on the daily token limit before round 5's reflection. Source: the session lines in the log.
-- TO FILL: round 5's learning, the evaluation and the final run.
+
+## The first evaluation
+
+Source: logs/evaluation.md, commit ea2c7c3, tag eval-code-v1. Days 21, 22 and 23 December 2026, unseen by the loop. Each puzzle was played 3 times.
+
+| Creator | Games on 5-6 | Average distance | Average solved | Plays with all three readers on 5-6 |
+|---|---|---|---|---|
+| v0 | 2 of 27 | 2.26 | 2.74 | 0 of 9 |
+| Table only | 10 of 27 | 1.07 | 4.15 | 0 of 9 |
+| Table and lesson (v5) | 13 of 27 | 0.63 | 5.04 | 2 of 9 |
+
+Games on 5-6 and average distance, per day:
+
+| Creator | 21 Dec | 22 Dec | 23 Dec |
+|---|---|---|---|
+| v0 | 0 of 9, 2.22 | 0 of 9, 3.22 | 2 of 9, 1.33 |
+| Table only | 2 of 9, 1.0 | 5 of 9, 0.44 | 3 of 9, 1.78 |
+| Table and lesson (v5) | 0 of 9, 1.33 | 6 of 9, 0.33 | 7 of 9, 0.22 |
+
+Games on 5-6 and average distance, per reader:
+
+| Creator | Sports | Entertainment | Current affairs |
+|---|---|---|---|
+| v0 | 0 of 9, 1.56 | 2 of 9, 2.56 | 0 of 9, 2.67 |
+| Table only | 6 of 9, 0.33 | 0 of 9, 1.56 | 4 of 9, 1.33 |
+| Table and lesson (v5) | 5 of 9, 0.44 | 4 of 9, 0.56 | 4 of 9, 0.89 |
+
+- **v5 against v0:** v5 had the lower average distance on all 3 days. There are only 3 puzzles per creator, so this suggests improvement but does not prove it.
+- **The target is not met:** all three readers landed on 5-6 in 2 of v5's 9 plays.
+- **Table only against v0:** the cleanest comparison, because both chose from the same candidates. Table only was better on 2 of 3 days.
+- **The lesson:** unclear. v5 was better than table only on 2 of 3 days, but it also had newly written candidates. In v5's puzzles, direct clues for body answers were solved 13 of 27 times and oblique ones 3 of 18.
+- **Repeat plays:** of 27 reader-and-puzzle pairs, 11 gave the same score 3 times, 11 varied by 1 word, 4 by 2 and 1 by 3.
+
+## Still to come
+
+- Second evaluation (28, 29 and 30 December 2026): TO FILL
+- Final puzzles (31 December 2026, 1 and 2 January 2027): TO FILL
 
 ## The "clue" name-filter bug
 
