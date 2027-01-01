@@ -76,6 +76,8 @@ cp .env.example .env               # then put your two keys in .env
 | `GUARDIAN_API_KEY` | open-platform.theguardian.com | the news |
 | `GROQ_API_KEY` | console.groq.com, free plan | creator, quality check, reflection |
 
+If `ollama serve` says "address already in use", Ollama is already running (the desktop app starts it), so go on to the next line.
+
 The run commands stop with a clear message if Ollama is not running, if the player's model or settings differ from the frozen ones, or if there is uncommitted code.
 
 ## Commands
@@ -88,12 +90,12 @@ The run commands stop with a clear message if Ollama is not running, if the play
 | `.venv/bin/python combine/evaluations.py` | Reports the first 3 evaluation days, the second 3 and all 6, once both have finished |
 | `.venv/bin/python run.py final --days d1,d2,d3` | Makes the 3 final puzzles with the learned state, each played once |
 | `.venv/bin/python run.py practice --days d1,d2` | The loop on development days, in separate folders |
-| `.venv/bin/python run.py limits` | What is left of the free daily limits |
+| `.venv/bin/python run.py limits` | What is left of the free daily limits. It counts only calls made from this folder |
 | `.venv/bin/python check_puzzle.py FILE` | The assignment's checker |
 | `.venv/bin/python play/build.py` | Puts the 3 final puzzles into play.html (`--sample` for the sample) |
 | `.venv/bin/python -m pytest` | The tests. They need no model and no network. 24 are skipped until the development-day news is cached |
 
-Days look like `2026-12-14`, must be over in UTC, and may not be used by two kinds of run. `loop`, `evaluate` and `practice` accept `--fresh`, which moves an earlier run aside and starts again. `final` does not, because it is meant to happen once.
+Days look like `2026-12-14`, must be over in UTC, and may not be used by two kinds of run. `loop`, `evaluate` and `practice` accept `--fresh`, which moves an earlier run aside and starts again. `final` does not, because it is meant to happen once. This repository holds our finished loop and evaluation, so in a new clone those commands need `--fresh`.
 
 ## Free limits and resuming
 
