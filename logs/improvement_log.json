@@ -12,7 +12,7 @@
  "code": "d703f06e690d8a2390f390473474191895d31db939e05bead17aab6f9dcaed80",
  "player_hash": "b884149c2239433c816af70b94a940902b6c2b0d201a2993db5c32d95f04de2e",
  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
- "finished": null,
+ "finished": "2027-01-01T10:26:00Z",
  "sessions": [
   {
    "started": "2026-12-31T11:54:31Z",
@@ -23,6 +23,11 @@
    "started": "2026-12-31T14:19:50Z",
    "ended": "2026-12-31T14:37:31Z",
    "how": "paused: free limit on openai/gpt-oss-120b: the next call has to wait 1077 minutes. Run the same command later; finished calls come from the cache."
+  },
+  {
+   "started": "2027-01-01T10:25:59Z",
+   "ended": "2027-01-01T10:26:00Z",
+   "how": "finished"
   }
  ],
  "items": {
@@ -1904,10 +1909,10 @@
    "seconds": {
     "create": 206.4,
     "play": 262.4,
-    "learn": 0.0
+    "learn": 1.0
    },
    "tokens": {
-    "openai/gpt-oss-120b": 14950,
+    "openai/gpt-oss-120b": 16664,
     "qwen/qwen3.8-27b": 7030
    },
    "creation": {
@@ -1923,7 +1928,155 @@
     }
    },
    "state_version": 4,
-   "checker": "PASS"
+   "checker": "PASS",
+   "learned": {
+    "state_before": 4,
+    "state_after": 5,
+    "state_hash": "233df7581604b57cc1d823cedab3183eff67dcdd0e557c90de5673aafb456817",
+    "table": [
+     {
+      "cell": "own|headline|direct",
+      "before": {
+       "tried": 20,
+       "solved": 18
+      },
+      "after": {
+       "tried": 25,
+       "solved": 23
+      },
+      "rate_before": 0.85,
+      "rate_after": 0.88
+     },
+     {
+      "cell": "own|headline|oblique",
+      "before": {
+       "tried": 1,
+       "solved": 1
+      },
+      "after": {
+       "tried": 2,
+       "solved": 2
+      },
+      "rate_before": 0.73,
+      "rate_after": 0.784
+     },
+     {
+      "cell": "own|body|direct",
+      "before": {
+       "tried": 2,
+       "solved": 2
+      },
+      "after": {
+       "tried": 3,
+       "solved": 3
+      },
+      "rate_before": 0.764,
+      "rate_after": 0.808
+     },
+     {
+      "cell": "own|body|medium",
+      "before": {
+       "tried": 1,
+       "solved": 1
+      },
+      "after": {
+       "tried": 2,
+       "solved": 2
+      },
+      "rate_before": 0.73,
+      "rate_after": 0.784
+     },
+     {
+      "cell": "other|headline|direct",
+      "before": {
+       "tried": 40,
+       "solved": 28
+      },
+      "after": {
+       "tried": 50,
+       "solved": 36
+      },
+      "rate_before": 0.686,
+      "rate_after": 0.709
+     },
+     {
+      "cell": "other|headline|oblique",
+      "before": {
+       "tried": 2,
+       "solved": 2
+      },
+      "after": {
+       "tried": 4,
+       "solved": 4
+      },
+      "rate_before": 0.692,
+      "rate_after": 0.769
+     },
+     {
+      "cell": "other|body|direct",
+      "before": {
+       "tried": 4,
+       "solved": 2
+      },
+      "after": {
+       "tried": 6,
+       "solved": 2
+      },
+      "rate_before": 0.4,
+      "rate_after": 0.35
+     },
+     {
+      "cell": "other|body|medium",
+      "before": {
+       "tried": 2,
+       "solved": 0
+      },
+      "after": {
+       "tried": 4,
+       "solved": 2
+      },
+      "rate_before": 0.25,
+      "rate_after": 0.42
+     }
+    ],
+    "reflection": {
+     "status": "ok",
+     "accepted": [],
+     "rejected": [
+      {
+       "action": "add",
+       "lesson_id": "",
+       "text": "When the clue is for a headline source, prefer a direct style over a medium‑style clue.",
+       "effect": "easier",
+       "affects": "headline clues",
+       "evidence": [
+        "1A",
+        "2D",
+        "3D",
+        "4A",
+        "5D",
+        "6A",
+        "7A",
+        "8A"
+       ],
+       "reason": "Medium‑style headline clues had low solve rates (own headline medium 1/4, other headline medium 2/8), while direct headline clues were solved far more often.",
+       "why_rejected": "the evidence does not support 'easier': its words were solved 20 and missed 4 times, but must be missed more often than solved"
+      }
+     ]
+    },
+    "lessons": [
+     {
+      "id": "L1",
+      "text": "When an answer is only in the article body, write the clue in a direct style rather than an oblique one.",
+      "effect": "easier",
+      "affects": "body entries",
+      "evidence": [
+       "round 1: 1A",
+       "round 1: 4D"
+      ]
+     }
+    ]
+   }
   }
  }
 }

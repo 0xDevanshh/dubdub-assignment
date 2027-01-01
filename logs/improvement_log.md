@@ -5,9 +5,10 @@ Written by code. Do not edit.
 - Days: 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18
 - Commit: e29352ec7e33071cd68d9d609d06629f92b44b94
 - Player hash: b884149c2239433c816af70b94a940902b6c2b0d201a2993db5c32d95f04de2e
-- Finished: not yet
+- Finished: 2027-01-01T10:26:00Z
 - Session 1: 2026-12-31T11:54:31Z to 2026-12-31T12:19:15Z, stopped by a person
 - Session 2: 2026-12-31T14:19:50Z to 2026-12-31T14:37:31Z, paused: free limit on openai/gpt-oss-120b: the next call has to wait 1077 minutes. Run the same command later; finished calls come from the cache.
+- Session 3: 2027-01-01T10:25:59Z to 2027-01-01T10:26:00Z, finished
 
 Predicted words are the learned solve rates added up. They do not allow for giving up early.
 
@@ -250,4 +251,28 @@ Attempts in order:
 - entertainment_fan: 1A CUSHING ✓, 2D SHEIN ✓, 3D HASTINGS ✓, 4A ARTETA ✓, 5D FITZROY ✓, 6A NETFLIX did not fit, then no answer ✗, 7A CYBER ✓, 8A STRICTLY ✓
 - current_affairs_fan: 5D FITZROY ✓, 1A CUSHING ✓, 2D SHEIN ✓, 6A NFLPA did not fit, then FAOCC ✗, 3D HASTINGS ✓, 4A ARTETA ✓, 7A CYBER ✓, 8A SHOWBIZ did not fit, then no answer ✗
 
-Tokens: openai/gpt-oss-120b 14950, qwen/qwen3.8-27b 7030. Working time: create 206s, play 262s, learn 0s. Checker: PASS.
+Tokens: openai/gpt-oss-120b 16664, qwen/qwen3.8-27b 7030. Working time: create 206s, play 262s, learn 1s. Checker: PASS.
+
+State v4 → v5
+
+Solve-rate table changes:
+
+| Word type | Solved/tried before | Solved/tried after | Rate before | Rate after |
+|---|---|---|---|---|
+| own, headline, direct | 18/20 | 23/25 | 85% | 88% |
+| own, headline, oblique | 1/1 | 2/2 | 73% | 78% |
+| own, body, direct | 2/2 | 3/3 | 76% | 81% |
+| own, body, medium | 1/1 | 2/2 | 73% | 78% |
+| other, headline, direct | 28/40 | 36/50 | 69% | 71% |
+| other, headline, oblique | 2/2 | 4/4 | 69% | 77% |
+| other, body, direct | 2/4 | 2/6 | 40% | 35% |
+| other, body, medium | 0/2 | 2/4 | 25% | 42% |
+
+Reflection: ok
+
+- No lesson was changed.
+- Rejected by code (the evidence does not support 'easier': its words were solved 20 and missed 4 times, but must be missed more often than solved): add : "When the clue is for a headline source, prefer a direct style over a medium‑style clue." | should be easier: headline clues | evidence: 1A, 2D, 3D, 4A, 5D, 6A, 7A, 8A | Medium‑style headline clues had low solve rates (own headline medium 1/4, other headline medium 2/8), while direct headline clues were solved far more often.
+
+Lessons now:
+
+- L1 (easier): When an answer is only in the article body, write the clue in a direct style rather than an oblique one. [round 1: 1A; round 1: 4D]
