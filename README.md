@@ -6,12 +6,31 @@ To play, open [play.html](play.html). It needs no server and no internet. *The p
 
 ## Results
 
-| | v0 (untrained) | Learned table only | Table and lessons |
-|---|---|---|---|
-| Persona-games with 5 or 6 solved | TO FILL | TO FILL | TO FILL |
-| Average distance from 5-6 | TO FILL | TO FILL | TO FILL |
+**The 5-round loop** (14 to 18 December 2026). Words solved by each reader, out of 8:
 
-Final puzzles (news of 2026-12-31, 2027-01-01 and 2027-01-02, run on 3 January 2027), words solved by each reader: TO FILL
+| Round | Creator | Sports | Entertainment | Current affairs | Readers on 5-6 |
+|---|---|---|---|---|---|
+| 1 | v0 | 5 | 5 | 5 | 3 |
+| 2 | v1 | 4 | 6 | 4 | 1 |
+| 3 | v2 | 3 (gave up) | 4 | 5 | 1 |
+| 4 | v3 | 6 | 6 | 8 | 2 |
+| 5 | v4 | 7 | 7 | 6 | 1 |
+
+8 of 15 games landed on 5 or 6, and the untrained round 1 was the best, so the loop alone does not show improvement. Source: [logs/improvement_log.md](logs/improvement_log.md).
+
+**First evaluation** (21 to 23 December 2026). Three creators on the same unseen days, each puzzle played 3 times:
+
+| | v0 (untrained) | Learned table only | Table and lessons (v5) |
+|---|---|---|---|
+| Persona-games with 5 or 6 solved | 2 of 27 | 10 of 27 | 13 of 27 |
+| Average distance from 5-6 | 2.26 | 1.07 | 0.63 |
+| Plays with all three readers on 5-6 | 0 of 9 | 0 of 9 | 2 of 9 |
+
+This suggests improvement but does not prove it: there are only 3 puzzles per creator. Source: [logs/evaluation.md](logs/evaluation.md).
+
+**Second evaluation** (28 to 30 December 2026): TO FILL
+
+**Final puzzles** (news of 2026-12-31, 2027-01-01 and 2027-01-02, run on 3 January 2027), words solved by each reader: TO FILL
 
 How success is judged was fixed before the real loop. A second evaluation, on 2026-12-28 to 2026-12-30, was added after seeing the first result, because 3 days is a small sample. See "Evaluation plan" in [CLAUDE.md](CLAUDE.md).
 
@@ -66,6 +85,7 @@ The run commands stop with a clear message if Ollama is not running, if the play
 | `.venv/bin/python run.py loop --days d1,d2,d3,d4,d5` | Starts from v0 and runs 5 rounds, one day each |
 | `.venv/bin/python run.py evaluate --days d1,d2,d3` | Compares v0, table only and the full version on the same days, 3 plays each |
 | `.venv/bin/python run.py evaluate --days d1,d2,d3 --only-v0` | Only creates the v0 puzzles, which can be done before the loop |
+| `.venv/bin/python combine/evaluations.py` | Reports the first 3 evaluation days, the second 3 and all 6, once both have finished |
 | `.venv/bin/python run.py final --days d1,d2,d3` | Makes the 3 final puzzles with the learned state, each played once |
 | `.venv/bin/python run.py practice --days d1,d2` | The loop on development days, in separate folders |
 | `.venv/bin/python run.py limits` | What is left of the free daily limits |
@@ -99,7 +119,11 @@ The daily limit counts the last 24 hours, not a calendar day.
 | `report.py` | Writes the readable logs |
 | `config.toml` | Models, limits and settings |
 | `logs/improvement_log.md` | The real loop, round by round |
-| `logs/evaluation.md`, `logs/final.md` | TO FILL, written by those commands |
+| `logs/evaluation.md` | The evaluation, puzzle by puzzle |
+| `logs/final.md` | TO FILL, written by the final run |
+| `combine/` | Puts both evaluations in one report |
+| `hooks/` | A scan for keys and article text before each push. Optional: `git config core.hooksPath "$PWD/hooks"` |
+| `WRITEUP.md` | The one-page summary |
 | `state/creator_v0.json` onwards | What the creator knew after each round |
 | `puzzles/` | Every puzzle, by kind of run |
 | `final/final-1.json` to `final-3.json` | TO FILL, the puzzles to submit |
